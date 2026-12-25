@@ -35,6 +35,11 @@ main > *,
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+.map-fab,
+.map-backdrop,
+.map-drawer-head {
+  display: none;
+}
 .alternative-feedback {
   min-width: 0;
   margin-top: 16px;
@@ -405,31 +410,170 @@ main > *,
     font-size: 12px;
     line-height: 1.9;
   }
+  body[data-map-open="true"] {
+    overflow: hidden;
+  }
+  .map-fab {
+    position: fixed;
+    right: 0;
+    top: 44%;
+    transform: translateY(-50%);
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 44px;
+    min-height: 54px;
+    padding: 8px max(8px, env(safe-area-inset-right, 0px)) 8px 10px;
+    border: 1px solid var(--line);
+    border-right: 0;
+    border-radius: 12px 0 0 12px;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: -3px 4px 14px rgb(0 0 0 / 0.12);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.1;
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .map-fab:hover,
+  .map-fab:focus-visible {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+  .map-fab svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.9;
+  }
+  .map-fab.hidden {
+    display: none;
+  }
+  .map-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 20;
+  }
+  .map-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
   .quiz-aside {
-    order: 0;
-    padding: 16px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(320px, 86vw);
+    max-width: 100%;
+    margin: 0;
+    padding: max(18px, env(safe-area-inset-top, 0px))
+      max(18px, env(safe-area-inset-right, 0px))
+      max(20px, env(safe-area-inset-bottom, 0px)) 18px;
+    border-radius: 16px 0 0 16px;
+    border: 1px solid var(--line);
+    border-right: 0;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition:
+      transform 0.22s ease,
+      visibility 0.22s ease;
+    z-index: 25;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .quiz-aside.open {
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: -8px 0 28px rgb(0 0 0 / 0.2);
+  }
+  .map-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .map-drawer-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .map-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .map-close svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2;
+  }
+  .quiz-map {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
   }
   .quiz-map summary {
-    min-height: 44px;
-    font-size: 14px;
+    display: none;
   }
   .map-count {
     font-size: 12px;
   }
   .quiz-map .question-grid {
-    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
-    max-height: 250px;
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    max-height: none;
     overflow-y: auto;
     gap: 8px;
+    padding: 2px;
   }
   .question-grid button {
-    height: 40px;
-    min-height: 40px;
-    font-size: 12px;
+    height: 42px;
+    min-height: 42px;
+    font-size: 13px;
   }
   .aside-note {
     display: block;
     font-size: 12px;
+    margin-top: 12px;
+  }
+  .quiz-aside > .button {
+    margin-top: auto;
+    width: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .quiz-aside,
+    .map-backdrop {
+      transition: none;
+    }
   }
   .kbd-hint {
     display: none;

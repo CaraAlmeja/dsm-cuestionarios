@@ -240,3 +240,23 @@ test("la revisión de una pregunta en blanco también explica todas las alternat
   for (const reason of Object.values(q.distractor_rationales))
     assert.ok(app.html.includes(escaped(reason)));
 });
+
+test("el cajón del mapa de preguntas se abre, se cierra y se pliega al saltar de pregunta", async () => {
+  const session = core.createSession(questions, {
+    source: "t1",
+    mode: "study",
+  });
+  const app = await openQuiz(session);
+  assert.ok(app.html.includes('data-action="open-map"'));
+  assert.ok(!app.html.includes('class="quiz-aside open"'));
+  app.actions["open-map"]();
+  assert.ok(app.html.includes('class="quiz-aside open"'));
+  assert.ok(app.html.includes('class="map-backdrop open"'));
+  app.actions.jump({ dataset: { index: "1" } });
+  assert.ok(!app.html.includes('class="quiz-aside open"'));
+  assert.equal(app.saved().active.index, 1);
+  app.actions["open-map"]();
+  assert.ok(app.html.includes('class="quiz-aside open"'));
+  app.actions["close-map"]();
+  assert.ok(!app.html.includes('class="quiz-aside open"'));
+});

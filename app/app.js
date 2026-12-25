@@ -46,7 +46,8 @@ let STORAGE_KEY,
   byId,
   state,
   mode = "study",
-  resultFilter = "all";
+  resultFilter = "all",
+  mapOpen = false;
 let storageAvailable = true,
   toastTimer;
 function toast(message) {
@@ -218,7 +219,7 @@ function quiz() {
     })
     .join(
       "",
-    )}</div>${show ? feedbackHTML(q, answer, item.order) : ""}<div class="quiz-actions"><button class="button secondary" data-action="previous" ${s.index === 0 ? "disabled" : ""}>Anterior</button>${s.mode === "study" && !submitted ? `<button class="button primary" data-action="check" ${!answer ? "disabled" : ""}>Comprobar</button>` : `<button class="button primary" data-action="next">${s.index === s.items.length - 1 ? "Terminar cuestionario" : s.mode === "exam" ? "Guardar y continuar" : "Siguiente pregunta"}</button>`}${s.mode === "study" && !submitted ? `<button class="button ghost" data-action="next">${s.index === s.items.length - 1 ? "Terminar sin responder" : "Dejar para después"}</button>` : ""}</div></section><aside class="quiz-aside" aria-label="Navegación del cuestionario"><details class="quiz-map" ${matchMedia("(min-width: 901px)").matches ? "open" : ""}><summary>Mapa del test <span class="map-count">${n}/${s.items.length}</span>${icon("chevron")}</summary><div class="question-grid">${s.items
+    )}</div>${show ? feedbackHTML(q, answer, item.order) : ""}<div class="quiz-actions"><button class="button secondary" data-action="previous" ${s.index === 0 ? "disabled" : ""}>Anterior</button>${s.mode === "study" && !submitted ? `<button class="button primary" data-action="check" ${!answer ? "disabled" : ""}>Comprobar</button>` : `<button class="button primary" data-action="next">${s.index === s.items.length - 1 ? "Terminar cuestionario" : s.mode === "exam" ? "Guardar y continuar" : "Siguiente pregunta"}</button>`}${s.mode === "study" && !submitted ? `<button class="button ghost" data-action="next">${s.index === s.items.length - 1 ? "Terminar sin responder" : "Dejar para después"}</button>` : ""}</div></section><button class="map-fab ${mapOpen ? "hidden" : ""}" type="button" data-action="open-map" aria-expanded="${mapOpen}" aria-controls="quiz-aside" aria-label="Abrir mapa del test (${n} de ${s.items.length})">${icon("grid")}<span>${n}/${s.items.length}</span></button><div class="map-backdrop ${mapOpen ? "open" : ""}" data-action="close-map" aria-hidden="true"></div><aside id="quiz-aside" class="quiz-aside ${mapOpen ? "open" : ""}" aria-label="Navegación del cuestionario"><div class="map-drawer-head"><h2>Mapa del test <span class="map-count">${n}/${s.items.length}</span></h2><button class="map-close" type="button" data-action="close-map" aria-label="Cerrar mapa del test">${icon("close")}</button></div><details class="quiz-map" ${mapOpen || matchMedia("(min-width: 901px)").matches ? "open" : ""}><summary>Mapa del test <span class="map-count">${n}/${s.items.length}</span>${icon("chevron")}</summary><div class="question-grid">${s.items
     .map((item, i) => {
       const a = s.answers[item.id],
         done = s.submitted.includes(item.id),
@@ -265,7 +266,9 @@ function render() {
   if (!state) return;
   const hash = location.hash.slice(1) || "inicio";
   const route = hash === "quiz" && !state.active ? "temas" : hash;
+  if (route !== "quiz") mapOpen = false;
   document.body.dataset.page = route;
+  document.body.dataset.mapOpen = mapOpen ? "true" : "false";
   const titles = {
     inicio: "Vista general",
     temas: "Cuestionarios",
@@ -436,14 +439,29 @@ const actions = {
     render();
     main.focus({ preventScroll: true });
   },
+  "open-map": () => {
+    mapOpen = true;
+    render();
+    main.querySelector(".map-close")?.focus({ preventScroll: true });
+  },
+  "close-map": () => {
+    mapOpen = false;
+    render();
+    main.querySelector(".map-fab")?.focus({ preventScroll: true });
+  },
   jump: (el) => {
     if (!state.active) return;
+    mapOpen = false;
     state.active.index = Number(el.dataset.index);
     save();
     render();
     main.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
   },
-  finish: () => finish(),
+  finish: () => {
+    mapOpen = false;
+    return finish();
+  },
   retry: () => {
     const s = state.lastResult;
     return start(
@@ -560,7 +578,7 @@ const shortcuts = createQuizShortcuts({
   },
   check: actions.check,
   next: actions.next,
-  isDialogOpen: () => Boolean(document.querySelector("dialog[open]")),
+  isDialogOpen: () => Boolean(document.querySelector("dialog[open]")) || mapOpen,
   onError: (error) => {
     console.error(error);
     toast("No se ha podido completar la acción. Inténtalo de nuevo.");
@@ -569,6 +587,11 @@ const shortcuts = createQuizShortcuts({
 document.addEventListener(
   "keydown",
   (e) => {
+    if (e.key === "Escape" && mapOpen) {
+      e.preventDefault();
+      actions["close-map"]();
+      return;
+    }
     if (
       !document.querySelector("dialog[open]") &&
       e.target.matches('label[for="import-file"]') &&
