@@ -1,0 +1,507 @@
+{
+  "id": "hci-ux-requerimientos",
+  "titulo": "Introducción a HCI/UX y Requerimientos",
+  "descripcion": "Fundamentos de ingeniería de interfaces, experiencia de usuario y obtención de requerimientos centrados en el usuario.",
+  "preguntas": [
+    {
+      "id": "t1-001",
+      "enunciado": "En el ámbito de la interacción persona-ordenador (HCI), ¿por qué se afirma que diseñar una interfaz de usuario va más allá de crear una pantalla o GUI?",
+      "etiqueta": "Fundamentos de HCI",
+      "objetivo": "Comprender el alcance de una interfaz de usuario como sistema de acción completo en HCI más allá de la pantalla gráfica.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Porque prioriza el aspecto gráfico y la estética visual por encima de las salidas acústicas, hápticas o luminosas.",
+        "b": "Porque sustituye la programación de reglas de negocio y bases de datos por controles físicos y paneles táctiles.",
+        "c": "Porque aplica los criterios de diseño de interacción a sistemas embebidos sin contemplar aplicaciones web ni móviles.",
+        "d": "Porque diseña el sistema de acción completo que conecta entrada humana, lógica interna y respuesta multisensorial."
+      },
+      "correcta": "d",
+      "explicacion": "La interfaz no es sinónimo de pantalla ni se reduce a una GUI: conecta hardware, software y comportamiento humano integrando la entrada (toques, voz, teclado, sensores), el procesamiento lógico y la salida (pantalla, sonido, vibración, luz), configurando el sistema de acción completo.",
+      "motivos": {
+        "a": "Reducir la interfaz al plano visual contradice el enfoque HCI, que contempla tanto la percepción multisensorial como las acciones y respuestas del sistema.",
+        "b": "El diseño de interfaces no reemplaza la lógica computacional ni las reglas de datos del sistema, sino que media entre estas y la acción humana.",
+        "c": "La interfaz está presente en casi cualquier sistema interactivo, incluyendo aplicaciones web, móviles, escritorio, kioscos, controles y sistemas embebidos."
+      },
+      "referencia": {
+        "archivo": "Sesión1.1. Introducción.Interface_Engineering_Fundamentals.pdf",
+        "paginas": "págs. 2-3"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-002",
+      "enunciado": "Tras pulsar «Confirmar pago» en una aplicación, la pantalla queda congelada sin ningún indicador visual y el usuario pulsa tres veces por miedo a que no haya funcionado, provocando frustración. Según el diagnóstico UX, ¿qué dimensión explica principalmente la confusión inicial al no saber qué ocurre en ese instante?",
+      "etiqueta": "Diagnóstico UX",
+      "objetivo": "Distinguir las dimensiones del diagnóstico UX (señal, estado, acción y recuperación) ante fallos que generan frustración.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "La dimensión de estado, al no comunicar a la persona qué está sucediendo realmente en el sistema en ese momento.",
+        "b": "La dimensión de acción, al no indicar mediante etiquetas visibles qué campo del formulario debía rellenar antes.",
+        "c": "La dimensión de recuperación, al no ofrecer un mecanismo claro para deshacer una acción ya completada por error.",
+        "d": "La dimensión de señal, al haber mostrado un aviso previo que hizo suponer al usuario que los datos eran válidos."
+      },
+      "correcta": "a",
+      "explicacion": "En el diagnóstico UX frente a síntomas de frustración o computer rage, la dimensión de estado responde a la pregunta «¿Qué está pasando realmente ahora?». Al quedar la pantalla congelada sin retroalimentación, se eleva innecesariamente la carga del usuario.",
+      "motivos": {
+        "b": "La acción responde a qué espera el sistema que haga la persona a continuación, no a la falta de visibilidad del estado tras haber confirmado el pago.",
+        "c": "La recuperación evalúa cómo deshacer un error ya ocurrido, no la incertidumbre inmediata sobre si el sistema está procesando o detenido.",
+        "d": "La señal analiza qué indujo al usuario a pensar que algo estaba bien, mientras aquí el bloqueo radica en la ausencia de información sobre el proceso actual."
+      },
+      "referencia": {
+        "archivo": "Sesión1.1. Introducción.Interface_Engineering_Fundamentals.pdf",
+        "paginas": "pág. 5"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-003",
+      "enunciado": "En el análisis del accidente de la central nuclear de Three Mile Island, una etiqueta de precaución tapaba un indicador crítico mientras otra señal sugería un estado seguro inexistente. ¿Qué principio de diseño UX ilustra directamente este caso?",
+      "etiqueta": "Seguridad y contextos críticos",
+      "objetivo": "Analizar el impacto de los fallos de interfaz en contextos críticos a partir del caso Three Mile Island.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "La densidad de alertas luminosas en paneles industriales debe reducirse eliminando avisos físicos de mantenimiento.",
+        "b": "La seguridad operativa depende de automatizar por completo las válvulas para suprimir la supervisión del operador.",
+        "c": "La claridad de estados y la prevención de errores son fundamentos de ingeniería esenciales, no meros detalles visuales.",
+        "d": "La formación intensiva de los operadores compensa de forma fiable las inconsistencias de lectura en controles críticos."
+      },
+      "correcta": "c",
+      "explicacion": "El caso Three Mile Island demuestra que la información oculta y las señales equívocas producen sobrecarga cognitiva y riesgo catastrófico; por ello, el principio UX establece que la claridad de estados y la prevención de errores son fundamentos de ingeniería y no detalles estéticos.",
+      "motivos": {
+        "a": "El problema no era la existencia de avisos de mantenimiento en sí, sino que la etiqueta física oscurecía un indicador crítico y otro mostraba un estado falso.",
+        "b": "El caso no concluye que deba suprimirse la supervisión humana, sino que la interfaz debe reflejar el estado real con claridad y prevenir errores.",
+        "d": "Atribuir la solución a la formación ignora que una interfaz engañosa induce errores humanos graves incluso en personal experto bajo presión."
+      },
+      "referencia": {
+        "archivo": "Sesión1.1. Introducción.Interface_Engineering_Fundamentals.pdf",
+        "paginas": "pág. 6"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-004",
+      "enunciado": "En una prueba de usuario sobre un portal administrativo, el 98 % de los participantes logra tramitar una solicitud sin errores, pero necesita 18 minutos y recorrer siete pantallas redundantes, calificándolo como agotador. Según la norma ISO 9241, ¿qué diagnóstico describe mejor esta interfaz?",
+      "etiqueta": "Usabilidad (ISO 9241)",
+      "objetivo": "Aplicar las tres dimensiones de usabilidad de la norma ISO 9241 (eficacia, eficiencia y satisfacción) a un escenario práctico.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Presenta alta satisfacción, pero deficiencias graves en eficacia y en prevención de errores durante el proceso.",
+        "b": "Presenta alta eficacia, pero deficiencias graves en eficiencia y en satisfacción dentro de ese contexto de uso.",
+        "c": "Presenta usabilidad óptima, ya que completar el objetivo con precisión garantiza la validez del diseño global.",
+        "d": "Presenta alta eficiencia, pero deficiencias graves en eficacia y en accesibilidad dentro de ese contexto de uso."
+      },
+      "correcta": "b",
+      "explicacion": "En ISO 9241, la eficacia mide si se alcanza el objetivo con precisión y completitud (98 % sin errores), la eficiencia evalúa los recursos invertidos en tiempo y esfuerzo (18 minutos y siete pantallas redundantes) y la satisfacción refleja comodidad y aceptabilidad (percibido como agotador).",
+      "motivos": {
+        "a": "Que los usuarios califiquen el trámite de agotador muestra baja satisfacción, y el 98 % sin fallos desmiente una baja eficacia.",
+        "c": "La usabilidad óptima requiere la intersección de eficacia, eficiencia y satisfacción en el contexto de uso específico; la eficacia aislada no basta.",
+        "d": "Invierte las dimensiones de eficacia y eficiencia: el tiempo excesivo y los pasos redundantes indican baja eficiencia, mientras la tasa de completitud refleja alta eficacia."
+      },
+      "referencia": {
+        "archivo": "Sesión1.1. Introducción.Interface_Engineering_Fundamentals.pdf",
+        "paginas": "pág. 7"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-005",
+      "enunciado": "Durante el rediseño de un sistema hospitalario, la dirección jurídica exige auditoría de consentimientos con capacidad para detener el lanzamiento, aunque no utilizará la aplicación a diario ni financia el presupuesto. ¿A qué grupo corresponde este perfil y cuál es su enfoque principal?",
+      "etiqueta": "Actores del proyecto",
+      "objetivo": "Diferenciar el papel y el enfoque prioritario de clientes, stakeholders y usuarios finales en un proyecto de interfaz.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Usuarios supuestos, centrados en definir requisitos visuales iniciales antes de consultar al equipo médico.",
+        "b": "Clientes, centrados en el retorno de inversión (ROI) y en el cumplimiento estricto de los plazos fijados.",
+        "c": "Usuarios finales, centrados en la eficacia operativa diaria, la eficiencia y la ausencia de fricción real.",
+        "d": "Stakeholders, centrados en la viabilidad técnica, legal o de negocio y con poder de influencia o bloqueo."
+      },
+      "correcta": "d",
+      "explicacion": "Los stakeholders son actores con interés, influencia o poder de bloqueo sobre el proyecto cuyo enfoque recae en la viabilidad técnica, legal o de negocio, revelando requisitos que el sistema debe conciliar junto con los de clientes y usuarios finales.",
+      "motivos": {
+        "a": "El concepto de usuario supuesto alude al sesgo de diseñar sobre suposiciones sin investigar a los actores reales, no a un grupo legítimo con poder de bloqueo legal.",
+        "b": "Los clientes son quienes pagan el proyecto y especifican requisitos iniciales con foco en ROI y plazos, papel que el enunciado descarta expresamente.",
+        "c": "Los usuarios finales ejecutan las tareas operativas diarias en el sistema buscando eficacia, eficiencia y baja fricción, lo que no ocurre con la dirección jurídica."
+      },
+      "referencia": {
+        "archivo": "Sesión1.1. Introducción.Interface_Engineering_Fundamentals.pdf",
+        "paginas": "pág. 9"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-006",
+      "enunciado": "En el proceso iterativo de Human-Centered Design (ISO 13407 / 9241-210), ¿qué papel cumple la fase de prototipado dentro de la secuencia de actividades?",
+      "etiqueta": "Diseño Centrado en el Humano",
+      "objetivo": "Identificar la naturaleza iterativa y las cuatro fases del ciclo Human-Centered Design (ISO 13407 / 9241-210).",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Cerrar de forma definitiva la especificación de requisitos técnicos antes de permitir cambios en la arquitectura.",
+        "b": "Sustituir las pruebas con personas reales por revisiones internas del equipo de desarrollo al finalizar la entrega.",
+        "c": "Hacer tangible y visible la propuesta de diseño antes de programar el código final para contrastarla en evaluación.",
+        "d": "Analizar el contexto de uso, las tareas y las restricciones del entorno antes de definir necesidades del negocio."
+      },
+      "correcta": "c",
+      "explicacion": "En el ciclo HCD (Entender, Especificar, Prototipar, Evaluar), la tercera fase hace visible la solución antes de construir el código final para poder contrastarla con el uso real e iterar la propuesta.",
+      "motivos": {
+        "a": "HCD rechaza explícitamente el enfoque en cascada lineal con requisitos cerrados; las soluciones se revisan y mejoran en cada iteración.",
+        "b": "El prototipado prepara la fase de evaluación con el uso real de las personas; en ningún caso reemplaza el contraste empírico con usuarios.",
+        "d": "Analizar quién usa el sistema, qué tarea realiza, dónde y con qué restricciones corresponde a la primera fase (Entender), no al prototipado."
+      },
+      "referencia": {
+        "archivo": "Sesión1.1. Introducción.Interface_Engineering_Fundamentals.pdf",
+        "paginas": "pág. 10"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-007",
+      "enunciado": "Un equipo multidisciplinar revisa el botón «Enviar consulta» de una aplicación móvil. Si un especialista analiza cómo gestiona el sistema la latencia de red cuando una persona pulsa el botón dos veces seguidas, ¿desde qué disciplina está abordando ese problema?",
+      "etiqueta": "Enfoque multidisciplinar",
+      "objetivo": "Relacionar cada disciplina implicada en el diseño de interfaces (psicología, ergonomía, ingeniería y diseño) con sus decisiones técnicas concretas.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Desde la psicología (percepción y memoria), encargada de que se reconozca el botón y se entiendan sus efectos.",
+        "b": "Desde la ingeniería (hardware/software), encargada del comportamiento técnico frente a eventos repetidos y red.",
+        "c": "Desde la ergonomía (capacidades físicas), encargada de dimensionar el tamaño del objetivo táctil para el dedo.",
+        "d": "Desde el diseño (jerarquía visual), encargado de destacar mediante color y ubicación la acción principal clave."
+      },
+      "correcta": "b",
+      "explicacion": "En el enfoque multidisciplinar de la UI, la ingeniería (hardware/software) aborda cuestiones técnicas como gestionar la latencia de red y las dobles pulsaciones sobre un control de envío.",
+      "motivos": {
+        "a": "La psicología se ocupa de la percepción y la memoria, valorando si resulta obvio que el control es un botón y si el usuario comprende sus consecuencias.",
+        "c": "La ergonomía estudia las capacidades físicas del usuario, como verificar si el tamaño del objetivo (target size) es adecuado para el dedo en una pantalla táctil.",
+        "d": "El diseño atiende a la jerarquía visual, asegurando que el color y la ubicación resalten la acción principal sobre las secundarias."
+      },
+      "referencia": {
+        "archivo": "Sesión1.1. Introducción.Interface_Engineering_Fundamentals.pdf",
+        "paginas": "pág. 11"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-008",
+      "enunciado": "Antes de convocar sesiones con usuarios, un equipo pide a dos especialistas en UX que inspeccionen los prototipos tempranos a partir de criterios consolidados de usabilidad para anticipar posibles fallos. ¿Qué enfoque de evaluación están aplicando?",
+      "etiqueta": "Evaluación de interfaces",
+      "objetivo": "Seleccionar el momento y el método de evaluación adecuados (observar, entrevistar o predecir) según el objetivo del proyecto.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Predecir, revisando la propuesta mediante principios, modelos teóricos y heurísticas de expertos.",
+        "b": "Evaluar al final, verificando una vez construido el producto si cumple los objetivos previstos.",
+        "c": "Entrevistar, recogiendo percepciones, necesidades ocultas y problemas desde la voz del usuario.",
+        "d": "Observar, comprobando directamente qué hace realmente cada persona cuando interactúa con la UI."
+      },
+      "correcta": "a",
+      "explicacion": "Entre los tres modos de evaluar (observar, entrevistar y predecir), predecir consiste en revisar el diseño sin necesidad de esperar a pruebas con usuarios finales, aplicando principios, modelos teóricos y heurísticas de expertos.",
+      "motivos": {
+        "b": "Evaluar al final corresponde al momento de cierre del desarrollo para comprobar objetivos cumplidos, mientras aquí se inspeccionan prototipos tempranos.",
+        "c": "Entrevistar se basa en conversar con los usuarios para conocer percepciones, necesidades ocultas y problemas expresados por ellos.",
+        "d": "Observar exige presenciar o registrar qué hace realmente la persona usuaria frente a la interfaz, no una inspección experta previa."
+      },
+      "referencia": {
+        "archivo": "Sesión1.1. Introducción.Interface_Engineering_Fundamentals.pdf",
+        "paginas": "pág. 12"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-009",
+      "enunciado": "Una herramienta fiscal para presentar una declaración anual la emplean profesionales que dominan la normativa, pero acceden al programa una vez al año. ¿A qué perfil de usuario corresponde este patrón y qué prioridad de diseño requiere?",
+      "etiqueta": "Perfiles de usuario",
+      "objetivo": "Diferenciar las necesidades de diseño de usuarios novatos, casuales y avanzados (power users).",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Supuestos, que se modelan mediante intuiciones del equipo técnico sin apoyarse en datos empíricos previos.",
+        "b": "Avanzados, que priorizan atajos de teclado complejos y aceleradores por encima de la claridad guiada inicial.",
+        "c": "Casuales, que necesitan una interfaz muy intuitiva que evite tener que recordar cómo funciona el sistema.",
+        "d": "Novatos, que carecen de conocimiento del dominio y precisan explicaciones básicas de los conceptos fiscales."
+      },
+      "correcta": "c",
+      "explicacion": "Los usuarios casuales realizan un uso esporádico del sistema (aunque puedan conocer el dominio), por lo que requieren interfaces muy intuitivas que no exijan recordar cómo funciona la aplicación entre una sesión y otra.",
+      "motivos": {
+        "a": "El perfil basado en suposiciones es precisamente el error que debe evitarse usando User Personas y Empathy Maps sustentados en datos empíricos.",
+        "b": "Los usuarios avanzados o power users usan intensivamente el sistema y buscan máxima eficiencia mediante atajos de teclado y aceleradores.",
+        "d": "Los novatos se caracterizan por tener poco conocimiento del dominio y necesitar guías paso a paso y validación constante, lo cual no encaja con profesionales que dominan la normativa."
+      },
+      "referencia": {
+        "archivo": "Sesion 1.2.Human_Centered_UX_Requirements_(2).pdf",
+        "paginas": "pág. 3"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-010",
+      "enunciado": "Un equipo de producto quiere averiguar dónde hacen clic realmente los usuarios y en qué punto abandonan un flujo web, sin depender de lo que estos declaren en entrevistas posteriores. Según la evolución del UX Research, ¿qué técnicas de la práctica moderna responden mejor a este objetivo?",
+      "etiqueta": "Investigación UX moderna",
+      "objetivo": "Contrastar las técnicas tradicionales de UX Research con la práctica digital moderna orientada a capturar comportamientos.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Las encuestas en papel y los cuestionarios de respuesta abierta distribuidos al finalizar el mes.",
+        "b": "La observación indirecta presencial mediante cámaras de vídeo instaladas en una sala tradicional.",
+        "c": "La recopilación de opiniones en reuniones internas con clientes para priorizar hipótesis propias.",
+        "d": "La analítica digital mediante mapas de calor (heatmaps) y grabaciones de sesión (session replay)."
+      },
+      "correcta": "d",
+      "explicacion": "En la práctica UX moderna, la observación se digitaliza mediante analítica digital como mapas de calor (heatmaps) y grabaciones de sesión (session replay), permitiendo capturar comportamientos reales en lugar de depender únicamente de opiniones declaradas.",
+      "motivos": {
+        "a": "Las encuestas en papel y cuestionarios abiertos pertenecen a los métodos tradicionales de preguntas y recogen opiniones autoinformadas, no registros directos de clics.",
+        "b": "La observación indirecta con cámaras de vídeo corresponde a los métodos tradicionales de laboratorio, no a la analítica digital propia de la práctica UX moderna.",
+        "c": "Recopilar opiniones internas de clientes no observa el comportamiento real de las personas usuarias en el flujo web y perpetúa suposiciones."
+      },
+      "referencia": {
+        "archivo": "Sesion 1.2.Human_Centered_UX_Requirements_(2).pdf",
+        "paginas": "pág. 4"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-011",
+      "enunciado": "En una auditoría de diseño inclusivo basada en WCAG 2.2, se detecta que una web móvil incluye animaciones intensas sin respetar los ajustes del sistema operativo y botones táctiles de 24×24 px difíciles de pulsar en movimiento. ¿Qué medidas corrigen exactamente estas dos carencias?",
+      "etiqueta": "Diseño inclusivo y WCAG 2.2",
+      "objetivo": "Aplicar medidas concretas de diseño inclusivo y WCAG 2.2 para accesibilidad visual, motora y neurodivergencia.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Soportar prefers-reduced-motion para neurodivergencia y ampliar los touch targets a un mínimo de 44×44 px.",
+        "b": "Sustituir los controles táctiles por atajos de teclado avanzados y reducir las imágenes a escala de grises.",
+        "c": "Limitar la accesibilidad a discapacidades permanentes y ofrecer una versión paralela simplificada de texto.",
+        "d": "Añadir etiquetas ARIA para lectores de pantalla y garantizar una relación de contraste mínimo de 4.5:1."
+      },
+      "correcta": "a",
+      "explicacion": "Según los criterios de diseño inclusivo y WCAG 2.2 presentados, la neurodivergencia requiere reducir ruido visual y respetar la preferencia del sistema prefers-reduced-motion, mientras que la accesibilidad motora exige optimizar áreas táctiles con touch targets mínimos de 44×44 px.",
+      "motivos": {
+        "b": "En una web móvil, eliminar controles táctiles por atajos de teclado no resuelve la interacción en movimiento, y la escala de grises no aborda animaciones ni precisión motora.",
+        "c": "El diseño inclusivo contempla tanto discapacidades permanentes como temporales (por ejemplo, movilidad o cansancio) buscando diseño universal en lugar de versiones segregadas.",
+        "d": "Las etiquetas ARIA y el contraste mínimo de 4.5:1 atienden la accesibilidad visual, pero no corrigen ni las animaciones intrusivas ni el tamaño táctil insuficiente."
+      },
+      "referencia": {
+        "archivo": "Sesion 1.2.Human_Centered_UX_Requirements_(2).pdf",
+        "paginas": "pág. 5"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-012",
+      "enunciado": "Un formulario de registro indica los campos erróneos cambiando el color de su borde a rojo, sin añadir texto ni iconos. ¿Qué perfil se ve directamente afectado por esa deficiencia cromática y qué exige la regla de oro UX?",
+      "etiqueta": "Daltonismo y color en UI",
+      "objetivo": "Evaluar el impacto del daltonismo en interfaces y aplicar la regla de oro UX sobre el uso del color.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Personas con visión normal; debe eliminarse cualquier cambio cromático y diferir el aviso al final del envío completo.",
+        "b": "Personas con protanopia; debe apoyarse el aviso en iconografía y etiquetas semánticas, verificándolo con simuladores.",
+        "c": "Personas con deuteranopia; debe sustituirse el tono rojo por verde saturado manteniendo la alerta basada en el color.",
+        "d": "Personas con tritanopia; debe cambiarse el borde rojo por azul intenso para garantizar su distinción sin más ayudas."
+      },
+      "correcta": "b",
+      "explicacion": "La protanopia corresponde a la deficiencia con el color rojo. La regla de oro UX establece no usar solo el color para transmitir información crítica, apoyándose en iconografía y etiquetas semánticas y comprobando los diseños con simuladores como Vischeck.",
+      "motivos": {
+        "a": "El problema principal afecta a usuarios con daltonismo, y suprimir el refuerzo cromático junto con retrasar el aviso empeoraría la detección temprana de errores.",
+        "c": "La deuteranopia implica deficiencia con el color verde; sustituir rojo por verde y mantener una señal exclusivamente cromática sigue vulnerando la accesibilidad.",
+        "d": "La tritanopia es la deficiencia con el color azul, de modo que cambiar el aviso a azul saturado sin ayudas adicionales agravaría el problema e incumpliría la regla de oro."
+      },
+      "referencia": {
+        "archivo": "Sesion 1.2.Human_Centered_UX_Requirements_(2).pdf",
+        "paginas": "pág. 6"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-013",
+      "enunciado": "Al especificar la retirada de efectivo en divisa extranjera con la plantilla de caso de uso centrada en el usuario, un alumno escribe en «Propósito del usuario»: «El sistema consulta la tabla de divisas tras pulsar el botón B2». ¿Por qué es incorrecta esta redacción y cómo debe reformularse?",
+      "etiqueta": "Casos de uso centrados en el usuario",
+      "objetivo": "Reformular casos de uso desde el punto de vista del usuario (propósito del usuario y responsabilidad del sistema) evitando el anti-patrón centrado en el sistema.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Confunde precondiciones con mockups; debe trasladarse literalmente a la columna de responsabilidad del sistema.",
+        "b": "Mezcla lógica interna y clics físicos; debe expresar la meta de la persona, como «Seleccionar la moneda deseada».",
+        "c": "Omite la consulta SQL concreta; debe especificar qué tabla maestra valida la base de datos antes del retiro.",
+        "d": "Describe la meta de forma abstracta; debe detallar cada pulsación exacta para guiar al programador final."
+      },
+      "correcta": "b",
+      "explicacion": "La plantilla centrada en el usuario evita el anti-patrón de los casos de uso clásicos orientados a la base de datos o a clics concretos: la columna «Propósito del usuario» debe describir la meta humana (por ejemplo, seleccionar la moneda deseada), mientras la responsabilidad del sistema indica cómo la UI facilita esa meta.",
+      "motivos": {
+        "a": "Tampoco encaja literalmente en «Responsabilidad del sistema», pues esa columna explica cómo responde o facilita la UI (ej. mostrar tipo de cambio), no operaciones internas ni códigos de botón.",
+        "c": "Detallar tablas maestras o consultas SQL reproduce exactamente el anti-patrón centrado en el programador y oculta el árbol objetivo-tareas-acciones del usuario.",
+        "d": "La guía advierte expresamente no describir clics ni mecánicas físicas en el propósito del usuario, sino enunciar qué intenta lograr la persona."
+      },
+      "referencia": {
+        "archivo": "Sesion 1.2.Human_Centered_UX_Requirements_(2).pdf",
+        "paginas": "págs. 7-10"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-014",
+      "enunciado": "Durante un ensayo cognitivo estructurado sobre un prototipo en papel, el equipo verifica que el usuario localiza el control y entiende su finalidad, pero responde «NO» a si logra interpretar la respuesta del sistema para saber si ha progresado. ¿Qué conclusión debe extraerse?",
+      "etiqueta": "Ensayo cognitivo",
+      "objetivo": "Aplicar las cuatro preguntas críticas del ensayo cognitivo estructurado para diagnosticar problemas de usabilidad en un prototipo.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Existe un problema crítico de usabilidad en ese paso que obliga a revisar e iterar la solución diseñada.",
+        "b": "La evaluación debe posponerse hasta disponer de código en producción, pues el papel no mide la respuesta.",
+        "c": "El paso resulta aceptable mientras el usuario responda afirmativamente a tres de las cuatro preguntas guía.",
+        "d": "El fallo corresponde a falta de formación del usuario y se resuelve añadiendo instrucciones en un manual."
+      },
+      "correcta": "a",
+      "explicacion": "En el ensayo cognitivo estructurado se evalúa cada acción del prototipo (incluso en papel) mediante cuatro preguntas críticas; cualquier respuesta «NO» revela un problema crítico de usabilidad que debe corregirse iterando el diseño.",
+      "motivos": {
+        "b": "El ciclo del ensayo cognitivo contempla explícitamente comenzar sobre papel y prototipos tempranos antes de pasar a código en producción.",
+        "c": "No existe una regla de mayoría de tres sobre cuatro: basta una sola respuesta negativa en cualquiera de las cuatro cuestiones para señalar un defecto crítico.",
+        "d": "La incapacidad para interpretar si se ha progresado refleja una falta de retroalimentación clara en la interfaz, no un déficit que deba parchearse con manuales."
+      },
+      "referencia": {
+        "archivo": "Sesion 1.2.Human_Centered_UX_Requirements_(2).pdf",
+        "paginas": "pág. 13"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-015",
+      "enunciado": "Tras lanzar el rediseño de una plataforma educativa, el equipo quiere contrastar empíricamente la nueva versión frente a la anterior mediante un instrumento estandarizado de 10 ítems que resuma la calidad de uso en una puntuación única sobre 100. ¿Qué métrica UX corresponde?",
+      "etiqueta": "Métricas de éxito en UX",
+      "objetivo": "Seleccionar la métrica empírica de UX adecuada (TSR, Time on Task o SUS) según lo que se desea cuantificar.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Time on Task, que cuantifica con exactitud el tiempo y el esfuerzo invertidos en lograr un objetivo.",
+        "b": "Empathy Map, que sintetiza perfiles y necesidades empíricas antes de diseñar y prototipar la solución.",
+        "c": "SUS (System Usability Scale), que ofrece un índice cuantitativo y comparable de la usabilidad global.",
+        "d": "TSR (Task Success Rate), que mide el porcentaje de personas que completan una tarea sin ayuda externa."
+      },
+      "correcta": "c",
+      "explicacion": "La escala SUS (System Usability Scale) es un cuestionario estandarizado de 10 ítems que produce una puntuación cuantitativa sobre 100 para comparar de forma objetiva la usabilidad global entre versiones o sistemas.",
+      "motivos": {
+        "a": "Time on Task mide la duración y el esfuerzo temporal necesarios para completar un objetivo concreto, no un índice global obtenido mediante encuesta.",
+        "b": "El Empathy Map es una herramienta cualitativa de investigación de perfiles de usuario previa al diseño, no una métrica cuantitativa de validación sobre 100.",
+        "d": "TSR evalúa la tasa porcentual de completitud de tareas críticas sin asistencia externa, no un cuestionario estandarizado de 10 ítems sobre usabilidad global."
+      },
+      "referencia": {
+        "archivo": "Sesion 1.2.Human_Centered_UX_Requirements_(2).pdf",
+        "paginas": "pág. 14"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-016",
+      "enunciado": "En los fundamentos del diseño de interfaces de usuario, ¿qué significa exactamente que una interfaz sea «transparente»?",
+      "etiqueta": "Transparencia de la interfaz",
+      "objetivo": "Comprender el criterio de transparencia como propiedad clave de un buen diseño de interfaz de usuario.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Que expone en pantalla los procesos internos del sistema operativo para que el usuario supervise el código.",
+        "b": "Que facilita una interacción tan natural que el usuario olvida la herramienta y se concentra en su tarea.",
+        "c": "Que aplica fondos translúcidos y capas visuales ligeras para reducir la saturación gráfica en la pantalla.",
+        "d": "Que elimina las confirmaciones y menús visibles dejando la ejecución de comandos en segundo plano oculto."
+      },
+      "correcta": "b",
+      "explicacion": "Un buen diseño de interfaz fomenta una interacción natural y resulta transparente en el sentido de que el usuario olvida que está manejando un ordenador y puede centrarse plenamente en la tarea que desea realizar.",
+      "motivos": {
+        "a": "Mostrar detalles internos o de código obliga al usuario a pensar en la máquina en lugar de en su objetivo, justo lo contrario de una interfaz transparente.",
+        "c": "Confunde el principio conceptual de transparencia en la interacción con un recurso puramente estético de opacidad o estilos translúcidos.",
+        "d": "Ocultar controles y confirmaciones reduce la visibilidad y el control del usuario, dificultando la tarea en vez de volver natural la interacción."
+      },
+      "referencia": {
+        "archivo": "Sesión1.1. Introducción.pdf",
+        "paginas": "pág. 7"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-017",
+      "enunciado": "Un sistema obliga a pulsar un botón etiquetado «Inicio» para acceder a la opción de apagado, lo que lleva a muchos usuarios a cortar la corriente directamente. ¿Qué lección de diseño ilustra este caso cotidiano?",
+      "etiqueta": "Impacto de pequeños fallos de UI",
+      "objetivo": "Analizar cómo un defecto de diseño aparentemente menor y repetido se convierte en un gran problema de usabilidad.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Las etiquetas contradictorias dejan de afectar al desempeño en cuanto la persona memoriza el atajo visual.",
+        "b": "Los usuarios tienden a elegir interruptores físicos porque los menús de software implican demasiados pasos.",
+        "c": "Los errores menores de nomenclatura carecen de impacto real cuando el sistema incluye un aviso de cierre.",
+        "d": "Un pequeño problema de coherencia que se repite a menudo acaba convirtiéndose en un gran problema de uso."
+      },
+      "correcta": "d",
+      "explicacion": "El ejemplo clásico de cerrar Windows pulsando «Inicio» ilustra la máxima «gran problema = pequeño problema muy repetido»: una incoherencia cotidiana aparentemente menor induce comportamientos indeseados como apagar directamente el equipo.",
+      "motivos": {
+        "a": "Incluso en acciones cotidianas, la repetición acumulada de una fricción o contradicción mantiene el error y agrava su impacto global en lugar de neutralizarlo.",
+        "b": "La causa señalada en el ejemplo no es la preferencia general por botones físicos, sino la contradicción conceptual de cerrar un aparato abriendo «Inicio».",
+        "c": "Un fallo de nomenclatura repetido provoca consecuencias prácticas reales (como cortes bruscos de corriente) aunque existan diálogos posteriores."
+      },
+      "referencia": {
+        "archivo": "Sesión1.1. Introducción.pdf",
+        "paginas": "pág. 12"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-018",
+      "enunciado": "En una encuesta de requerimientos, se solicita al usuario calificar la utilidad de una función situando su respuesta sobre un segmento graduado entre «Poco útil» y «Muy útil». ¿Qué tipo de formato se emplea y qué ventaja tiene frente a una pregunta abierta?",
+      "etiqueta": "Encuestas y escalas",
+      "objetivo": "Distinguir preguntas abiertas, preguntas cerradas y diferencial semántico en el diseño de encuestas de requerimientos.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Diferencial semántico; facilita cuantificar actitudes sin el alto coste de evaluación de las respuestas libres.",
+        "b": "Observación directa; recoge la reacción inmediata del usuario en tiempo real sin pérdida alguna de información.",
+        "c": "Pregunta cerrada categórica; limita la elección a etiquetas fijas como «Sí», «No» o «No sé» sin gradación.",
+        "d": "Entrevista semiestructurada; profundiza en el porqué de cada valoración mediante preguntas abiertas secuenciales."
+      },
+      "correcta": "a",
+      "explicacion": "En el diseño de encuestas de requerimientos, evaluar un atributo entre dos polos opuestos («Poco útil» y «Muy útil») constituye un diferencial semántico, mucho más fácil de analizar que las preguntas abiertas, que resultan costosas de evaluar.",
+      "motivos": {
+        "b": "La observación directa no es un formato de encuesta y, además, conlleva pérdida de información frente a la observación indirecta grabada en vídeo.",
+        "c": "Las preguntas cerradas categóricas de tipo «Sí / No / No sé» no ofrecen una escala graduada entre dos adjetivos bipolares.",
+        "d": "Una entrevista con preguntas abiertas no utiliza un segmento graduado bipolar y mantiene el mayor coste de análisis propio de las respuestas abiertas."
+      },
+      "referencia": {
+        "archivo": "2requerimientos.pdf",
+        "paginas": "pág. 4"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-019",
+      "enunciado": "Al caracterizar las tareas de un centro de coordinación de emergencias antes de diseñar su interfaz, ¿cuál de los siguientes conjuntos reúne factores propios de la caracterización de tareas relevantes para el diseño?",
+      "etiqueta": "Caracterización de tareas",
+      "objetivo": "Evaluar qué factores de caracterización de tareas condicionan las decisiones de diseño de una interfaz.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Relación de contraste cromático, tamaño de objetivo táctil, etiquetas ARIA y preferencias de animación.",
+        "b": "Retorno de la inversión, presupuesto asignado, cumplimiento de plazos contractuales y poder de bloqueo.",
+        "c": "Estructura de tablas maestras, claves foráneas, latencia de red y tiempos de consulta en base de datos.",
+        "d": "Frecuencia, criticidad temporal, riesgos de seguridad, trabajo colaborativo y cambios frecuentes de tarea."
+      },
+      "correcta": "d",
+      "explicacion": "La caracterización de tareas examina propiedades como su variabilidad, frecuencia, conocimientos requeridos, factores ambientales, criticidad en el tiempo, riesgos de seguridad, trabajo individual o colaborativo y si el usuario cambia de tarea frecuentemente.",
+      "motivos": {
+        "a": "Esos elementos corresponden a criterios técnicos de accesibilidad y diseño inclusivo (WCAG 2.2), no a las dimensiones para caracterizar tareas del usuario.",
+        "b": "El retorno de la inversión, los plazos y el poder de bloqueo describen el enfoque de clientes y stakeholders del proyecto, no las características de las tareas.",
+        "c": "Las tablas maestras, claves foráneas y tiempos de consulta pertenecen a la arquitectura interna del sistema y la base de datos, no a la caracterización de tareas."
+      },
+      "referencia": {
+        "archivo": "2requerimientos.pdf",
+        "paginas": "pág. 16"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-020",
+      "enunciado": "Durante una visita de campo para rediseñar un software de gestión existente, el analista observa post-its pegados en los monitores, manuales escritos por los propios empleados y rodeos habituales para esquivar pantallas confusas. ¿Cómo debe interpretar estos hallazgos en el análisis de tareas?",
+      "etiqueta": "Análisis de tareas en rediseños",
+      "objetivo": "Interpretar los rodeos (workarounds), las peticiones de ayuda y los artefactos del entorno de trabajo como pistas clave para rediseñar una interfaz.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Como requisitos que deben reproducirse fielmente en la nueva interfaz manteniendo los mismos pasos rodeados.",
+        "b": "Como indicios de indisciplina laboral que conviene corregir prohibiendo notas externas en el puesto diario.",
+        "c": "Como artefactos y pistas valiosas que revelan fallos reales del sistema actual y guían un rediseño eficaz.",
+        "d": "Como anomalías aisladas irrelevantes para el rediseño mientras los usuarios acaben completando el proceso."
+      },
+      "correcta": "c",
+      "explicacion": "En el análisis de tareas orientado a rediseños, identificar los «rodeos» usados para evitar problemas y buscar artefactos reales (post-its, anotaciones en hojas de trabajo, manuales marcados o creados por usuarios) aporta pistas clave para rediseñar eficazmente.",
+      "motivos": {
+        "a": "Los rodeos evidencian obstáculos que el rediseño debe eliminar simplificando el flujo, no comportamientos ineficientes que deban perpetuarse.",
+        "b": "Los post-its y manuales propios suelen surgir para compensar deficiencias de memoria o claridad del sistema, no por indisciplina del personal.",
+        "d": "Ignorar estos hallazgos porque la tarea termina completándose desperdicia evidencia directa de fricción, errores frecuentes y dependencia de ayuda externa."
+      },
+      "referencia": {
+        "archivo": "2requerimientos.pdf",
+        "paginas": "págs. 17-18"
+      },
+      "barajar": true
+    }
+  ]
+}

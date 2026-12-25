@@ -1,0 +1,507 @@
+{
+  "id": "evaluacion-ux-ui",
+  "titulo": "Evaluación de UX e Interfaces",
+  "descripcion": "Métodos de inspección, evaluación heurística, recorridos cognitivos, pruebas con usuarios, métricas y criterios de validez.",
+  "preguntas": [
+    {
+      "id": "t3-001",
+      "enunciado": "Un equipo define requisitos evaluables de usabilidad para una aplicación móvil de pedidos siguiendo la norma ISO 9241-11. ¿Cuál de las siguientes formulaciones integra correctamente valor objetivo, instrumento de medida y condición de medición?",
+      "etiqueta": "Requisitos evaluables e ISO 9241-11",
+      "objetivo": "Formular requisitos de usabilidad medibles especificando valor objetivo, instrumento y contexto de uso.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "El catálogo se carga con rapidez en cualquier terminal móvil moderno y sin provocar quejas de la clientela.",
+        "b": "El alta de un pedido se completa en menos de 3 minutos, sin precisar cómo se mide ni en qué entorno real se prueba.",
+        "c": "La aplicación ofrece una navegación intuitiva y satisfactoria en el 90 % de las pantallas del módulo de compras.",
+        "d": "Un pedido de 10 artículos se registra en menos de 3 minutos, medido en sesiones observadas desde móvil con red 4G."
+      },
+      "correcta": "d",
+      "explicacion": "Un requisito evaluable requiere tres piezas: valor objetivo (menos de 3 minutos para un pedido de 10 artículos), instrumento de medida (sesiones observadas) y condición de medición (móvil con red 4G), porque eficacia, eficiencia y satisfacción solo tienen sentido dentro de un contexto de uso declarado según ISO 9241-11.",
+      "motivos": {
+        "a": "Emplea términos subjetivos («con rapidez», «sin provocar quejas») y omite tanto un umbral cuantificable como el instrumento de medición.",
+        "b": "Fija un umbral temporal pero prescinde explícitamente del instrumento de medida y de las condiciones del contexto de uso, impidiendo reproducir la verificación.",
+        "c": "Mezcla un porcentaje arbitrario de pantallas con atributos no operacionalizados («intuitiva y satisfactoria») sin definir instrumento ni contexto."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "págs. 5-6"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-002",
+      "enunciado": "Una tienda online supera todas las comprobaciones de rendimiento en laboratorio, pero en el percentil 75 de visitas reales obtiene LCP de 2,1 s, INP de 320 ms y CLS de 0,29. Según Core Web Vitals, ¿qué diagnóstico corresponde aplicar?",
+      "etiqueta": "Core Web Vitals y campo",
+      "objetivo": "Interpretar los umbrales de LCP, INP y CLS distinguiendo datos de laboratorio y visitas reales.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "El rendimiento global es satisfactorio porque las pruebas de laboratorio controlan el ruido y prevalecen sobre el campo.",
+        "b": "La carga principal cumple el umbral bueno, pero fallan la respuesta a interacciones (INP) y la estabilidad visual (CLS).",
+        "c": "La estabilidad visual entra en el rango aceptable, mientras que el fallo crítico reside en la carga inicial (LCP) e INP.",
+        "d": "Conviene centrarse en reducir la latencia de respuesta (INP), dado que un valor CLS por debajo de 0,50 resulta adecuado."
+      },
+      "correcta": "b",
+      "explicacion": "En Core Web Vitals prevalecen los datos de campo en el percentil 75 («el laboratorio diagnostica; el campo decide»). Un LCP de 2,1 s cumple el umbral bueno (≤ 2,5 s), pero un INP de 320 ms supera los 200 ms (respuesta lenta a interacciones) y un CLS de 0,29 supera el límite de 0,25 (desplazamientos visuales deficientes).",
+      "motivos": {
+        "a": "Invierte la regla de evaluación: el laboratorio sirve para diagnosticar, pero las métricas Core Web Vitals se evalúan sobre el percentil 75 de visitas reales.",
+        "c": "Confunde los umbrales: LCP ≤ 2,5 s es bueno (2,1 s cumple), mientras que CLS ≤ 0,1 es bueno y 0,29 entra en rango deficiente (> 0,25).",
+        "d": "Aplica un umbral erróneo para CLS: el límite bueno es ≤ 0,1 y por encima de 0,25 ya se clasifica como deficiente, no a partir de 0,50."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "pág. 10"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-003",
+      "enunciado": "En una auditoría de producto, varios usuarios declaran en entrevistas que el buscador es claro, pero las grabaciones muestran abandonos reiterados al aplicar filtros. ¿Por qué se recomienda triangular estas fuentes antes de rediseñar?",
+      "etiqueta": "Triangulación de métodos",
+      "objetivo": "Justificar la triangulación entre actitudes declaradas, conducta observada e inspección del sistema.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Porque las entrevistas tienden a racionalizar y quedar bien, mientras que la conducta observada no revela motivos.",
+        "b": "Porque las grabaciones revelan las causas cognitivas del abandono, pero necesitan entrevistas para confirmar que ocurrió.",
+        "c": "Porque la inspección experta sustituye observar usuarios cuando discrepan las entrevistas y los datos de uso.",
+        "d": "Porque un hallazgo alcanza solidez metodológica cuando coincide exactamente en tres fuentes de carácter cuantitativo."
+      },
+      "correcta": "a",
+      "explicacion": "La triangulación compensa los límites de cada vía: lo que dicen las personas (entrevistas y encuestas) racionaliza, olvida y busca quedar bien; lo que hacen (test, analítica y grabaciones) describe conductas sin explicar sus motivos. Un hallazgo resulta sólido cuando aparece por al menos dos vías distintas.",
+      "motivos": {
+        "b": "Invierte los papeles: las grabaciones y la analítica muestran qué ocurre (conducta), pero no explican por sí solas los motivos cognitivos detrás del abandono.",
+        "c": "Atribuye a la inspección experta capacidad observacional: la inspección analiza lo que el sistema permite y predice problemas sin observar usuarios reales.",
+        "d": "Exagera el criterio de solidez y restringe el enfoque a fuentes cuantitativas; un hallazgo es sólido al confirmarse por dos vías distintas, combinando fuentes cualitativas y cuantitativas."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "págs. 12-13"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-004",
+      "enunciado": "Al planificar una evaluación heurística sobre un prototipo funcional antes de pasar a pruebas con usuarios, ¿qué práctica metodológica maximiza la cobertura de hallazgos sin distorsionar el proceso?",
+      "etiqueta": "Evaluación heurística",
+      "objetivo": "Aplicar el procedimiento adecuado de evaluación heurística con varios evaluadores independientes.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Asignar a tres o cinco expertos una inspección individual en dos pasadas y consolidar después los duplicados.",
+        "b": "Reunir a tres o cinco expertos en una misma sala para revisar juntos cada pantalla y consensuar los problemas.",
+        "c": "Encargar la revisión a un especialista experimentado para evitar duplicidades y prescindir luego del test real.",
+        "d": "Entregar a un grupo de usuarios finales las diez heurísticas de Nielsen para que clasifiquen fallos al navegar."
+      },
+      "correcta": "a",
+      "explicacion": "La evaluación heurística requiere 3–5 evaluadores independientes que inspeccionen por separado (primero para entender el flujo y luego para detectar infracciones) porque el solapamiento entre expertos es bajo; después se ponen en común los registros para eliminar duplicados y priorizar.",
+      "motivos": {
+        "b": "La inspección conjunta desde el inicio introduce sesgo de conformidad y reduce la diversidad de hallazgos que aporta el trabajo independiente previo.",
+        "c": "Un solo evaluador detecta alrededor del 35 % de los problemas y, además, la inspección predice fallos pero nunca sustituye al test con usuarios, sino que lo prepara.",
+        "d": "Confunde una técnica de inspección experta con una prueba de usuarios; aplicar heurísticas exige criterio especializado y no se delega en los participantes."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "pág. 14"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-005",
+      "enunciado": "Un defecto del carrito aparece a menudo, retrasa seriamente la compra y se repite en varias pantallas, pero corregirlo exige rehacer parte de la arquitectura del servidor. ¿Cómo debe clasificarse y priorizarse en el informe?",
+      "etiqueta": "Severidad y priorización",
+      "objetivo": "Combinar los factores de severidad con el coste de corrección para decidir acciones de rediseño.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Severidad alta determinada por el impacto comercial del fallo, y acción de «arreglar ya» como retoque inmediato.",
+        "b": "Severidad media al compensarse el impacto con el coste técnico, y acción de «si sobra tiempo» en un lote menor.",
+        "c": "Severidad alta por frecuencia, impacto y persistencia, y decisión de «planificar» en la hoja de ruta con fecha.",
+        "d": "Severidad baja al permitir completar el pago con esfuerzo, y acción de «no tocar» dejando constancia documental."
+      },
+      "correcta": "c",
+      "explicacion": "La severidad integra tres factores (frecuencia × impacto × persistencia), por lo que en este caso es alta. Al cruzar severidad alta con coste de corrección alto en la matriz de priorización, la acción correspondiente es «planificar» la solución en la hoja de ruta con una fecha asignada.",
+      "motivos": {
+        "a": "Reduce la severidad al impacto y aplica la categoría «arreglar ya», reservada para problemas de severidad alta con coste de corrección bajo.",
+        "b": "Mezcla el coste técnico dentro del cálculo de la severidad (son ejes independientes) y relega el fallo a «si sobra tiempo», propio de severidad baja y coste bajo.",
+        "d": "Infravalora la severidad porque un problema que retrasa gravemente el trabajo corresponde a severidad mayor (3), y «no tocar» aplica a severidad baja con coste alto."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "pág. 16"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-006",
+      "enunciado": "En un recorrido cognitivo de primer uso, una persona quiere cancelar su suscripción y percibe en pantalla el botón «Gestionar plan», pero no lo pulsa porque supone que solo sirve para ampliar la tarifa. ¿Cuál de las cuatro puertas falla?",
+      "etiqueta": "Recorrido cognitivo",
+      "objetivo": "Identificar la causa concreta de un fallo de aprendizaje mediante las cuatro preguntas del recorrido cognitivo.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "La primera puerta: la persona no intenta conseguir el efecto correcto en ese punto de la tarea.",
+        "b": "La segunda puerta: la persona no advierte que la acción correcta está visible y disponible.",
+        "c": "La cuarta puerta: tras ejecutar la acción, la persona no percibe progreso hacia su objetivo.",
+        "d": "La tercera puerta: la persona no asocia la acción disponible con el efecto que está buscando."
+      },
+      "correcta": "d",
+      "explicacion": "En el recorrido cognitivo, el usuario tiene clara su intención (puerta 1) y percibe el botón «Gestionar plan» (puerta 2), pero falla en la tercera puerta porque la etiqueta no le permite asociar ese control con el efecto deseado de cancelar la suscripción.",
+      "motivos": {
+        "a": "La primera puerta se supera porque la persona sabe qué efecto busca conseguir en ese paso: cancelar su suscripción.",
+        "b": "La segunda puerta también se cumple porque el enunciado indica que la persona advierte el botón visible en pantalla.",
+        "c": "La cuarta puerta evalúa la retroalimentación posterior a la acción, pero en este caso la persona ni siquiera llega a pulsar el control."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "pág. 17"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-007",
+      "enunciado": "Un asistente con IA evoluciona de redactar sugerencias de viaje en un chat a reservar vuelos y efectuar cargos bancarios en nombre del usuario. Además de las diez heurísticas de Nielsen y los seis criterios generativos, ¿qué dos criterios específicos deben añadirse a la inspección?",
+      "etiqueta": "Evaluación de sistemas con IA",
+      "objetivo": "Diferenciar los criterios adicionales exigibles cuando un sistema de IA actúa en nombre de la persona.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Transparencia sobre el uso de IA y explicabilidad de las fuentes que respaldan cada recomendación.",
+        "b": "Confianza calibrada para expresar incertidumbre y gestión del fallo ante peticiones fuera de alcance.",
+        "c": "Alcance de la delegación para fijar confirmaciones y trazabilidad auditable de cada acción ejecutada.",
+        "d": "Mantenimiento del contexto conversacional y control de reversibilidad para deshacer borradores previos."
+      },
+      "correcta": "c",
+      "explicacion": "Cuando un sistema de IA pasa de generar respuestas a actuar en nombre de la persona (agentes), a las diez heurísticas de Nielsen y los seis criterios generativos se suman dos específicos: el alcance de la delegación (qué puede hacer por su cuenta y qué exige confirmación previa) y la trazabilidad (registro auditable de qué hizo, cuándo y con qué datos).",
+      "motivos": {
+        "a": "Transparencia y explicabilidad pertenecen al bloque de los seis criterios que ya aplicaban cuando el sistema se limitaba a generar respuestas.",
+        "b": "Confianza calibrada y gestión del fallo forman parte de los seis criterios base para sistemas generativos, no del añadido propio de la acción delegada.",
+        "d": "Contexto y control/reversibilidad corresponden igualmente a los seis criterios de sistemas generativos y no cubren los límites de delegación ni la auditoría de acciones."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "pág. 18"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-008",
+      "enunciado": "En un estudio de usabilidad de una intranet corporativa, una empleada acepta realizar las tareas pero rechaza ser grabada en vídeo; además, el equipo propone subir audios a un transcriptor externo e inferir frustración mediante biometría facial. ¿Qué decisión es conforme al RGPD y al Reglamento (UE) 2024/1689?",
+      "etiqueta": "Ética, RGPD y consentimiento",
+      "objetivo": "Aplicar las exigencias legales y éticas de consentimiento, cesión de datos y biometría en estudios con usuarios.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Excluir a la empleada por no dejarse grabar, usar biometría facial sin vídeo y subir el audio al transcriptor.",
+        "b": "Hacer la sesión con notas, declarar cualquier cesión a terceros y descartar la inferencia biométrica de emociones.",
+        "c": "Sustituir el consentimiento escrito por uno verbal, anonimizar el informe y limitar la biometría a personal interno.",
+        "d": "Grabar el audio sin declarar el transcriptor externo, considerando que una transcripción textual no es dato personal."
+      },
+      "correcta": "b",
+      "explicacion": "La grabación no puede ser requisito para participar: si alguien la rechaza, la sesión se realiza con notas. Asimismo, subir grabaciones o transcripciones a servicios externos es una cesión de datos personales que debe declararse, y el Reglamento (UE) 2024/1689 prohíbe inferir emociones mediante biometría en contextos laborales o educativos.",
+      "motivos": {
+        "a": "Vulnera tres exigencias: excluye indebidamente a quien rechaza ser grabado, aplica biometría emocional prohibida en el trabajo y oculta una cesión de datos a terceros.",
+        "c": "El consentimiento informado debe firmarse por escrito antes de empezar y la prohibición de inferir emociones por biometría rige precisamente en entornos laborales y educativos.",
+        "d": "Subir audios o transcripciones a una herramienta externa constituye una cesión de datos personales que exige declaración previa y base legal."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "págs. 19 y 23"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-009",
+      "enunciado": "Una plataforma universitaria tiene dos perfiles diferenciados (docentes y alumnado). Se busca primero descubrir problemas cualitativos de uso en una ronda inicial y, más adelante, comparar estadísticamente tiempos de tarea entre dos diseños. ¿Qué tamaño muestral responde a ambos objetivos?",
+      "etiqueta": "Tamaño de muestra",
+      "objetivo": "Dimensionar adecuadamente el número de participantes según perfiles y finalidad exploratoria o comparativa.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Cinco personas por perfil (diez en total) para descubrir problemas y al menos veinte por grupo para medir tiempos.",
+        "b": "Cinco personas en total repartidas entre ambos perfiles para descubrir problemas y diez por grupo para comparar tiempos.",
+        "c": "Quince personas por perfil en una única ronda sin rediseño para detectar todo y cinco por grupo para comparar tiempos.",
+        "d": "Treinta personas por perfil en formato moderado para descubrir problemas y diez en total para las métricas comparativas."
+      },
+      "correcta": "a",
+      "explicacion": "Para descubrir problemas se recomiendan cinco participantes por cada perfil de usuario (con dos perfiles son diez en total), teniendo presente el rango empírico de Faulkner (55 %–100 %). Para medir tiempos o tasas entre grupos con un intervalo de confianza razonable hacen falta al menos 20 personas por grupo comparado.",
+      "motivos": {
+        "b": "Confunde cinco por perfil con cinco en total (dejando infrarrepresentado cada grupo) y emplea una muestra insuficiente de diez participantes para comparar tiempos cuantitativos.",
+        "c": "Quince personas sin rediseño intermedio resultan menos eficaces que tres rondas de cinco con rediseño (3 × 5), y cinco por grupo carece de precisión para mediciones comparativas.",
+        "d": "La pauta de 30+ participantes corresponde a tests remotos no moderados para compensar abandonos y baja calidad, no a pruebas moderadas cualitativas."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "pág. 21"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-010",
+      "enunciado": "Durante un test moderado, un participante permanece quince segundos en silencio frente a un formulario y pregunta a quien modera si debe pulsar el botón «Continuar». ¿Qué respuesta preserva la validez de la observación?",
+      "etiqueta": "Moderación de sesiones",
+      "objetivo": "Aplicar técnicas de moderación neutral que eviten sesgar la conducta del participante.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Indicarle con discreción dónde está el botón correcto para evitar frustración y avanzar con las tareas pendientes.",
+        "b": "Sostener el silencio sin rescatar al participante y devolver la pregunta con «¿qué haría si estuviera en su casa?».",
+        "c": "Explicarle brevemente la lógica del formulario y preguntarle después si el diseño actual le gusta o le resulta cómodo.",
+        "d": "Detener la tarea de inmediato, pasar el cuestionario de percepción y retomar el formulario tras aclarar sus dudas."
+      },
+      "correcta": "b",
+      "explicacion": "Quien modera debe aguantar el silencio incómodo (que también es un dato), evitar rescatar a la persona antes de un bloqueo real y devolver las preguntas con formulaciones neutras como «¿qué haría si estuviera en su casa?», registrando primero lo que hace y explorando el porqué después.",
+      "motivos": {
+        "a": "Señalar la pantalla o rescatar a la persona antes de que se atasque de verdad invalida la sesión y oculta el problema real de la interfaz.",
+        "c": "Explicar la interfaz sobre la marcha sesga las tareas posteriores, y preguntar «¿le gusta?» recoge opiniones poco útiles frente a indagar «¿qué esperaba?».",
+        "d": "Interrumpir prematuramente la tarea y adelantar cuestionarios o aclaraciones rompe la observación natural y contamina la medición."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "pág. 22"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-011",
+      "enunciado": "Al finalizar una prueba de usabilidad, un participante responde a las diez afirmaciones del cuestionario SUS (ítems 1 a 10 en orden) con los valores 5, 2, 5, 3, 4, 2, 4, 3, 4 y 2. ¿Cuál es su puntuación SUS individual?",
+      "etiqueta": "Cálculo del cuestionario SUS",
+      "objetivo": "Calcular correctamente la puntuación individual del System Usability Scale aplicando la inversión de ítems pares.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "60 puntos",
+        "b": "68 puntos",
+        "c": "75 puntos",
+        "d": "85 puntos"
+      },
+      "correcta": "c",
+      "explicacion": "En el SUS los ítems impares (1, 3, 5, 7, 9 → 5, 5, 4, 4, 4) aportan respuesta − 1 (4 + 4 + 3 + 3 + 3 = 17) y los pares (2, 4, 6, 8, 10 → 2, 3, 2, 3, 2) aportan 5 − respuesta (3 + 2 + 3 + 2 + 3 = 13). La suma (17 + 13 = 30) se multiplica por 2,5, obteniendo 75 puntos.",
+      "motivos": {
+        "a": "Resulta de aplicar «respuesta − 1» a los diez ítems sin invertir los ítems pares redactados en negativo: (17 + 7) × 2,5 = 60.",
+        "b": "Corresponde a multiplicar la suma bruta (34) por 2 suponiendo un máximo de 50, omitiendo la transformación de ítems y el factor 2,5; coincide por azar con la media histórica de referencia.",
+        "d": "Proviene de multiplicar directamente la suma bruta de las diez respuestas (34) por 2,5 sin restar 1 a los impares ni invertir los pares."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "págs. 25-26"
+      },
+      "barajar": false
+    },
+    {
+      "id": "t3-012",
+      "enunciado": "Un equipo va a evaluar con personas usuarias una aplicación de formación en realidad virtual (XR). Además de las métricas básicas de tarea, ¿qué adaptaciones de medidas y protocolo resultan específicas de esta modalidad?",
+      "etiqueta": "Evaluación en voz y XR",
+      "objetivo": "Seleccionar métricas y adaptaciones de protocolo específicas para sistemas inmersivos (XR).",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Medir tasa de reconocimiento acústico, latencia y reparación del error en sesiones continuas de una hora sin pausas.",
+        "b": "Medir cinetosis (SSQ antes y después), carga de trabajo (NASA-TLX), presencia y comodidad en sesiones más breves y pausadas.",
+        "c": "Aplicar las diez heurísticas de Nielsen junto con mapas de calor web, manteniendo intacto el protocolo de escritorio.",
+        "d": "Sustituir la observación en directo por encuestas NPS al final de la jornada centradas en la tasa de tareas logradas."
+      },
+      "correcta": "b",
+      "explicacion": "En realidad extendida (XR) aparecen fallos de mareo, fatiga y alcance espacial, por lo que se incorporan medidas de cinetosis (SSQ antes y después), carga de trabajo (NASA-TLX), presencia y comodidad, junto con sesiones más cortas, pausas pautadas y un criterio explícito de parada por malestar.",
+      "motivos": {
+        "a": "Confunde las métricas de XR con las específicas de interfaces de voz (tasa de reconocimiento, reparación del error y latencia) e ignora la necesidad de acortar sesiones e incluir pausas.",
+        "c": "Las diez heurísticas de Nielsen no bastan por sí solas en entornos inmersivos (se aplican junto a heurísticas específicas) y el protocolo debe adaptarse por seguridad física.",
+        "d": "El NPS mide lealtad comercial y no usabilidad ni malestar inmersivo, y prescindir de la observación y del control de cinetosis omite riesgos clave en XR."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "pág. 30"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-013",
+      "enunciado": "Un equipo lanza una prueba A/B en su proceso de pago, la detiene al tercer día en cuanto la conversión resulta estadísticamente significativa y declara ganadora a la variante B sin revisar devoluciones ni soporte. ¿Qué fallos metodológicos ha cometido?",
+      "etiqueta": "Validez en pruebas A/B",
+      "objetivo": "Detectar sesgos de parada prematura, estacionalidad y ausencia de métricas guardarraíl en experimentos A/B.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Aplicar una asignación aleatoria al 50 % y definir una métrica primaria en lugar de optimizar cinco métricas a la vez.",
+        "b": "Realizar el experimento con tráfico real en producción en vez de limitarlo a una prueba moderada con cinco personas.",
+        "c": "Fijar previamente la hipótesis con dirección y la unidad de asignación, impidiendo averiguar por qué gana la variante.",
+        "d": "Parar al salir significativo sin análisis secuencial, exponerse a ciclos semanales o novedad y omitir guardarraíles."
+      },
+      "correcta": "d",
+      "explicacion": "En pruebas A/B, parar en cuanto aparece significación infla el efecto (el remedio riguroso es el análisis secuencial); ejecutarla solo tres días la expone a ciclos semanales y efecto novedad; y no vigilar devoluciones o soporte implica omitir métricas guardarraíl esenciales.",
+      "motivos": {
+        "a": "Repartir tráfico de forma equilibrada y definir una única métrica primaria antes de empezar son buenas prácticas obligatorias, no fallos del diseño experimental.",
+        "b": "Las pruebas A/B son evaluaciones sumativas a escala que operan precisamente sobre tráfico real en producción, no en laboratorio con cinco personas.",
+        "c": "Establecer hipótesis con dirección y unidad de asignación antes de empezar es correcto; además, ninguna prueba A/B explica por sí sola el porqué, solo qué variante gana."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "pág. 31"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-014",
+      "enunciado": "Una plataforma europea de comercio electrónico pasa sin errores una comprobación automática con axe-core y Lighthouse y concluye que cumple el Acta Europea de Accesibilidad (WCAG 2.2 nivel AA). ¿Por qué es inválida esa conclusión?",
+      "etiqueta": "Accesibilidad y capas de auditoría",
+      "objetivo": "Evaluar el alcance de las herramientas automáticas frente a la revisión manual y las pruebas con personas con discapacidad.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Porque las herramientas automáticas cubren parte de los criterios y no certifican conformidad sin revisión manual ni personas.",
+        "b": "Porque el Acta Europea de Accesibilidad aplica al sector público y exige superar ya el nivel oro de la especificación WCAG 3.0.",
+        "c": "Porque axe-core y Lighthouse miden métricas de rendimiento web y carecen de reglas para revisar contraste o etiquetas ARIA.",
+        "d": "Porque la conformidad legal requiere repetir el análisis automático en tres navegadores distintos para validar el código HTML."
+      },
+      "correcta": "a",
+      "explicacion": "Las herramientas automáticas cubren entre un tercio y algo más de la mitad de los criterios WCAG y nunca certifican conformidad. La mayor parte de los problemas reales se detecta en la capa manual (teclado, foco, orden de lectura, sentido del texto alternativo) y la capa con personas con discapacidad y tecnologías de apoyo es la única concluyente.",
+      "motivos": {
+        "b": "Desde el 28 de junio de 2025 el Acta Europea de Accesibilidad obliga también al sector privado (incluido comercio electrónico) y la norma EN 301 549 remite a WCAG 2.2 nivel AA; WCAG 3.0 sigue en borrador.",
+        "c": "Herramientas como axe-core, WAVE o Lighthouse sí detectan fallos automáticos de contraste, etiquetas ausentes, encabezados rotos y roles mal usados, aunque esa capa no baste.",
+        "d": "Repetir comprobaciones automáticas en varios navegadores no sustituye la revisión manual ni la evaluación concluyente con personas usuarias de tecnologías de apoyo."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "págs. 32-34"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-015",
+      "enunciado": "Para ahorrar tiempo y presupuesto, un equipo propone sustituir las pruebas con personas usuarias por «usuarios sintéticos» generados con modelos de lenguaje y utilizar además IA para transcribir entrevistas previas. ¿Qué valoración rigurosa corresponde?",
+      "etiqueta": "IA y usuarios sintéticos",
+      "objetivo": "Distinguir las tareas donde la IA acelera el análisis de aquellas donde no sustituye la evidencia empírica.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Es viable sustituir las pruebas reales con suficientes perfiles sintéticos porque reproducen fielmente los casos minoritarios.",
+        "b": "Conviene prescindir de la IA al transcribir o codificar y reservarla para asignar directamente la puntuación de usabilidad.",
+        "c": "Los usuarios sintéticos resultan idóneos para la evaluación sumativa en producción, dejando las personas reales para explorar.",
+        "d": "La IA ayuda a transcribir y codificar bajo revisión, pero los usuarios sintéticos son complacientes y no generan evidencia."
+      },
+      "correcta": "d",
+      "explicacion": "La IA acelera el análisis (transcribir, traducir, proponer una primera codificación revisada o redactar guiones piloto), pero no genera evidencia empírica: los usuarios sintéticos predicen mal la conducta real, tienden a ser complacientes, heredan sesgos del modelo y borran los casos minoritarios.",
+      "motivos": {
+        "a": "Una de las limitaciones principales de los usuarios sintéticos es que heredan los sesgos del modelo y borran los casos minoritarios en lugar de reproducirlos fielmente.",
+        "b": "Invierte el criterio: la IA sí ayuda a transcribir y codificar inicialmente con revisión humana, mientras que un modelo que puntúa usabilidad produce lo plausible sin observar conductas reales.",
+        "c": "Los usuarios simulados sirven para prepararse (ensayar guiones o anticipar objeciones), nunca para sustituir estudios evaluativos con personas reales."
+      },
+      "referencia": {
+        "archivo": "Evaluación de UX y UI - 39sld.pdf",
+        "paginas": "pág. 38"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-016",
+      "enunciado": "Tras recoger tiempos de tarea y recuentos de errores en una prueba cuantitativa de interfaz, el equipo debe sintetizar la distribución de los datos antes de contrastar diferencias entre dos versiones. ¿Qué conjunto de recursos corresponde a la estadística descriptiva?",
+      "etiqueta": "Análisis de datos cuantitativos",
+      "objetivo": "Distinguir las medidas de estadística descriptiva de otros recursos de análisis y representación cuantitativa.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Entrevistas abiertas, codificación temática de comentarios y agrupación de citas literales.",
+        "b": "Medias, medianas, desviaciones típicas y el valor más repetido de la distribución medida.",
+        "c": "Recorridos cognitivos, listas de principios heurísticos y capturas anotadas de pantalla.",
+        "d": "Validadores de hojas de estilo, comprobadores de enlaces rotos y simuladores de daltonismo."
+      },
+      "correcta": "b",
+      "explicacion": "En el análisis de datos cuantitativos de UX, junto a tablas, gráficas, rankings y tests estadísticos, la estadística descriptiva sintetiza los resultados mediante medias, medianas, desviaciones y el valor más repetido (moda).",
+      "motivos": {
+        "a": "Corresponde al tratamiento de datos cualitativos (agrupación y codificación de comentarios), no a medidas de estadística descriptiva sobre variables numéricas.",
+        "c": "Se trata de técnicas y artefactos de inspección experta e informes de hallazgos, no de estadísticos descriptivos.",
+        "d": "Son herramientas automáticas de validación técnica de la interfaz, ajenas al resumen estadístico de métricas cuantitativas de uso."
+      },
+      "referencia": {
+        "archivo": "12. Evaluación de UX.pdf",
+        "paginas": "pág. 17"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-017",
+      "enunciado": "Al evaluar la eficiencia y el control percibido en una aplicación de escritorio compleja, se observa que los usuarios alcanzan la meta pero dan muchos rodeos, repiten comandos erróneos e ignoran la mitad de las opciones del menú. ¿Qué práctica encaja con el catálogo clásico de métricas cuantitativas?",
+      "etiqueta": "Métricas cuantitativas de fricción",
+      "objetivo": "Seleccionar indicadores cuantitativos específicos de fricción y fijar previamente sus casos mejor y peor.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Registrar el porcentaje final de tareas logradas, considerando que los rodeos y comandos ignorados no afectan si hay éxito.",
+        "b": "Definir los valores aceptables tras observar las sesiones para ajustar las metas al rendimiento medio del grupo evaluado.",
+        "c": "Contabilizar rodeos, errores repetidos y comandos nunca usados, contrastándolos con un caso mejor y otro peor previstos.",
+        "d": "Reemplazar los registros de interacción por el porcentaje de participantes que declaran preferir el sistema en una encuesta."
+      },
+      "correcta": "c",
+      "explicacion": "El catálogo de datos cuantitativos contempla indicadores específicos de fricción e interacción como el número de veces que los usuarios usan un rodeo, las repeticiones en comandos erróneos y los comandos disponibles nunca usados, recomendando fijar de antemano un caso mejor y otro peor previstos para evaluar los resultados.",
+      "motivos": {
+        "a": "El porcentaje de finalización mide logro, pero oculta problemas graves de eficiencia, diseño de comandos y pérdida de control que reflejan los rodeos y errores repetidos.",
+        "b": "Establecer umbrales a posteriori introduce sesgo de confirmación; el caso mejor y peor por métrica debe preverse antes de recoger los datos.",
+        "d": "Las preferencias declaradas complementan la evaluación, pero no reemplazan los registros objetivos de rodeos, errores y uso real de comandos."
+      },
+      "referencia": {
+        "archivo": "12. Evaluación de UX.pdf",
+        "paginas": "págs. 18-19"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-018",
+      "enunciado": "Antes de publicar un portal web informativo, el equipo quiere verificar de forma automatizada la corrección sintáctica del código HTML, las hojas de estilo CSS, el canal RSS y la integridad de los hipervínculos. ¿Qué combinación de validadores del compendio clásico cubre ese alcance?",
+      "etiqueta": "Validación de estándares y enlaces",
+      "objetivo": "Seleccionar validadores técnicos adecuados para estándares de marcado, estilos, sindicación y enlaces.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Comprobadores de velocidad y peso de descarga junto con simuladores de pantalla pequeña en navegadores móviles.",
+        "b": "Analizadores de legibilidad textual junto con revisores automáticos de ortografía, gramática y estilo editorial.",
+        "c": "Sistemas de registro de clics y tiempos de ratón junto con análisis de rutas sacádicas y mapas de calor visuales.",
+        "d": "Validadores de marcado, CSS y RSS del W3C junto con comprobadores de enlaces rotos como w3c checklink o LinkChecker."
+      },
+      "correcta": "d",
+      "explicacion": "El compendio de validadores agrupa la adecuación a estándares mediante los validadores del W3C para marcas HTML, CSS y canales RSS, y complementa la verificación estructural con comprobadores de enlaces rotos como w3c checklink y LinkChecker.",
+      "motivos": {
+        "a": "Las pruebas de descarga y los simuladores de pantalla evalúan rendimiento y adaptación visual, sin validar sintaxis HTML, CSS, RSS ni enlaces rotos.",
+        "b": "Las herramientas de legibilidad y corrección lingüística revisan la calidad de los textos, no la adecuación técnica a estándares web ni hipervínculos.",
+        "c": "El registro de clics y el seguimiento ocular recogen datos conductuales con personas usuarias, no son validadores automáticos de estándares técnicos."
+      },
+      "referencia": {
+        "archivo": "12. Evaluación de UX.pdf",
+        "paginas": "págs. 25 y 32"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-019",
+      "enunciado": "Un panel de monitorización distingue alertas críticas y avisos normales mediante tonos rojos y verdes sobre fondos grises. Para comprobar que el sistema es utilizable por personas con daltonismo, ¿qué enfoque de validación cromática resulta más adecuado?",
+      "etiqueta": "Validación de color y daltonismo",
+      "objetivo": "Aplicar herramientas de contraste y simulación de deficiencias cromáticas en la evaluación de interfaces.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Combinar un comprobador de contraste WCAG con simuladores de daltonismo (Color Oracle, vischeck) o vista en blanco y negro.",
+        "b": "Comprobar la validez sintáctica de las reglas de color en el validador CSS del W3C para asegurar su legibilidad visual.",
+        "c": "Abrir el panel en la Vista Dispositivo de Chrome para confirmar que la paleta cromática se escala en pantalla pequeña.",
+        "d": "Aumentar la saturación del rojo y del verde sin revisar contraste ni simulación cromática para reforzar su diferenciación."
+      },
+      "correcta": "a",
+      "explicacion": "La evaluación cromática combina la comprobación del contraste conforme a WCAG (como wcag-contrast-checker) con la simulación de la percepción de personas daltónicas mediante herramientas como Color Oracle, el plugin vischeck o la visualización en blanco y negro.",
+      "motivos": {
+        "b": "El validador CSS del W3C comprueba la sintaxis del código de estilos, pero no evalúa la relación de contraste ni la distinguibilidad para personas con daltonismo.",
+        "c": "La Vista Dispositivo comprueba adaptación de pantalla y diseño responsive, pero no simula deficiencias en la percepción del color.",
+        "d": "Subir la saturación del rojo y del verde no resuelve la confusión típica del daltonismo rojo-verde si mantienen luminosidad similar o carecen de señales redundantes."
+      },
+      "referencia": {
+        "archivo": "12. Evaluación de UX.pdf",
+        "paginas": "pág. 30"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t3-020",
+      "enunciado": "Una web institucional presenta párrafos muy densos con erratas frecuentes y desbordamientos visuales en teléfonos pequeños. ¿Qué combinación de comprobaciones del compendio de validadores aborda directamente ambos problemas?",
+      "etiqueta": "Validación adaptable y textual",
+      "objetivo": "Relacionar los problemas de maquetación adaptable y redacción con sus validadores específicos.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Pruebas de peso y velocidad de descarga en Pingdom junto con la validación de canales RSS en el servicio del W3C.",
+        "b": "Seguimiento ocular con rutas sacádicas junto con la comprobación automática de enlaces rotos en la arquitectura web.",
+        "c": "Vistas de diseño adaptable (Firefox/Chrome) o Total Validator junto con analizadores de legibilidad y ortografía.",
+        "d": "Comprobadores automáticos de contraste cromático junto con el registro de clics y tiempos mediante software de trazas."
+      },
+      "correcta": "c",
+      "explicacion": "El compendio de validadores aborda la revisión multinavegador y de pantallas pequeñas mediante la Vista de diseño adaptable de Firefox, la Vista Dispositivo de Chrome o Total Validator (que además ofrece corrección ortográfica), y cubre la calidad textual con herramientas de complejidad/legibilidad (ReadabilityTest, ImproveIt) y de ortografía, gramática y estilo (stylus).",
+      "motivos": {
+        "a": "La velocidad de descarga y la validación RSS no detectan problemas de diseño adaptable en pantallas pequeñas ni errores de ortografía o legibilidad.",
+        "b": "Las rutas sacádicas analizan exploración visual y los comprobadores de enlaces revisan URLs activas, sin diagnosticar erratas ni desbordamientos responsive.",
+        "d": "El contraste cromático y el registro de clics evalúan visibilidad del color y trazas de interacción, no densidad textual ni adaptación de maquetación."
+      },
+      "referencia": {
+        "archivo": "12. Evaluación de UX.pdf",
+        "paginas": "págs. 27 y 29"
+      },
+      "barajar": true
+    }
+  ]
+}

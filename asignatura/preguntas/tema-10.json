@@ -1,0 +1,507 @@
+{
+  "id": "usecases-transacciones-pruebas",
+  "titulo": "Casos de Uso, Transacciones y Pruebas Automatizadas",
+  "descripcion": "Diseño de casos de uso complejos, propiedades ACID, concurrencia, niveles de aislamiento, gestión de transacciones y pruebas automatizadas.",
+  "preguntas": [
+    {
+      "id": "t10-001",
+      "enunciado": "En la arquitectura Clean de Tienda de Animales se necesita implementar una operación que descuenta existencias de varios artículos, registra la expedición del pedido y confirma o revierte todo en bloque. ¿En qué componente debe situarse la coordinación del flujo y el control transaccional?",
+      "etiqueta": "Responsabilidades Clean Architecture",
+      "objetivo": "Diferenciar las responsabilidades de Domain Entity, Application Service y Use Case en Clean Architecture.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "En el Use Case, porque orquesta varias operaciones para cumplir un objetivo de negocio y controla la unidad transaccional completa.",
+        "b": "En la capa de Presentación, porque recibe las peticiones externas y coordina cuándo cada servicio debe confirmar o revertir sus cambios.",
+        "c": "En la Domain Entity, porque modela los datos del negocio y debe encapsular tanto el estado como el inicio y cierre de cada transacción.",
+        "d": "En un Application Service individual, porque centraliza las operaciones CRUD y gestiona la unidad transaccional completa de varias entidades."
+      },
+      "correcta": "a",
+      "explicacion": "Según el reparto de responsabilidades en Clean Architecture, el Use Case orquesta múltiples operaciones para cumplir un objetivo de negocio y controla la unidad transaccional completa, mientras que los servicios se centran en una entidad y las entidades modelan los datos sin flujo transaccional.",
+      "motivos": {
+        "b": "La capa de Presentación (MVC, REST o CLI) se limita a invocar servicios o casos de uso sin asumir el control de las transacciones.",
+        "c": "La Domain Entity representa la estructura de datos y reglas del negocio, pero no contiene el flujo transaccional.",
+        "d": "Un Application Service ejecuta operaciones CRUD y lógicas centradas en una entidad (como stock o estado), no la orquestación transaccional completa."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 3-4"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-002",
+      "enunciado": "En la arquitectura Clean de Tienda de Animales, ¿qué función cumple la interfaz `IUnitOfWork` definida en los contratos de la aplicación?",
+      "etiqueta": "Contrato IUnitOfWork",
+      "objetivo": "Comprender cómo IUnitOfWork desacopla la capa de aplicación de los detalles del ORM.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Exponer el contexto de Entity Framework a la capa de presentación para que cada controlador gestione sesiones independientes.",
+        "b": "Reemplazar a los servicios de aplicación trasladando a la capa de infraestructura las reglas de descuento y control de stock.",
+        "c": "Aislar la capa de aplicación respecto al ORM concreto exponiendo los repositorios y las operaciones del ciclo transaccional.",
+        "d": "Sustituir a las interfaces de repositorio ejecutando consultas LINQ directas sobre las tablas desde las entidades de dominio."
+      },
+      "correcta": "c",
+      "explicacion": "`IUnitOfWork` (que extiende `IAsyncDisposable`) actúa como contrato que aísla los detalles del ORM: expone las propiedades de repositorio necesarias y los métodos `BeginTransactionAsync`, `CommitAsync` y `RollbackAsync`, cuya implementación concreta reside en Infrastructure.",
+      "motivos": {
+        "a": "La interfaz oculta el ORM (`DbContext` o NHibernate) en lugar de exponerlo a la presentación.",
+        "b": "Las reglas centradas en la entidad pertenecen a los servicios de aplicación y no se desplazan a la capa de infraestructura.",
+        "d": "Los repositorios siguen existiendo como interfaces específicas expuestas a través de `IUnitOfWork`, y el dominio no ejecuta consultas directas."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 3, 6"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-003",
+      "enunciado": "En los proyectos generados con HARIA, `PedidoUseCase` se define como `public sealed partial class` y el código añadido por el equipo se guarda en carpetas `manual/`. ¿Qué necesidad arquitectónica cubre esta organización?",
+      "etiqueta": "Composición partial y código manual",
+      "objetivo": "Analizar cómo la composición con partial y la separación de directorios protegen el código manual frente a regeneraciones.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Permite sustituir los contratos de repositorio generados por implementaciones estáticas directamente dentro del dominio.",
+        "b": "Permite crear subclases de `PedidoUseCase` en la infraestructura para adaptar las transacciones a distintos motores relacionales.",
+        "c": "Permite ejecutar los métodos manuales de forma aislada sin compartir el constructor ni el `IUnitOfWork` del caso de uso.",
+        "d": "Permite incorporar lógica y pruebas propias del equipo sin perderlas cuando se vuelve a regenerar el código base."
+      },
+      "correcta": "d",
+      "explicacion": "La declaración `partial` permite repartir una misma clase entre ficheros generados (regenerables) y ficheros en `manual/` (regiones protegidas del equipo), de modo que el código y las pruebas manuales sobreviven a futuras regeneraciones de HARIA.",
+      "motivos": {
+        "a": "El código manual utiliza las interfaces de repositorio inyectadas a través de `IUnitOfWork`, no implementaciones estáticas en el dominio.",
+        "b": "La clase está marcada como `sealed`, precisamente para impedir la herencia; la adaptación al ORM se resuelve con `IUnitOfWork`.",
+        "c": "Los métodos añadidos en la parte manual de la clase `partial` comparten los campos y constructores (`_unitOfWork`) con la parte generada."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 5, 35, 48"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-004",
+      "enunciado": "Dentro de la clasificación de operaciones de HARIA, un desarrollador necesita ampliar una operación estándar generada para incorporar una validación adicional sobre una entidad. ¿A qué categoría corresponde este tipo de intervención?",
+      "etiqueta": "Categorías de operaciones HARIA",
+      "objetivo": "Clasificar correctamente las operaciones Custom, Customized, ReadFilter y CustomTransaction en HARIA.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "`CustomTransaction`, porque orquesta varias operaciones complejas en `UseCases/manual` bajo una transacción.",
+        "b": "`Custom`, porque consiste en escribir desde cero una operación completamente nueva en el servicio.",
+        "c": "`Customized`, porque modifica o amplía el comportamiento de una operación estándar existente.",
+        "d": "`ReadFilter`, porque define una consulta generada mediante HQL o LINQ que filtra entidades concretas."
+      },
+      "correcta": "c",
+      "explicacion": "En la taxonomía de HARIA, `Customized` identifica precisamente el cambio o ampliación de una operación estándar generada, diferenciándose de las operaciones creadas íntegramente a mano (`Custom`).",
+      "motivos": {
+        "a": "`CustomTransaction` se reserva para orquestaciones complejas en `UseCases/manual` que agrupan múltiples pasos en una única transacción.",
+        "b": "`Custom` corresponde a una operación o regla nueva escrita completamente a mano, no a la ampliación de una estándar.",
+        "d": "`ReadFilter` designa consultas de lectura generadas a partir de HQL o LINQ cuya semántica de filtrado debe probarse."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 46-47"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-005",
+      "enunciado": "En el caso práctico RentACar, las reservas utilizan intervalos semiabiertos `[inicio, fin)` con la condición de solapamiento `inicioNueva < finExistente && finNueva > inicioExistente`. Si un vehículo tiene una reserva del 10 al 14 de mayo y se solicita el mismo coche del 14 al 17 de mayo, ¿qué resultado produce la comprobación?",
+      "etiqueta": "Solapamiento de intervalos en RentACar",
+      "objetivo": "Aplicar la regla de solapamiento de intervalos semiabiertos a un caso frontera de reservas.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "No existe solapamiento, porque `finNueva > inicioExistente` resulta falso al tratarse de una reserva posterior.",
+        "b": "No existe solapamiento, porque `inicioNueva < finExistente` resulta falso cuando el inicio coincide con el fin previo.",
+        "c": "Existe solapamiento, porque el día 14 figura en ambos rangos y la condición evalúa igualdad en los dos extremos.",
+        "d": "Existe solapamiento, porque los intervalos semiabiertos excluyen la fecha inicial e incluyen la fecha final en el rango."
+      },
+      "correcta": "b",
+      "explicacion": "Al evaluar `14 < 14 && 17 > 10`, la primera comparación es falsa, por lo que no hay solapamiento. Con intervalos semiabiertos `[inicio, fin)`, el día de fin de una reserva puede coincidir exactamente con el inicio de la siguiente.",
+      "motivos": {
+        "a": "En realidad `17 > 10` es verdadero; la condición resulta falsa por el primer término (`14 < 14`), no por el segundo.",
+        "c": "La condición usa desigualdades estrictas (`<` y `>`), por lo que la coincidencia exacta en la frontera no produce solapamiento.",
+        "d": "Un intervalo semiabierto `[inicio, fin)` incluye `inicio` y excluye `fin`, justo lo contrario de lo que afirma esta opción."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 59, 63"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-006",
+      "enunciado": "Según las reglas de disponibilidad por fechas y diseño propuesto en RentACar, cuando se tramita una reserva futura válida y hay dos coches libres de la misma categoría sin reservas solapadas, ¿cómo debe proceder el caso de uso?",
+      "etiqueta": "Reglas de negocio en RentACar",
+      "objetivo": "Aplicar las reglas de selección de vehículo y estado para reservas futuras en RentACar.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Elegir un vehículo de esa categoría desempatando por identificador y no cambiar todavía su estado a «Alquilado».",
+        "b": "Seleccionar cualquier coche disponible de categoría superior si tiene menor identificador y marcarlo como «Alquilado».",
+        "c": "Descartar la reserva automática por empate entre vehículos y devolver la lista para que el cliente elija uno.",
+        "d": "Elegir un vehículo de esa categoría desempatando por identificador y pasar de inmediato su estado a «Alquilado»."
+      },
+      "correcta": "a",
+      "explicacion": "Las reglas de disponibilidad por fechas establecen que debe elegirse un coche de la misma categoría sin reservas solapadas, desempatando por identificador, y advierten explícitamente que una reserva futura no convierte todavía el estado del coche en «Alquilado».",
+      "motivos": {
+        "b": "La regla exige la misma categoría solicitada y tampoco permite marcar el vehículo como «Alquilado» por una reserva futura.",
+        "c": "El empate entre coches disponibles se resuelve automáticamente mediante el identificador, sin cancelar ni delegar la operación.",
+        "d": "Una reserva futura no debe cambiar aún el estado del coche a «Alquilado», ya que impediría otras gestiones basadas en el estado actual."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "pág. 59"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-007",
+      "enunciado": "Un equipo envuelve varias operaciones sobre repositorios dentro de un bloque `try/catch` con confirmación y reversión explícitas, y concluye que con ello quedan garantizadas por completo las cuatro propiedades ACID. ¿Por qué es insuficiente esa conclusión?",
+      "etiqueta": "Garantías ACID y motor de BD",
+      "objetivo": "Analizar las dependencias reales de las propiedades ACID más allá del control de excepciones en código.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Porque un bloque `try/catch` cubre la durabilidad, pero impide invocar la confirmación explícita en repositorios asíncronos.",
+        "b": "Porque las propiedades de consistencia y aislamiento dependen del lenguaje de programación y no del motor relacional.",
+        "c": "Porque el manejo de excepciones en el caso de uso desactiva el registro de transacciones internas del ORM.",
+        "d": "Porque el cumplimiento efectivo de ACID depende también del motor de base de datos y del aislamiento configurado."
+      },
+      "correcta": "d",
+      "explicacion": "El control de flujo con `try/catch` ayuda a coordinar `CommitAsync` y `RollbackAsync`, pero garantizar ACID en la práctica depende además del motor de base de datos utilizado y del nivel de aislamiento configurado.",
+      "motivos": {
+        "a": "La durabilidad tras el commit depende del motor de persistencia, y `try/catch` es compatible con llamadas asíncronas a `CommitAsync`.",
+        "b": "Al contrario: el aislamiento frente a concurrencia y el soporte transaccional dependen directamente del motor de base de datos.",
+        "c": "Envolver la transacción en `try/catch` es el patrón estándar en los casos de uso y no desactiva las transacciones del ORM."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "pág. 8"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-008",
+      "enunciado": "En `ReservaUseCase.RealizarReservaAsync` (RentACar), un desarrollador propone que `ServiceReserva` confirme su propia transacción al crear la reserva y `ServiceFactura` abra otra distinta para facturar. ¿Qué problema grave introduce este enfoque?",
+      "etiqueta": "Límite transaccional en UseCase",
+      "objetivo": "Evaluar por qué los servicios invocados en un mismo caso de uso deben compartir una única transacción.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Si cada servicio abre su propia transacción, `IUnitOfWork` impide invocar el segundo repositorio hasta cerrar la aplicación.",
+        "b": "Si falla la facturación tras crearse la reserva, esta quedaría confirmada y se rompería la atomicidad del caso de uso.",
+        "c": "Si la reserva se confirma por separado, el cálculo del importe con `TimeSpan` no puede acceder al precio diario del coche.",
+        "d": "Si se emplean dos transacciones independientes, el caso de uso no puede lanzar `ModelException` al detectar una precondición falsa."
+      },
+      "correcta": "b",
+      "explicacion": "Todos los servicios y repositorios de un mismo caso de uso deben compartir el mismo `IUnitOfWork` y la misma transacción. Si `ServiceReserva` confirma por su cuenta y falla la creación de la factura, quedarían datos parciales inconsistentes en la base de datos.",
+      "motivos": {
+        "a": "El riesgo es la pérdida de atomicidad ante fallos intermedios, no un bloqueo permanente de `IUnitOfWork` hasta cerrar la aplicación.",
+        "c": "Leer `PrecioDia` del coche para calcular el importe es independiente de que se compartan o no las transacciones de escritura.",
+        "d": "Lanzar `ModelException` sigue siendo posible, pero el rollback posterior no desharía lo que otra transacción ya confirmó."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 11, 62"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-009",
+      "enunciado": "En la implementación de `UnitOfWork` con Entity Framework (`Infrastructure/UnitOfWork.cs`), ¿qué secuencia realiza el método `CommitAsync()` y qué excepción lanza si falla la confirmación?",
+      "etiqueta": "UnitOfWork con Entity Framework",
+      "objetivo": "Analizar la secuencia interna de guardado, confirmación y manejo de errores en UnitOfWork con EF.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Inicia una nueva transacción con `BeginTransactionAsync()` por cada entidad pendiente y propaga la excepción original sin envolverla.",
+        "b": "Confirma primero la transacción en el motor, llama después a `SaveChangesAsync()` y envuelve los errores en `ModelException`.",
+        "c": "Ejecuta `SaveChangesAsync()` sin liberar la transacción activa para reutilizarla en el siguiente caso de uso y lanza `ModelException`.",
+        "d": "Invoca `SaveChangesAsync()`, confirma y libera la transacción activa dejándola en `null`, y envuelve errores en `DataException`."
+      },
+      "correcta": "d",
+      "explicacion": "En `Infrastructure/UnitOfWork.cs`, `CommitAsync()` ejecuta primero `await _dbContext.SaveChangesAsync()`, luego comprueba si `_transaction` no es nula para llamar a `CommitAsync()`, `DisposeAsync()` y asignar `_transaction = null`; ante cualquier excepción, lanza una `DataException`.",
+      "motivos": {
+        "a": "`CommitAsync()` no abre nuevas transacciones ni deja la excepción sin envolver: la captura y lanza `DataException`.",
+        "b": "Es necesario persistir los cambios rastreados con `SaveChangesAsync()` antes de confirmar la transacción, y la capa de infraestructura lanza `DataException`, no `ModelException`.",
+        "c": "Tras confirmar, la transacción se libera con `DisposeAsync()` y se restablece a `null`, además de lanzarse `DataException` en caso de fallo."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "pág. 10"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-010",
+      "enunciado": "Cuando dos casos de uso transaccionales se ejecutan de forma simultánea sobre los mismos datos, el sistema debe impedir que las operaciones en curso interfieran indebidamente entre sí. ¿Qué propiedad ACID define específicamente esta garantía?",
+      "etiqueta": "Propiedades ACID: Aislamiento",
+      "objetivo": "Distinguir con precisión las cuatro garantías ACID (Atomicidad, Consistencia, Aislamiento y Durabilidad).",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Consistencia, encargada de preservar las reglas e invariantes del negocio antes y después.",
+        "b": "Aislamiento, encargado de evitar interferencias indebidas entre transacciones concurrentes.",
+        "c": "Durabilidad, encargada de asegurar que los cambios confirmados sobrevivan a fallos posteriores.",
+        "d": "Atomicidad, encargada de confirmar en bloque todos los cambios de una transacción o revertirlos."
+      },
+      "correcta": "b",
+      "explicacion": "Dentro del acrónimo ACID, el aislamiento es la garantía que establece que las transacciones concurrentes no deben interferir indebidamente entre sí mientras se ejecutan.",
+      "motivos": {
+        "a": "La consistencia vela por que el sistema pase de un estado válido a otro cumpliendo sus reglas e invariantes.",
+        "c": "La durabilidad garantiza la persistencia de los cambios una vez confirmado el commit frente a fallos posteriores.",
+        "d": "La atomicidad se refiere al carácter todo-o-nada de una misma transacción (commit o rollback), no a la interferencia concurrente."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "pág. 8"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-011",
+      "enunciado": "Un pedido válido tiene 4 € de gastos de envío y dos líneas: 3 unidades de un artículo a 12 € con descuento de 0,25, y 2 unidades de otro artículo a 8 € con descuento de 0. Según la fórmula de `CalcularTotalAsync`, ¿qué importe total debe actualizar y devolver el caso de uso?",
+      "etiqueta": "Cálculo de CalcularTotalAsync",
+      "objetivo": "Aplicar la fórmula de negocio de CalcularTotalAsync con descuentos por línea y gastos de envío.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "29 €",
+        "b": "43 €",
+        "c": "47 €",
+        "d": "56 €"
+      },
+      "correcta": "c",
+      "explicacion": "La fórmula suma `cantidad * precioUnitario * (1 - descuento)` por cada línea y añade `gastosEnvio`: primera línea `3 * 12 * (1 - 0,25) = 27 €`, segunda línea `2 * 8 * (1 - 0) = 16 €`, más `4 €` de envío, dando un total de `47 €`.",
+      "motivos": {
+        "a": "Resulta de multiplicar la primera línea directamente por `0,25` en lugar de `(1 - 0,25)`, obteniendo `9 + 16 + 4 = 29 €`.",
+        "b": "Corresponde únicamente al subtotal de las dos líneas (`27 + 16 = 43 €`) olvidando sumar los `4 €` de gastos de envío.",
+        "d": "Se obtiene al omitir el descuento de la primera línea (`36 + 16 + 4 = 56 €`)."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 13-14, 17"
+      },
+      "barajar": false
+    },
+    {
+      "id": "t10-012",
+      "enunciado": "Al ejecutar `CalcularTotalAsync` sobre un pedido existente que incluye una línea con `Descuento = 1,2`, ¿cómo reacciona el caso de uso según sus precondiciones y su manejo transaccional?",
+      "etiqueta": "Precondiciones y rollback en CalcularTotalAsync",
+      "objetivo": "Analizar la validación de precondiciones y el flujo de reversión en CalcularTotalAsync.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Calcula y persiste el subtotal solo con las líneas válidas, ignorando la línea defectuosa sin revertir la transacción.",
+        "b": "Acota automáticamente el descuento al valor máximo `1,0`, deja esa línea en `0 €` y confirma el resto con `CommitAsync()`.",
+        "c": "Delega la comprobación en `PedidoService.ActualizarTotalAsync` tras guardar un total negativo y luego revierte el envío.",
+        "d": "Rechaza los datos de línea antes de actualizar el total, ejecuta `RollbackAsync()` y lanza una `ModelException`."
+      },
+      "correcta": "d",
+      "explicacion": "`CalcularTotalAsync` valida que `Descuento` esté entre `0` y `1` (`linea.Descuento < 0d || linea.Descuento > 1d`); al incumplirse, lanza `ModelException`, el bloque `catch` ejecuta `RollbackAsync()` y vuelve a lanzar una `ModelException` envolviendo el error original.",
+      "motivos": {
+        "a": "No se admiten cálculos parciales omitiendo líneas inválidas: cualquier línea errónea impide actualizar el pedido y dispara el rollback.",
+        "b": "El caso de uso no corrige silenciosamente descuentos fuera de rango; los considera datos de línea no válidos y aborta la transacción.",
+        "c": "La validación de los datos de cada línea se realiza en el propio caso de uso antes de calcular el subtotal o llamar a `ActualizarTotalAsync`."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 16-17"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-013",
+      "enunciado": "En `EnviarPedidoAsync`, un pedido válido contiene dos líneas: la primera descuenta existencias sin problema, pero la segunda solicita más unidades que el stock disponible del artículo. ¿Cuál es el resultado final tras completarse el manejo del error?",
+      "etiqueta": "Atomicidad en EnviarPedidoAsync",
+      "objetivo": "Analizar el efecto del rollback ante un fallo intermedio de stock en EnviarPedidoAsync.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "El descuento del primer artículo queda persistido por `SaveAsync()`, pero el pedido permanece sin fecha de envío ni cambio de estado.",
+        "b": "Se ejecuta `RollbackAsync()`, el primer artículo conserva su stock original, el pedido sigue sin enviarse y se lanza `ModelException`.",
+        "c": "El pedido se marca como `Enviado` para la primera línea y el caso de uso confirma una actualización parcial sin la segunda línea.",
+        "d": "El caso de uso revierte las existencias de la segunda línea y cambia automáticamente el pedido a estado `Cancelado` antes del commit."
+      },
+      "correcta": "b",
+      "explicacion": "Dado que todos los pasos de `EnviarPedidoAsync` comparten la misma transacción, el error de stock insuficiente en `DecrementarStockAsync` interrumpe el bucle, ejecuta `RollbackAsync()` deshaciendo también el descuento de la primera línea y lanza `ModelException`, evitando un envío parcial.",
+      "motivos": {
+        "a": "Aunque `SaveAsync` se haya invocado para el primer artículo, los cambios pertenecen a la misma transacción y se deshacen con el rollback.",
+        "c": "La atomicidad de la operación prohíbe explícitamente dejar un envío parcial cuando falla una línea por falta de stock.",
+        "d": "El fallo no marca el pedido como `Cancelado` ni ejecuta `CommitAsync()`; revierte toda la unidad de trabajo."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 19-23"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-014",
+      "enunciado": "Un estudiante escribe un test con xUnit que instancia el repositorio real, el ORM y una base de datos de prueba para verificar el guardado y la lectura de un pedido. ¿En qué nivel de pruebas debe clasificarse este test?",
+      "etiqueta": "Niveles de prueba",
+      "objetivo": "Diferenciar pruebas unitarias, pruebas de integración y pruebas extremo a extremo.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Prueba unitaria aislada, porque ejercita una única operación CRUD y verifica el resultado dentro de un solo método.",
+        "b": "Prueba extremo a extremo, porque utiliza persistencia real y cubre todo el recorrido desde la interfaz de usuario.",
+        "c": "Prueba de aceptación visual, porque depende de una base de datos real en lugar de dobles de prueba en memoria.",
+        "d": "Prueba de integración, porque comprueba el funcionamiento conjunto del repositorio, el ORM y la base de datos."
+      },
+      "correcta": "d",
+      "explicacion": "Cuando una prueba utiliza el repositorio real, el ORM y una base de datos de prueba para comprobar que las piezas colaboran correctamente, se trata de una prueba de integración; una operación CRUD contra base de datos real no es una prueba unitaria aislada.",
+      "motivos": {
+        "a": "Una prueba unitaria aísla la lógica del servicio sustituyendo las dependencias externas mediante dobles de prueba en lugar de usar ORM y BD reales.",
+        "b": "Las pruebas extremo a extremo verifican el flujo completo desde la interfaz (por ejemplo, web), no únicamente repositorio y persistencia.",
+        "c": "El uso de BD real define una prueba de integración en el esquema de tres niveles, no una prueba visual de interfaz."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 27-28"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-015",
+      "enunciado": "Al aislar un servicio de aplicación respecto a su interfaz de repositorio en una prueba unitaria sin arrancar el ORM, ¿qué diferencia principal existe entre un `Mock` y un `Fake`?",
+      "etiqueta": "Dobles de prueba: Fake y Mock",
+      "objetivo": "Distinguir el papel de un Fake frente a un Mock como dobles de prueba.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "El `Mock` simula resultados y permite verificar llamadas, mientras que el `Fake` es una implementación simple en memoria.",
+        "b": "El `Mock` implementa la persistencia completa del repositorio, mientras que el `Fake` solo comprueba el orden de las llamadas.",
+        "c": "El `Mock` arranca SQLite en memoria con el esquema real, mientras que el `Fake` se conecta a una base de datos en disco.",
+        "d": "El `Mock` se utiliza en pruebas extremo a extremo desde la web, mientras que el `Fake` se usa en filtros generados."
+      },
+      "correcta": "a",
+      "explicacion": "Ambos son dobles de prueba para aislar dependencias sin arrancar el ORM: un `Fake` proporciona una implementación funcional simplificada en memoria, mientras que un `Mock` simula resultados predefinidos y permite verificar que se realizaron determinadas llamadas.",
+      "motivos": {
+        "b": "Esta opción invierte las definiciones: es el `Fake` quien implementa una versión simple en memoria y el `Mock` quien verifica llamadas.",
+        "c": "Ninguno de estos dobles requiere arrancar SQLite ni un ORM con esquema real; precisamente sirven para evitar esa infraestructura.",
+        "d": "Tanto `Fake` como `Mock` se aplican en pruebas unitarias para sustituir interfaces como los repositorios de un servicio."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "pág. 29"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-016",
+      "enunciado": "Al construir un escenario de prueba con SQLite en memoria (`Data Source=:memory:`) en `CreateScenarioAsync()`, ¿por qué debe mantenerse abierta la `SqliteConnection` durante toda la ejecución del test?",
+      "etiqueta": "Escenario SQLite en memoria",
+      "objetivo": "Comprender los requisitos de ciclo de vida para aislar una base de datos SQLite en memoria en tests.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Porque Entity Framework desactiva `UnitOfWork` si la conexión se abre antes de construir las opciones de `DbContext`.",
+        "b": "Porque SQLite en memoria exige una conexión abierta compartida entre todos los tests de la solución para reutilizar los datos.",
+        "c": "Porque la base de datos en memoria existe mientras esa conexión siga abierta, asegurando un escenario aislado y reproducible.",
+        "d": "Porque `EnsureCreatedAsync()` solo crea las tablas cuando la conexión se cierra al terminar el bloque `Arrange`."
+      },
+      "correcta": "c",
+      "explicacion": "En SQLite `:memory:`, la base de datos vive asociada a la conexión abierta; mantenerla abierta durante toda la prueba conserva el esquema creado por `EnsureCreatedAsync()` y los datos coherentes del escenario, liberándose de forma limpia al terminar.",
+      "motivos": {
+        "a": "En `CreateScenarioAsync()` la conexión se abre precisamente antes de configurar `DbContextOptionsBuilder` y crear `UnitOfWork`.",
+        "b": "Cada prueba debe partir de su propio escenario aislado y reproducible, no compartir una misma base de datos mutable entre tests.",
+        "d": "`EnsureCreatedAsync()` crea el esquema de inmediato sobre la conexión ya abierta; cerrarla destruiría la base de datos en memoria."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "pág. 30"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-017",
+      "enunciado": "Para comprobar una función aislada de subtotal de línea con tres combinaciones de cantidad, precio y descuento (0 %, 10 % y 100 %) sin duplicar el código del test en xUnit, ¿qué enfoque resulta más adecuado?",
+      "etiqueta": "xUnit: Theory e InlineData",
+      "objetivo": "Aplicar el atributo [Theory] con [InlineData] en xUnit para pruebas parametrizadas.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Declarar un método parametrizado con `[Theory]` y aportar cada caso junto a su resultado esperado mediante `[InlineData]`.",
+        "b": "Declarar un método sin parámetros con `[Fact]` y añadir varios atributos `[InlineData]` para repetir su ejecución automáticamente.",
+        "c": "Definir tres clases de prueba independientes en `Generated/` para que HARIA ejecute cada combinación en una suite separada.",
+        "d": "Ejecutar `dotnet test --filter` tres veces cambiando los valores del descuento directamente en las constantes del servicio."
+      },
+      "correcta": "a",
+      "explicacion": "En xUnit, `[Fact]` identifica una prueba concreta sin parámetros, mientras que `[Theory]` combinado con `[InlineData]` permite ejecutar la misma lógica de prueba sobre múltiples conjuntos de entradas y resultados esperados sin repetir código.",
+      "motivos": {
+        "b": "`[Fact]` no acepta parámetros ni se combina con `[InlineData]`; para pruebas parametrizadas xUnit requiere `[Theory]`.",
+        "c": "La carpeta `Generated/` es regenerable por HARIA y no debe alojar pruebas manuales, además de duplicar código innecesariamente.",
+        "d": "Modificar constantes del código de producción para probar distintos valores anula la automatización y la reproducibilidad del test."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 32, 42"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-018",
+      "enunciado": "En `PedidoTransactionTests`, tras enviar correctamente un pedido, el test vuelve a invocar `EnviarPedidoAsync` sobre el mismo identificador y comprueba que lanza `ModelException` sin reducir de nuevo el stock. ¿Qué limitación tiene esta verificación respecto a la atomicidad?",
+      "etiqueta": "Idempotencia defensiva y cobertura",
+      "objetivo": "Evaluar qué demuestra y qué deja sin cubrir una prueba de segundo envío sobre un pedido ya enviado.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Comprueba el lanzamiento de `ModelException`, pero impide verificar el valor final del stock de los artículos implicados.",
+        "b": "Comprueba el rollback ante un fallo en la segunda línea, pero no valida que el stock se descontara en el primer envío.",
+        "c": "Comprueba la idempotencia defensiva frente a un reintento, pero no prueba un rollback ante un fallo a mitad del proceso.",
+        "d": "Comprueba el cambio de estado a `Enviado`, pero deja sin verificar que `FechaEnvio` haya quedado registrada en el pedido."
+      },
+      "correcta": "c",
+      "explicacion": "Intentar enviar por segunda vez un pedido ya enviado valida la idempotencia defensiva (no se duplica el decremento de existencias), pero el error ocurre en la precondición inicial y no ejercita la reversión de cambios parciales tras fallar a mitad de la transacción.",
+      "motivos": {
+        "a": "Justo después de `Assert.ThrowsAsync<ModelException>`, la prueba vuelve a comprobar con `Assert.Equal` que ambos stocks no cambiaron.",
+        "b": "El primer envío sí verifica los stocks descontados (`8` y `5`), y el segundo intento falla antes de modificar ningún artículo.",
+        "d": "La prueba sí comprueba `Assert.NotNull(scenario.Pedido.FechaEnvio)` tras el primer envío exitoso."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 44-45"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-019",
+      "enunciado": "Al probar el filtro `LineaPedidoRepository.PorPedidoLinQAsync`, el test prepara datos de varios pedidos, comprueba los identificadores exactos devueltos y verifica con `Assert.All` la pertenencia de cada línea. ¿Por qué no basta con comprobar que la consulta se ejecuta sin lanzar excepciones?",
+      "etiqueta": "Pruebas de ReadFilter",
+      "objetivo": "Analizar por qué las pruebas de ReadFilter deben verificar la semántica real de los resultados.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Porque `PorPedidoLinQAsync` abre una transacción de escritura propia y necesita `Assert.All` para confirmar los resultados.",
+        "b": "Porque el filtro puede ejecutarse sin errores técnicos y aun así devolver falsos positivos o incumplir el criterio esperado.",
+        "c": "Porque las consultas LINQ generadas por HARIA no se compilan hasta que una prueba invoca explícitamente `Assert.All`.",
+        "d": "Porque xUnit marca como omitidas las pruebas de repositorios asíncronos si solo comprueban que no se lanzó excepción."
+      },
+      "correcta": "b",
+      "explicacion": "La mera ejecución de un `ReadFilter` no garantiza que su consulta implemente exactamente lo requerido: las pruebas deben verificar coincidencias exactas, ausencia de falsos positivos (colección vacía cuando no hay coincidencias) y casos límite.",
+      "motivos": {
+        "a": "`PorPedidoLinQAsync` es una operación de consulta (lectura), y `Assert.All` es una aserción de xUnit que no confirma transacciones.",
+        "c": "El método de consulta se compila con el proyecto independientemente de qué aserción concreta utilice el test.",
+        "d": "xUnit ejecuta el test aunque no haya aserciones de contenido, pero ese test sería débil al no comprobar la semántica del filtro."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 53-54"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-020",
+      "enunciado": "En las pruebas xUnit propuestas para `ReservaUseCase.RealizarReservaAsync`, la fase `Assert` relee la reserva o cuenta los registros desde una sesión nueva de base de datos en lugar de inspeccionar únicamente objetos ya cargados en memoria. ¿Qué finalidad tiene esta práctica?",
+      "etiqueta": "Verificación en sesión nueva",
+      "objetivo": "Aplicar la verificación con sesión nueva para confirmar la persistencia o reversión real de transacciones.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Comprobar el estado realmente persistido tras el commit o el rollback, evitando falsos positivos por entidades en memoria.",
+        "b": "Evitar que `Assert.ThrowsAsync<ModelException>` descarte las excepciones internas lanzadas antes del cierre de la operación.",
+        "c": "Sustituir las comprobaciones con `Assert.Equal` sobre el identificador devuelto, ya que los métodos asíncronos no retornan valores.",
+        "d": "Forzar la recreación del esquema de tablas en la fase `Assert` para validar que el caso de uso no alteró ninguna columna."
+      },
+      "correcta": "a",
+      "explicacion": "Consultar desde una sesión nueva de base de datos en `Assert` garantiza que se está verificando el resultado realmente persistido (o revertido tras un fallo sin efectos secundarios) y no el estado residual de entidades rastreadas en memoria.",
+      "motivos": {
+        "b": "`Assert.ThrowsAsync<ModelException>` captura la excepción independientemente de que después se abra o no una sesión nueva.",
+        "c": "Los métodos `async Task<int>` sí devuelven valores que se comprueban normalmente con `Assert.Equal`, además de releer el estado persistido.",
+        "d": "Abrir una sesión nueva consulta los datos almacenados en el esquema ya existente; no recrea las tablas."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 43, 64-65"
+      },
+      "barajar": true
+    }
+  ]
+}

@@ -1,0 +1,507 @@
+{
+  "id": "logica-negocio",
+  "titulo": "Diseño de la Lógica de Negocio",
+  "descripcion": "Organización de la capa de dominio y negocio: Transaction Script, Domain Model, Table Module, Service Layer, CEN/CP y reglas de negocio.",
+  "preguntas": [
+    {
+      "id": "t8-001",
+      "enunciado": "En una solución estructurada según Clean Architecture, ¿cómo se relacionan las capas externas con el núcleo que aloja las reglas y políticas del negocio?",
+      "etiqueta": "Clean Architecture y lógica de negocio",
+      "objetivo": "Distinguir el rol de la lógica de negocio y la dirección de las dependencias en Clean Architecture.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Application depende directamente de los detalles del ORM y de la UI para coordinar validaciones y consultas SQL rápidas.",
+        "b": "Domain e Infrastructure dependen directamente de Presentation para adaptar las reglas de negocio a cada interfaz gráfica.",
+        "c": "Presentation e Infrastructure dependen hacia el interior sobre Application y Domain, aislando el negocio de la UI y la BD.",
+        "d": "Presentation apunta directamente hacia Infrastructure para que los controladores ejecuten reglas sobre la base de datos."
+      },
+      "correcta": "c",
+      "explicacion": "En Clean Architecture las dependencias apuntan desde las capas externas (Presentation e Infrastructure) hacia el núcleo formado por Application y Domain, manteniendo la lógica de negocio independiente de la interfaz de usuario y de la persistencia.",
+      "motivos": {
+        "a": "Acoplar Application al ORM o a la interfaz rompe el aislamiento del núcleo respecto a detalles técnicos externos.",
+        "b": "Invierte la dirección de las dependencias; Domain y la lógica de negocio no deben depender de Presentation ni de ninguna interfaz concreta.",
+        "d": "Saltar las capas Application y Domain para ejecutar reglas desde Presentation sobre Infrastructure vulnera la separación en capas."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 3-4"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-002",
+      "enunciado": "Un equipo adopta Transaction Script para una aplicación pequeña que acaba incorporando muchas operaciones parecidas entre sí. ¿Qué evolución es característica de este patrón?",
+      "etiqueta": "Patrón Transaction Script",
+      "objetivo": "Analizar las ventajas iniciales y la degradación estructural del patrón Transaction Script al crecer la lógica de negocio.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Aunque exige diseñar primero un modelo orientado a objetos costoso, reduce progresivamente la duplicación al añadir casos.",
+        "b": "Aunque inicia con fronteras transaccionales claras, tiende a duplicar lógica y derivar en rutinas difíciles de mantener.",
+        "c": "Aunque oculta los límites de cada transacción en varias entidades, garantiza una estructura modular estable a largo plazo.",
+        "d": "Aunque obliga a usar un ORM avanzado con carga diferida, mantiene separadas las reglas de negocio de las consultas a BD."
+      },
+      "correcta": "b",
+      "explicacion": "Transaction Script resulta autocontenido y ofrece fronteras transaccionales evidentes al principio, pero cuando la lógica crece aparece duplicación entre transacciones similares y la refactorización en subrutinas suele desembocar en código sin estructura clara y difícil de mantener.",
+      "motivos": {
+        "a": "Describe justo lo contrario: Transaction Script evita el coste inicial de un modelo orientado a objetos y su problema es que la duplicación aumenta al crecer.",
+        "c": "En Transaction Script las fronteras de la transacción son explícitas y obvias dentro del procedimiento, pero su mantenibilidad se degrada al crecer el sistema.",
+        "d": "Transaction Script se combina con wrappers ligeros de BD (Row o Table Data Gateway) y suele mezclar algoritmos de negocio con accesos a BD en la misma función."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 6-11"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-003",
+      "enunciado": "Un módulo de pedidos gestiona miles de registros provenientes de una tabla relacional mediante Table Module en lugar de Domain Model. ¿Qué característica diferencia a este enfoque?",
+      "etiqueta": "Patrón Table Module",
+      "objetivo": "Diferenciar el diseño basado en una instancia por tabla de Table Module frente a la identidad por objeto de Domain Model.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Cada acción solicitada por el usuario se encapsula en un procedimiento aislado que abarca varias tablas sin clase base.",
+        "b": "Cada fila recuperada de la consulta SQL genera un objeto de negocio distinto con identidad individual y estado propio.",
+        "c": "Toda clase del módulo requiere herencia múltiple para coordinar relaciones entre entidades sin apoyarse en un DataSet.",
+        "d": "Una sola instancia de clase opera sobre todas las filas del conjunto de datos y carece de identidad propia por pedido."
+      },
+      "correcta": "d",
+      "explicacion": "Table Module organiza la lógica con una clase por tabla o vista, de modo que una única instancia gestiona todas las filas (normalmente sobre un DataSet) y no mantiene identidad de objeto individual por cada pedido, a diferencia de Domain Model.",
+      "motivos": {
+        "a": "Organizar la lógica en un procedimiento por cada acción del usuario corresponde al patrón Transaction Script.",
+        "b": "Crear un objeto de dominio con identidad propia por cada pedido es precisamente el comportamiento de Domain Model, no de Table Module.",
+        "c": "Table Module se apoya habitualmente en estructuras DataSet y no requiere herencia múltiple, que además no está soportada en C# ni Java."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 12-14"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-004",
+      "enunciado": "Al diseñar una capa con el patrón Domain Model, ¿qué rasgo distingue a un modelo de dominio enriquecido frente a uno orientado a datos?",
+      "etiqueta": "Estilos de Domain Model",
+      "objetivo": "Contrastar el modelo de dominio orientado a datos con el modelo enriquecido.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Admite herencia, asociaciones complejas y lógicas avanzadas, a costa de un mapeo más complejo hacia la base de datos.",
+        "b": "Sustituye las clases de proceso por procedimientos estáticos vinculados a vistas relacionales y estructuras DataSet.",
+        "c": "Mantiene una correspondencia exacta de uno a uno entre cada clase de dominio y cada tabla física de la base de datos.",
+        "d": "Elimina las relaciones de agregación y composición entre objetos para simplificar el acceso mediante gateways planos."
+      },
+      "correcta": "a",
+      "explicacion": "Frente al modelo de dominio orientado a datos, el modelo enriquecido incorpora herencia y asociaciones complejas para expresar lógicas de negocio avanzadas, lo que hace más complejo su mapeo a la base de datos.",
+      "motivos": {
+        "b": "El uso de métodos estáticos ligados a vistas y DataSets es propio de Table Module, no del modelo de dominio enriquecido.",
+        "c": "La relación exacta 1:1 entre cada tabla de la base de datos y cada clase de dominio define al estilo orientado a datos, no al enriquecido.",
+        "d": "El modelo enriquecido no suprime las relaciones complejas entre objetos; al contrario, las incorpora para modelar el dominio con fidelidad."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "pág. 17"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-005",
+      "enunciado": "En sistemas grandes con Domain Model, mantener todo el grafo de objetos en memoria simultáneamente genera alto consumo, arranque lento y problemas de sincronía. ¿Qué mecanismo mitiga este problema?",
+      "etiqueta": "Gestión de memoria en Domain Model",
+      "objetivo": "Explicar cómo los frameworks ORM resuelven los problemas de mantener todo el modelo de dominio en memoria.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Convertir las operaciones de lectura en llamadas síncronas bloqueantes para asegurar la sincronía entre hilos.",
+        "b": "Usar frameworks ORM con cachés inteligentes y cargas diferidas para traer a memoria lo estrictamente necesario.",
+        "c": "Serializar el modelo completo a archivos XML al iniciar la aplicación para evitar lecturas posteriores en la BD.",
+        "d": "Reemplazar las entidades por métodos estáticos en Table Module para prescindir de cualquier caché de consultas."
+      },
+      "correcta": "b",
+      "explicacion": "Para evitar que todo el dominio conviva simultáneamente en memoria, los frameworks ORM como NHibernate emplean cachés inteligentes y cargas diferidas (lazy loading), cargando solo los objetos estrictamente necesarios.",
+      "motivos": {
+        "a": "Bloquear hilos con lecturas síncronas perjudica la escalabilidad en operaciones de I/O y no reduce el volumen de objetos cargados en memoria.",
+        "c": "Serializar el modelo completo en XML no resuelve el consumo de memoria ni los problemas de sincronía; además empeora el tiempo de arranque.",
+        "d": "Abandonar Domain Model por métodos estáticos de Table Module no es el mecanismo ORM que resuelve la carga selectiva de objetos en memoria."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "pág. 20"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-006",
+      "enunciado": "Un sistema multimedia gestionará reglas de negocio muy complejas que evolucionarán de forma continua durante varios años. Según la relación esfuerzo-complejidad, ¿qué decisión arquitectónica está mejor justificada?",
+      "etiqueta": "Selección de patrón de lógica de negocio",
+      "objetivo": "Evaluar la idoneidad de Transaction Script, Table Module y Domain Model según la complejidad evolutiva del dominio.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Adoptar Transaction Script, pues su coste de mantenimiento crece logarítmicamente incluso con reglas muy complejas.",
+        "b": "Adoptar Transaction Script, pues su inversión inicial es mayor pero luego se mantiene constante ante la complejidad.",
+        "c": "Adoptar Domain Model, pues el esfuerzo de mejora crece de forma logarítmica al aumentar la complejidad del dominio.",
+        "d": "Adoptar Table Module, pues evita el crecimiento exponencial del esfuerzo al desligarse de las tablas relacionales."
+      },
+      "correcta": "c",
+      "explicacion": "Según el trade-off entre esfuerzo de mejora y complejidad de la lógica de dominio, Domain Model exige un esfuerzo inicial más alto pero crece de forma logarítmica, mientras Transaction Script y Table Module presentan un crecimiento exponencial.",
+      "motivos": {
+        "a": "En Transaction Script el esfuerzo respecto a la complejidad crece exponencialmente, por lo que no escala bien con lógicas complejas.",
+        "b": "Transaction Script tiene menor coste inicial que Domain Model, no mayor, y su esfuerzo de evolución se dispara al complicarse las reglas.",
+        "d": "Table Module también presenta crecimiento exponencial ante alta complejidad y está ligado a la estructura de tablas y DataSets."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "pág. 21"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-007",
+      "enunciado": "En la estrategia de Domain Model sobre Clean Architecture propuesta en el tema, ¿cómo se reparten las responsabilidades entre las capas Domain y Application?",
+      "etiqueta": "Capas Domain y Application",
+      "objetivo": "Distinguir los componentes que pertenecen a la capa Domain frente a los de la capa Application en Clean Architecture con DDD.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Domain representa el estado con entidades y objetos de valor; Application define servicios, casos de uso e interfaces.",
+        "b": "Domain gestiona las pasarelas hacia servicios externos; Application mantiene las tablas y esquemas físicos de la BD.",
+        "c": "Domain orquesta las transacciones entre varios agregados; Application almacena las entidades y vistas de presentación.",
+        "d": "Domain implementa los repositorios concretos del ORM; Application aloja los atributos y las relaciones del modelo."
+      },
+      "correcta": "a",
+      "explicacion": "La capa Domain representa el estado de la aplicación mediante entidades de negocio, Value Objects y enumeraciones, mientras que Application modela las reglas de negocio con servicios, casos de uso e interfaces de repositorio y servicios externos.",
+      "motivos": {
+        "b": "Las interfaces de pasarela (gateways) hacia servicios externos se declaran en Application y se implementan en Infrastructure, no en Domain.",
+        "c": "La orquestación de flujos y transacciones corresponde a los casos de uso en Application, y las vistas pertenecen a Presentation.",
+        "d": "Los repositorios concretos del ORM residen en Infrastructure, mientras que el estado (atributos y relaciones) pertenece a Domain."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 23-24"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-008",
+      "enunciado": "Al revisar el código de una Entidad de Negocio (EN) implementada como clase personalizada en C#, un revisor detecta un fallo de diseño. ¿Qué práctica incumple la definición de EN?",
+      "etiqueta": "Entidades de Negocio (EN)",
+      "objetivo": "Identificar las responsabilidades permitidas y excluidas de una Entidad de Negocio (EN/DTO).",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Exponer atributos y roles de asociación mediante propiedades públicas con descriptores de acceso get y set.",
+        "b": "Representar relaciones de herencia y composición mediante referencias tipadas hacia otras entidades del dominio.",
+        "c": "Marcar la entidad como serializable para permitir su envío por red o su almacenamiento entre capas del sistema.",
+        "d": "Abrir y confirmar transacciones de base de datos dentro de los métodos de la propia entidad de negocio."
+      },
+      "correcta": "d",
+      "explicacion": "Una Entidad de Negocio (EN) concentra responsabilidades de tipo Conocer (estado, atributos, roles y propiedades) y puede serializarse para transitar entre capas, pero no inicia ni gestiona transacciones.",
+      "motivos": {
+        "a": "Exponer el estado de la entidad mediante propiedades públicas get y set forma parte de su responsabilidad principal de tipo Conocer.",
+        "b": "Las clases personalizadas de EN representan precisamente las relaciones de asociación, agregación, composición y herencia del modelo.",
+        "c": "La serialización es una característica admitida y útil en las EN para facilitar su transmisión por red o almacenamiento."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 25-27"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-009",
+      "enunciado": "En el modelo de dominio existe una relación muchos-a-muchos entre `Producto` y `Etiqueta` que es navegable desde `Producto` hacia `Etiqueta`, pero NO en sentido inverso. ¿Cómo debe trasladarse a las clases EN en NHibernate/C#?",
+      "etiqueta": "Relaciones en Entidades de Negocio",
+      "objetivo": "Aplicar las reglas de modelado de navegabilidad y cardinalidad muchos-a-muchos en clases EN.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Declarar una lista `List<ProductoEN>` en `EtiquetaEN` para garantizar la navegabilidad bidireccional obligatoria.",
+        "b": "Crear una tercera entidad `ProductoEtiquetaEN` dedicada y añadir referencias mutuas en ambas clases del modelo.",
+        "c": "Aplicar herencia múltiple en `ProductoEN` respecto a `EtiquetaEN` para representar la asociación sin colecciones.",
+        "d": "Incluir una lista `List<EtiquetaEN>` en `ProductoEN` y omitir tanto el rol como la propiedad en `EtiquetaEN`."
+      },
+      "correcta": "d",
+      "explicacion": "En las EN de NHibernate no se definen entidades separadas para relaciones muchos-a-muchos, sino listas (`List<EN>`), y si una relación no es navegable en un sentido no debe contener ni el rol ni la propiedad en ese extremo.",
+      "motivos": {
+        "a": "Añadir rol y propiedad en `EtiquetaEN` contradice la regla de navegabilidad cuando la relación no es navegable en ese sentido.",
+        "b": "El tema indica expresamente no definir EN separadas para representar relaciones muchos-a-muchos, y además incumpliría la navegabilidad unidireccional.",
+        "c": "C# no soporta herencia múltiple de clases y la relación descrita es una asociación muchos-a-muchos, no una especialización."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 31-32"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-010",
+      "enunciado": "En la solución .NET generada por HARIA, ¿qué proyecto implementa los repositorios concretos, los mapeos ORM y `UnitOfWork`, y qué mecanismo permite extender cada `EntidadService` sin perder código al regenerar?",
+      "etiqueta": "Estructura HARIA en .NET",
+      "objetivo": "Analizar el reparto por proyectos en la solución .NET de HARIA y la protección del código manual en servicios.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "`Application` implementa los repositorios de NHibernate y los métodos estáticos reemplazan los archivos al regenerarse.",
+        "b": "`Infrastructure` implementa la persistencia y el uso de clases `partial` con `Services/manual` protege el código propio.",
+        "c": "`InitializeDB` implementa `UnitOfWork` en producción y las vistas XML guardan los cambios manuales entre regeneraciones.",
+        "d": "`Domain` implementa los mapeos ORM y el uso de herencia múltiple sobre `Services/Generated` conserva el código añadido."
+      },
+      "correcta": "b",
+      "explicacion": "En la solución generada por HARIA, `Infrastructure` agrupa repositorios, mapeos/datos, `UnitOfWork` y seguridad; además, cada servicio se genera como clase `partial` y el código `custom` o `customized` se aloja en `Services/manual`, a salvo de regeneraciones.",
+      "motivos": {
+        "a": "`Application` depende de abstracciones (`IRepository<T>`, `IUnitOfWork`) y mantiene los detalles concretos del ORM fuera de esa capa.",
+        "c": "`InitializeDB` se limita a configuración, creación de esquema y `SeedData`, no implementa el `UnitOfWork` de la aplicación.",
+        "d": "`Domain` contiene solo entidades, Value Objects y enumeraciones, y editar `Services/Generated` expone el código a sobrescribirse al regenerar."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 33-35"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-011",
+      "enunciado": "En el modelo de la tienda de mascotas, `Pedido` actúa como `AggregateRoot` y `LineaPedido` como `AggregateMember`. ¿Cómo debe estructurarse la gestión de las líneas en la capa de aplicación?",
+      "etiqueta": "Patrón Aggregate (Root y Member)",
+      "objetivo": "Aplicar el patrón Aggregate para decidir qué entidades exponen servicio de aplicación y quién protege los invariantes.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Gestionar las líneas desde las operaciones de `Pedido`, sin generar un servicio independiente para `LineaPedido`.",
+        "b": "Delegar la protección de los invariantes del agregado a la interfaz de usuario antes de invocar al repositorio.",
+        "c": "Generar un `LineaPedidoService` autónomo para crear y modificar líneas al margen de los invariantes de `Pedido`.",
+        "d": "Convertir `LineaPedido` en raíz del agregado para que instancie al `Pedido` aplicando el principio GRASP Creator."
+      },
+      "correcta": "a",
+      "explicacion": "El `AggregateRoot` (`Pedido`) actúa como único punto de entrada para proteger los invariantes del agregado; por ello no se genera un servicio independiente para el `AggregateMember` (`LineaPedido`), y GRASP Creator orienta su creación desde el contenedor.",
+      "motivos": {
+        "b": "La protección de invariantes del dominio pertenece al agregado y a la capa de aplicación, no a la interfaz de usuario.",
+        "c": "Un `AggregateMember` no tiene servicio independiente; permitir modificaciones externas sin pasar por la raíz rompería los invariantes del agregado.",
+        "d": "Invierte la relación de composición: `Pedido` contiene a las líneas, por lo que `Pedido` es la raíz y el creador natural de `LineaPedido`."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "pág. 37"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-012",
+      "enunciado": "Un caso de uso necesita coordinar operaciones de `PedidoService` y `ProductoService` dentro de una misma transacción y compartiendo repositorios. ¿Qué dependencia debe inyectarse al instanciar ambos servicios?",
+      "etiqueta": "Inyección de dependencias y Unit of Work",
+      "objetivo": "Elegir el constructor adecuado del servicio de aplicación según si se requiere transacción compartida o sesión aislada.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "La clase concreta de sesión de NHibernate desde `Infrastructure` para evitar la sobrecarga de usar abstracciones.",
+        "b": "Una instancia distinta de `IUnitOfWorkFactory` en cada servicio para abrir una sesión aislada por cada invocación.",
+        "c": "La misma instancia de `IUnitOfWork` para compartir sesión, repositorios y contexto transaccional entre servicios.",
+        "d": "Un repositorio genérico sin unidad de trabajo, dejando que cada entidad abra y cierre su propia transacción local."
+      },
+      "correcta": "c",
+      "explicacion": "Los servicios ofrecen dos constructores: recibir `IUnitOfWork` permite compartir la misma sesión, repositorios y contexto transaccional entre varios servicios, mientras que `IUnitOfWorkFactory` entrega una unidad propia para llamadas aisladas.",
+      "motivos": {
+        "a": "Depender de la sesión concreta de NHibernate acopla Application al ORM concreto, incumpliendo el principio de dependencia sobre interfaces.",
+        "b": "Inyectar `IUnitOfWorkFactory` está pensado para llamadas aisladas con sesión propia, lo que impide compartir una única transacción entre ambos servicios.",
+        "d": "Las entidades no inician ni cierran transacciones y trabajar sin un `IUnitOfWork` compartido impide garantizar la atomicidad del caso de uso."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 36, 39"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-013",
+      "enunciado": "Una aplicación web migra los métodos de sus servicios y repositorios a `async`/`await` con `Task<T>` para acceder a la base de datos. ¿Qué efecto técnico real produce esta decisión?",
+      "etiqueta": "Métodos asíncronos y rendimiento I/O",
+      "objetivo": "Analizar el impacto real de `async`/`await` sobre el uso de hilos y la latencia en operaciones de base de datos.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Libera el hilo llamador durante la espera de I/O y mejora la escalabilidad, sin acelerar por sí misma cada consulta.",
+        "b": "Elimina la latencia de red y disco al convertir las operaciones de entrada/salida en cómputo directo de CPU local.",
+        "c": "Reduce automáticamente el tiempo de ejecución de cada consulta SQL al paralelizar la lectura física dentro de la BD.",
+        "d": "Mantiene bloqueado el hilo de la petición mientras llega la respuesta de red para impedir condiciones de carrera."
+      },
+      "correcta": "a",
+      "explicacion": "Como el acceso a BD es una operación de I/O con latencia muy superior a la CPU, `await` devuelve el control sin bloquear el hilo llamador, permitiendo atender otras peticiones y mejorando la escalabilidad, aunque no acelera automáticamente cada consulta individual.",
+      "motivos": {
+        "b": "La latencia física de la red y de la base de datos sigue existiendo; la asincronía evita desaprovechar hilos mientras dura esa espera.",
+        "c": "El tema subraya expresamente que la asincronía mejora la escalabilidad en cargas I/O, pero NO acelera automáticamente cada consulta.",
+        "d": "Mantener el hilo bloqueado durante la espera corresponde precisamente al modelo síncrono, lo contrario de lo que hace `await`."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 40-41"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-014",
+      "enunciado": "Al implementar una operación `New` (`CrearAsync`) en un servicio de aplicación generado por HARIA, ¿qué comportamiento se ajusta al contrato y ciclo de vida definidos en el tema?",
+      "etiqueta": "Operación New (CrearAsync)",
+      "objetivo": "Aplicar el ciclo de vida, el contrato de retorno y las reglas de persistencia de la operación `CrearAsync`.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Ejecuta la sentencia `INSERT` de SQL directamente en el servicio y devuelve el identificador `OID` sin la entidad.",
+        "b": "Almacena las contraseñas en texto plano en la entidad y delega la creación de composiciones a un servicio externo.",
+        "c": "Persiste primero el objeto vacío con `SaveAsync` y asigna las relaciones obligatorias tras cerrar la transacción.",
+        "d": "Instancia la entidad, resuelve relaciones obligatorias, invoca `SaveAsync` y devuelve `Task<Entidad>` tras crearla."
+      },
+      "correcta": "d",
+      "explicacion": "El ciclo de vida de `CrearAsync` sigue tres pasos: instanciación en memoria con los parámetros del modelo, resolución de relaciones obligatorias antes de persistir y almacenamiento asíncrono mediante `SaveAsync`, devolviendo `Task<Entidad>` y no solo el OID.",
+      "motivos": {
+        "a": "El servicio delega la persistencia a `SaveAsync` sin incluir SQL y su contrato de retorno es `Task<Entidad>`, no únicamente el OID.",
+        "b": "Los atributos `Password` se almacenan mediante contrato de hashing (no en texto plano) y las composiciones se construyen dentro del agregado.",
+        "c": "Las relaciones obligatorias deben quedar asignadas en memoria antes de invocar `SaveAsync`, nunca tras cerrar la transacción."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 42-45"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-015",
+      "enunciado": "En el método `ModificarAsync(int p_oid, decimal p_total)` de `PedidoService`, se recupera el pedido, se asigna `entity.Total = p_total` y se llama a `await _repository.SaveAsync(entity)`. ¿Qué regla de diseño explica esta estructura?",
+      "etiqueta": "Operación Modifier (ModificarAsync)",
+      "objetivo": "Analizar las decisiones de diseño de `ModificarAsync` respecto a lectura previa, asincronía y alcance de la actualización.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "El método modifica a la vez atributos escalares y colecciones asociadas, devolviendo `null` cuando el OID no existe.",
+        "b": "La asignación en memoria es síncrona, actualiza el atributo escalar propio y la ausencia del OID lanza `ModelException`.",
+        "c": "La asignación del atributo requiere `await` y, si el OID no existe, el método crea automáticamente un nuevo pedido.",
+        "d": "La validación de invariantes se pospone hasta después de confirmar la transacción para evitar errores de entrada/salida."
+      },
+      "correcta": "b",
+      "explicacion": "En `ModificarAsync`, modificar propiedades en memoria no requiere `await` (solo la lectura y `SaveAsync` son asíncronas), se actualizan los atributos escalares propios de la operación y, si el OID no existe, se lanza `ModelException` para no modificar una entidad inexistente.",
+      "motivos": {
+        "a": "Las asociaciones se gestionan con `Relationer`/`Unrelationer` u operaciones personalizadas, y `Modifier` no devuelve `null` ante ausencia sino que lanza excepción.",
+        "c": "Asignar un valor en memoria no es una operación de I/O y no lleva `await`; además, `Modifier` lanza `ModelException` en vez de crear la entidad.",
+        "d": "Las validaciones de invariantes deben ejecutarse antes de confirmar la transacción para impedir que se persista un estado inválido."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 46-47"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-016",
+      "enunciado": "Al invocar un `Unrelationer` sobre una colección navegable en ambos sentidos (`Pedido.Lineas` y `LineaPedido.Pedido`), ¿qué ocurre si uno de los identificadores recibidos corresponde a una línea existente pero NO vinculada a ese pedido?",
+      "etiqueta": "Operaciones Relationer y Unrelationer",
+      "objetivo": "Analizar las comprobaciones y el mantenimiento de la bidireccionalidad en `Relationer` y `Unrelationer`.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Añade la línea de forma temporal a la colección para poder retirarla después y devolver un booleano sin excepciones.",
+        "b": "Ignora en silencio el identificador no relacionado y elimina igualmente la entidad `LineaPedido` de la base de datos.",
+        "c": "Lanza una `ModelException` al no hallar la línea en la colección y evita dejar inconsistente la referencia inversa.",
+        "d": "Asigna directamente `null` a la clave foránea en SQL sin cargar las entidades ni verificar si existía la asociación."
+      },
+      "correcta": "c",
+      "explicacion": "`Unrelationer` carga y verifica origen y destino, intenta retirar el elemento de la colección y, si `Remove` devuelve `false` porque no estaba relacionado, lanza una `ModelException` sin limpiar una referencia inversa ajena.",
+      "motivos": {
+        "a": "No se inserta temporalmente ningún elemento ni se oculta el fallo devolviendo un booleano; el incumplimiento de la relación dispara `ModelException`.",
+        "b": "`Unrelationer` no borra entidades de la base de datos ni ignora en silencio la ausencia de vínculo; notifica el error mediante `ModelException`.",
+        "d": "Tanto `Relationer` como `Unrelationer` operan sobre entidades cargadas y navegaciones del modelo, no manipulando claves foráneas SQL directamente."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 49-52"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-017",
+      "enunciado": "Un desarrollador implementa la capa cliente que consume `ReadOIDAsync`, `DameTodosAsync` (`ReadAll`) y `FindByDescripcionAsync` (`ReadFilter`). ¿Qué afirmación describe con exactitud el comportamiento de estas lecturas?",
+      "etiqueta": "Operaciones de lectura (ReadAll, ReadOID, ReadFilter)",
+      "objetivo": "Distinguir los contratos de retorno y manejo de errores entre `ReadAll`, `ReadOID` y `ReadFilter`.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "`ReadOID` lanza `ModelException` si falta el OID, `ReadAll` devuelve una lista mutable y `ReadFilter` ejecuta SQL en el servicio.",
+        "b": "`ReadOID` retorna `null` sin lanzar excepción, `ReadAll` usa `IReadOnlyList<T>` y `ReadFilter` sin expresión lanza `ModelException`.",
+        "c": "`ReadOID` retorna `IReadOnlyList<T>`, `ReadAll` se ejecuta de forma síncrona y `ReadFilter` escribe consultas LINQ en `Application`.",
+        "d": "`ReadOID` devuelve un objeto vacío si falta el OID, `ReadAll` retorna un `DataSet` y `ReadFilter` sin expresión devuelve todo."
+      },
+      "correcta": "b",
+      "explicacion": "`ReadOIDAsync` devuelve `Task<Entidad?>` y representa la ausencia con `null` sin lanzar `ModelException`; `ReadAll` retorna `IReadOnlyList<T>` para garantizar la inmutabilidad de la colección, y un `ReadFilter` sin expresión definida lanza `ModelException`.",
+      "motivos": {
+        "a": "Es `Modifier` quien lanza `ModelException` por ausencia, no `ReadOID`; además `ReadAll` devuelve `IReadOnlyList<T>` y las consultas residen en `Infrastructure`.",
+        "c": "`ReadOID` devuelve una única entidad anulable, `ReadAll` es asíncrona (`Task<IReadOnlyList<T>>`) y los detalles de LINQ/HQL/SQL pertenecen a `Infrastructure`.",
+        "d": "`ReadOID` devuelve `null` (no un objeto vacío), `ReadAll` retorna una colección tipada inmutable y `ReadFilter` sin expresión evita consultas ambiguas lanzando `ModelException`."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 53-55"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-018",
+      "enunciado": "En HARIA se necesita modificar el comportamiento de un alta estándar existente añadiéndole control transaccional explícito mediante un caso de uso. ¿Qué categoría de operación corresponde aplicar?",
+      "etiqueta": "Operaciones Custom y Customized en HARIA",
+      "objetivo": "Seleccionar el tipo de operación adecuado en HARIA según requiera plantilla CRUD editable y/o transacción explícita.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "`customizedTransaction`, que adapta una operación CRUD existente dentro de una transacción explícita.",
+        "b": "`Custom`, que genera un archivo manual en el servicio de entidad para lógica interna sin plantilla.",
+        "c": "`CustomTransaction`, que genera un caso de uso transaccional con cuerpo manual desde cero, sin CRUD.",
+        "d": "`customized`, que proporciona una plantilla CRUD editable para el servicio sin transacción explícita."
+      },
+      "correcta": "a",
+      "explicacion": "En HARIA, `customizedTransaction` permite personalizar una operación CRUD estándar ejecutándola dentro de una transacción explícita gestionada mediante un caso de uso.",
+      "motivos": {
+        "b": "`Custom` se usa para operaciones no CRUD internas de una entidad sin plantilla CRUD ni caso de uso transaccional.",
+        "c": "`CustomTransaction` genera un caso de uso transaccional con cuerpo manual desde cero, en lugar de partir de una operación CRUD existente.",
+        "d": "`customized` permite editar la plantilla CRUD en un servicio manual, pero no envuelve la operación en un caso de uso con transacción explícita."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 56-57"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-019",
+      "enunciado": "En el servicio `DecrementarStockAsync(int productoId, int cantidad)` diseñado por contrato, un producto tiene `Stock = 8` y se solicitan `3` unidades. ¿Cuál es la secuencia correcta tras recuperar la entidad?",
+      "etiqueta": "Diseño dirigido por contrato",
+      "objetivo": "Aplicar la secuencia correcta de precondición, modificación en memoria, postcondición y persistencia en un servicio con diseño por contrato.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Verificar la precondición, invocar `SaveAsync` para reservar el cambio y evaluar la postcondición al final.",
+        "b": "Restar las unidades en memoria, llamar a `SaveAsync` y validar después la precondición y la postcondición.",
+        "c": "Comprobar primero la postcondición esperada, actualizar el stock en BD y verificar la precondición al salir.",
+        "d": "Verificar la precondición de stock, restar en memoria, comprobar la postcondición y llamar a `SaveAsync`."
+      },
+      "correcta": "d",
+      "explicacion": "Tras cargar la entidad, el servicio con diseño por contrato comprueba la precondición (`cantidad > 0` y `Stock >= cantidad`), aplica la operación en memoria (`8 - 3 = 5`), valida la postcondición (`5 == 8 - 3`) y solo si ambas se cumplen invoca `await _repository.SaveAsync(entity)`.",
+      "motivos": {
+        "a": "Invocar `SaveAsync` antes de realizar la modificación y comprobar la postcondición impide garantizar que solo se persistan resultados válidos.",
+        "b": "Persistir antes de comprobar las aserciones permitiría guardar estados inválidos en la base de datos cuando falla la precondición o la postcondición.",
+        "c": "Invierte el sentido de las aserciones: la precondición valida el estado inicial antes de operar y la postcondición verifica el resultado antes de persistir."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 58-61"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t8-020",
+      "enunciado": "En el modelo de alquiler de vehículos (`Coche`, `Reserva`, `Factura`), debe implementarse la operación `pagarFactura` sobre `Factura` (con atributo `esPagada : Boolean`). ¿Qué diseño respeta las especificaciones del ejercicio y del tema?",
+      "etiqueta": "Operaciones custom con precondiciones",
+      "objetivo": "Evaluar el diseño correcto de operaciones custom de cambio de estado con precondiciones en un modelo de dominio concreto.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Operación `Relationer` que asocia `Factura` con `Cliente` y actualiza `esPagada` a `true` sin comprobar el valor previo.",
+        "b": "Operación `custom` sin OID que marca `esPagada` en `true` primero y comprueba `esPagada == false` en la postcondición.",
+        "c": "Operación `custom` que recibe el OID, valida en precondición que `esPagada` sea `false`, la cambia a `true` y persiste.",
+        "d": "Operación `ReadFilter` que consulta facturas pendientes y cambia `esPagada` a `true` en memoria sin invocar persistencia."
+      },
+      "correcta": "c",
+      "explicacion": "Según el ejercicio y el patrón de operaciones `custom` con diseño por contrato, `pagarFactura` recibe el OID de la factura, verifica en precondición que `esPagada` sea `false`, actualiza el atributo a `true` y persiste el cambio mediante modificar/`SaveAsync`.",
+      "motivos": {
+        "a": "`Relationer` sirve para enlazar asociaciones entre entidades, no para lógica interna de cambio de estado, y omitir la precondición incumple el contrato.",
+        "b": "Toda operación `custom` sobre una instancia recibe su OID, y comprobar `esPagada == false` tras haberlo puesto a `true` haría fallar siempre la postcondición.",
+        "d": "`ReadFilter` es una operación de consulta que no modifica ni persiste el estado de la factura."
+      },
+      "referencia": {
+        "archivo": "Tema 6_LogicaNegocio_2026_def (1).pdf",
+        "paginas": "págs. 62-64"
+      },
+      "barajar": true
+    }
+  ]
+}

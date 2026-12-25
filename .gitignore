@@ -1,0 +1,10 @@
+node_modules/
+dist/
+materiales/*
+!materiales/README.md
+*.pdf
+.env*
+work/
+
+__pycache__/
+*.pyc

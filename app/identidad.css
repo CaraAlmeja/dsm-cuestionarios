@@ -1,0 +1,191 @@
+:root {
+  --bg: #faf9f6;
+  --card: #ffffff;
+  --surface-subtle: #f3f1ec;
+  --surface-hover: #eeece6;
+  --topbar-bg: #faf9f6eb;
+  --ink: #1c1b18;
+  --muted: #625f57;
+  --line: #e6e4de;
+  --line-strong: #d5d2ca;
+  --shadow: 0 1px 2px rgb(28 27 24 / 0.05);
+  --toast-bg: #1c1b18;
+  --toast-ink: #faf9f6;
+  --backdrop: rgb(28 27 24 / 0.45);
+  --brand: var(--accent, #3a3834);
+  --brand-hover: color-mix(in oklch, var(--brand) 85%, #000000);
+  --brand-ink: var(--brand);
+  --on-brand: #ffffff;
+  --brand-soft: color-mix(in oklch, var(--brand) 10%, var(--card));
+  --brand-soft-strong: color-mix(in oklch, var(--brand) 16%, var(--card));
+  --brand-border: color-mix(in oklch, var(--brand) 34%, var(--line));
+  --hero-bg: color-mix(in oklch, var(--brand) 7%, var(--card));
+  --hero-border: color-mix(in oklch, var(--brand) 22%, var(--line));
+  --ok: #266b52;
+  --ok-soft: #eef7f3;
+  --ok-border: #b8dacb;
+  --ok-ink: #1e5440;
+  --err: #a33a49;
+  --err-soft: #fcf1f2;
+  --err-border: #e5bcc2;
+  --err-ink: #842b38;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+html[data-theme="dark"] {
+  --bg: #161513;
+  --card: #1f1e1b;
+  --surface-subtle: #282623;
+  --surface-hover: #302e2a;
+  --topbar-bg: #161513eb;
+  --ink: #eceae4;
+  --muted: #a5a198;
+  --line: #2e2c28;
+  --line-strong: #403d37;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  --toast-bg: #eceae4;
+  --toast-ink: #161513;
+  --backdrop: rgb(0 0 0 / 0.65);
+  --brand: var(--accent-dark, #d6d2c9);
+  --brand-hover: color-mix(in oklch, var(--brand) 88%, #ffffff);
+  --brand-ink: var(--brand);
+  --on-brand: #161513;
+  --brand-soft: color-mix(in oklch, var(--brand) 14%, var(--card));
+  --brand-soft-strong: color-mix(in oklch, var(--brand) 22%, var(--card));
+  --brand-border: color-mix(in oklch, var(--brand) 38%, var(--line));
+  --hero-bg: color-mix(in oklch, var(--brand) 10%, var(--card));
+  --hero-border: color-mix(in oklch, var(--brand) 28%, var(--line));
+  --ok: #7bc9a5;
+  --ok-soft: #1b2e26;
+  --ok-border: #325948;
+  --ok-ink: #a7dfc4;
+  --err: #eb93a0;
+  --err-soft: #331f24;
+  --err-border: #633842;
+  --err-ink: #f3b2bc;
+}
+h1,
+h2,
+h3,
+h4,
+.brand,
+.mobile-brand,
+.stat-card strong {
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.site-logo {
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+.selection-label {
+  margin-left: auto;
+  align-self: center;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.map-status {
+  display: block;
+  font-size: 10px;
+  line-height: 1;
+}
+.question-grid button:has(.map-status) {
+  padding: 3px 0;
+}
+.source {
+  overflow-wrap: anywhere;
+}
+.guide-panel {
+  overflow-wrap: anywhere;
+}
+.guide-panel h2 {
+  margin: 20px 0 12px;
+}
+.guide-panel p + p {
+  margin-top: 12px;
+}
+.guide-panel a {
+  display: inline-block;
+  margin: 8px 16px 8px 0;
+  color: var(--brand-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.brand,
+.mobile-brand {
+  gap: 12px;
+}
+.hero {
+  min-height: 0;
+  display: block;
+}
+.hero-copy {
+  width: 100%;
+  max-width: none;
+  padding: 32px;
+}
+.hero h2 {
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+.hero p {
+  font-size: 13px;
+}
+.topic-card h3,
+.topic-card p {
+  overflow-wrap: anywhere;
+}
+.cover {
+  float: right;
+  width: 30%;
+  max-height: 180px;
+  object-fit: contain;
+  margin: 16px;
+}
+.hero:has(.cover) {
+  display: flow-root;
+}
+@media (min-width: 761px) {
+  .topic-card > p {
+    font-size: 12px;
+  }
+  .topic-card h3 {
+    font-size: 16px;
+  }
+  .guide-panel p,
+  .guide-panel li {
+    font-size: 14px;
+  }
+  .question-stem {
+    font-size: 21px;
+  }
+  .option {
+    font-size: 15px;
+  }
+  .course-badge {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .hero h2 {
+    font-size: 29px;
+  }
+  .hero-copy {
+    padding: 24px;
+  }
+}
+@media (max-width: 700px) {
+  .cover {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

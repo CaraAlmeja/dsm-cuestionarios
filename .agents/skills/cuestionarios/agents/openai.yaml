@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cuestionarios"
+  short_description: "Tests con distractores y claves revisados"
+  default_prompt: "Usa $cuestionarios para crear un cuestionario del tema y nivel que indique, con el número de preguntas solicitado y revisión de pistas involuntarias."

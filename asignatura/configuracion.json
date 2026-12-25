@@ -1,0 +1,17 @@
+{
+  "id": "dsm",
+  "nombre": "DSM",
+  "asignatura": "Diseño de Sistemas Multimedia",
+  "centro": "Ingeniería Multimedia · EPSA (UA)",
+  "color": "#9a4319",
+  "colorOscuro": "#e89c72",
+  "preguntasEstudio": 20,
+  "examen": {
+    "preguntas": 30,
+    "duracionMinutos": null,
+    "acierto": 1,
+    "fallo": 0,
+    "enBlanco": 0
+  },
+  "retiradas": []
+}

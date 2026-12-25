@@ -1,0 +1,507 @@
+{
+  "id": "patrones-gof",
+  "titulo": "Patrones de Diseño Detallado (GoF)",
+  "descripcion": "Catálogo Gang of Four: patrones creacionales, estructurales y de comportamiento, estructura, intención y criterios de selección.",
+  "preguntas": [
+    {
+      "id": "t7-001",
+      "enunciado": "En el catálogo de Gang of Four, un equipo necesita diseñar cómo interactúan varios objetos para recorrer una colección sin exponer su estructura interna, como ocurre con IEnumerator en .NET. ¿A qué categoría de patrones pertenece este enfoque y cuál es su propósito principal?",
+      "etiqueta": "Clasificación GoF",
+      "objetivo": "Distinguir el propósito de las tres categorías de patrones de diseño del catálogo Gang of Four.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Estructurales, porque determinan cómo se agrupan clases y objetos para formar estructuras más grandes.",
+        "b": "Creacionales, porque abstraen el proceso de instanciación e independizan el sistema de cómo se crean objetos.",
+        "c": "De comportamiento, porque describen la comunicación y colaboraciones entre objetos para lograr un objetivo.",
+        "d": "Arquitectónicos, porque organizan las capas globales del sistema software antes de abordar el diseño detallado."
+      },
+      "correcta": "c",
+      "explicacion": "Gamma et al. dividen los 23 patrones en creacionales, estructurales y de comportamiento (conducta). Los patrones de conducta describen la comunicación y las colaboraciones entre objetos; en las diapositivas se cita precisamente System.Collection.IEnumerator en .NET como ejemplo del patrón Iterator dentro de esta categoría.",
+      "motivos": {
+        "a": "Los patrones estructurales se centran en componer clases y objetos mediante herencia, agregación o composición para formar estructuras mayores, no en el protocolo de interacción entre objetos.",
+        "b": "Los patrones creacionales abstraen cómo se instancian los objetos para ocultar los métodos concretos de creación, no cómo colaboran al recorrer una colección.",
+        "d": "La clasificación de Gang of Four contempla exactamente tres categorías de diseño detallado (creacionales, estructurales y de comportamiento), no una categoría arquitectónica."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 5, 30 y 67"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-002",
+      "enunciado": "Una aplicación multimedia debe instanciar conjuntos coherentes de controles gráficos (botones, barras y paneles) según el tema visual activo, evitando que el código cliente dependa de las implementaciones concretas de cada control. ¿Qué patrón creacional responde mejor a esta necesidad?",
+      "etiqueta": "Abstract Factory vs Factory Method",
+      "objetivo": "Diferenciar Abstract Factory de otros patrones creacionales al instanciar familias de objetos relacionados.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Abstract Factory, porque ofrece una interfaz para crear objetos de una familia sin especificar sus clases concretas.",
+        "b": "Factory Method, porque delega en subclases la instanciación de un único tipo de producto concreto.",
+        "c": "Builder, porque separa el proceso de construcción de un objeto complejo respecto de su representación.",
+        "d": "Prototype, porque permite obtener nuevas instancias de un objeto a partir de una instancia prototípica."
+      },
+      "correcta": "a",
+      "explicacion": "Abstract Factory proporciona una interfaz para crear objetos pertenecientes a una misma familia (en este caso, controles coherentes de un tema visual) sin especificar las clases concretas en el código cliente.",
+      "motivos": {
+        "b": "Factory Method define una interfaz para crear objetos delegando en las subclases la creación de un solo tipo concreto, no de una familia completa de productos relacionados.",
+        "c": "Builder está orientado a separar los pasos de construcción de un único objeto complejo respecto de su representación, no a instanciar familias de controles independientes.",
+        "d": "Prototype crea nuevas instancias clonando una instancia prototípica existente en lugar de ofrecer una factoría para familias coherentes de productos."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "pág. 7"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-003",
+      "enunciado": "En la implementación perezosa del patrón Singleton en C#, el atributo estático instancia se inicializa a null y el descriptor get de la propiedad Instancia envuelve la comprobación y creación con un bloque lock sobre un objeto auxiliar. ¿Cuál es el propósito de ese bloqueo?",
+      "etiqueta": "Patrón Singleton",
+      "objetivo": "Analizar el mecanismo de sincronización en una implementación concurrente del patrón Singleton.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Impedir que otras clases invoquen el constructor de Singleton y generen instancias adicionales por herencia.",
+        "b": "Forzar la creación anticipada de la instancia única al cargar la clase antes de cualquier llamada del cliente.",
+        "c": "Evitar que los clientes modifiquen el valor de los atributos de configuración después de obtener la referencia.",
+        "d": "Definir una región crítica que serializa los accesos concurrentes y evita crear más de una instancia."
+      },
+      "correcta": "d",
+      "explicacion": "El bloque lock(objectLockCheck) define una región crítica que serializa los accesos de lectura y escritura a la comprobación if (instancia == null), impidiendo que varios hilos creen instancias duplicadas de forma simultánea.",
+      "motivos": {
+        "a": "Evitar que otras clases instancien o hereden la clase se consigue declarando el constructor como private y la clase como sealed, no mediante el bloque lock.",
+        "b": "La inicialización anticipada se implementa con private static readonly Singleton instancia = new Singleton(), sin necesidad de comprobar null ni usar lock en el getter.",
+        "c": "El bloque lock protege únicamente la sección crítica de obtención e inicialización de la instancia; no vuelve inmutables los datos que exponga el objeto posteriormente."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 9-11"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-004",
+      "enunciado": "En un sistema de venta de vehículos, la clase base Cliente declara un método crearPedido() que debe instanciar PedidoContado para clientes al contado o PedidoCredito para clientes con financiación, sin recurrir a sentencias switch ni condicionales. ¿Qué diseño resuelve correctamente este problema?",
+      "etiqueta": "Patrón Factory Method",
+      "objetivo": "Aplicar el patrón Factory Method para diferir la instanciación a subclases mediante polimorfismo.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Aplicar Singleton en PedidoContado y PedidoCredito para devolver el objeto correcto desde un atributo estático.",
+        "b": "Aplicar Factory Method para que cada subclase de Cliente sobrescriba crearPedido() e instancie su pedido.",
+        "c": "Aplicar Prototype sobre la clase Cliente para clonar un pedido vacío y cambiar luego su tipo.",
+        "d": "Aplicar Adapter sobre la clase Cliente para traducir crearPedido() a ambos constructores."
+      },
+      "correcta": "b",
+      "explicacion": "Factory Method define una interfaz para crear objetos (crearPedido()) y permite a la clase base diferir la instanciación a las subclases mediante polimorfismo, eliminando condicionales o sentencias switch.",
+      "motivos": {
+        "a": "Singleton garantiza una única instancia global de una clase, lo cual sería erróneo porque un sistema de ventas necesita crear múltiples pedidos independientes.",
+        "c": "Clonar una instancia prototípica no resuelve el acoplamiento ni elimina la lógica condicional para decidir entre PedidoContado y PedidoCredito.",
+        "d": "Adapter resuelve incompatibilidades entre interfaces de clases existentes, pero no delega la creación de instancias concretas a subclases."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 12-13 y 89"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-005",
+      "enunciado": "Una aplicación de comida rápida gestiona la elaboración de menús infantiles formados por plato principal, acompañamiento, bebida y juguete. Aunque los elementos concretos cambian según el menú elegido, la secuencia de pasos que indica el cajero a los empleados es siempre la misma. ¿Qué patrón creacional se ajusta a este escenario?",
+      "etiqueta": "Patrón Builder",
+      "objetivo": "Identificar el patrón Builder cuando un proceso de construcción fijo genera representaciones distintas.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Prototype, porque crea cada menú clonando una instancia previa y evita definir fases de preparación.",
+        "b": "Builder, porque separa el proceso de construcción paso a paso respecto de las representaciones del menú.",
+        "c": "Composite, porque organiza plato, bebida y juguete en un árbol donde todos comparten la misma interfaz.",
+        "d": "Factory Method, porque encapsula en una llamada polimórfica la creación de un objeto sin fases."
+      },
+      "correcta": "b",
+      "explicacion": "Builder separa el código de construcción de un objeto complejo de su representación. Así, un Director (el cajero) controla el orden exacto de pasos mientras los constructores concretos generan menús con contenido diferente.",
+      "motivos": {
+        "a": "Prototype obtiene copias a partir de un objeto prototípico ya creado, en lugar de dirigir un proceso secuencial de construcción parte a parte.",
+        "c": "Composite es un patrón estructural para jerarquías recursivas todo-parte con interfaz común, no un patrón creacional para montar paso a paso un objeto complejo.",
+        "d": "Factory Method delega la creación de un producto a subclases en un único método de factoría y no separa un algoritmo multipaso de la representación de sus partes."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 18-21 y 91"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-006",
+      "enunciado": "Al analizar la estructura del patrón Builder (como el ejemplo de Shop, VehicleBuilder y sus constructores concretos), ¿qué afirmación describe correctamente la colaboración entre sus participantes?",
+      "etiqueta": "Estructura de Builder",
+      "objetivo": "Analizar las responsabilidades de Director, AbstractBuilder y ConcreteBuilder y las implicaciones sobre los productos.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "El Director instancia directamente cada pieza concreta y obliga a que todos los productos hereden de una misma clase.",
+        "b": "El cliente ejecuta manualmente cada paso de construcción mientras el Director se limita a devolver el objeto creado.",
+        "c": "El Director fija el orden de pasos mediante el Builder abstracto y los productos no exigen clase base común.",
+        "d": "Cada ConcreteBuilder establece su propia secuencia de pasos y no puede ser reutilizado por otro Director distinto."
+      },
+      "correcta": "c",
+      "explicacion": "En Builder, el Director contiene el orden exacto de los pasos y opera sobre el Builder abstracto por delegación (por ejemplo, recibiéndolo como parámetro en construct), mientras que los productos finales no siempre necesitan compartir una clase abstracta común.",
+      "motivos": {
+        "a": "El Director no instancia piezas concretas ni conoce las clases específicas de construcción; delega cada paso en el ConcreteBuilder y los productos no requieren una superclase común.",
+        "b": "El patrón busca precisamente que el cliente no conozca los pasos internos; es el Director quien invoca los pasos y el Builder quien expone el producto construido.",
+        "d": "La secuencia de pasos reside en el Director, y una ventaja explícita del patrón es que diferentes directores pueden reutilizar un mismo builder y viceversa."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 20-23 y 29"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-007",
+      "enunciado": "En un sistema de venta de vehículos, una empresa puede poseer varias filiales que, a su vez, pueden tener otras filiales anidadas. Para calcular el coste de mantenimiento del parque de vehículos se requiere operar exactamente igual sobre una filial individual y sobre una empresa con filiales. ¿Qué patrón estructural conviene aplicar?",
+      "etiqueta": "Patrón Composite",
+      "objetivo": "Identificar el patrón Composite en jerarquías recursivas todo-parte con tratamiento uniforme.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Composite, porque compone objetos en una estructura de árbol donde simples y compuestos ofrecen la misma interfaz.",
+        "b": "Bridge, porque separa el cálculo de costes en una jerarquía paralela independiente de la estructura de empresas.",
+        "c": "Façade, porque sustituye toda la red de filiales por una única clase externa sin permitir composición recursiva.",
+        "d": "Decorator, porque encadena envoltorios dinámicos sobre una sola filial para ir sumando responsabilidades nuevas."
+      },
+      "correcta": "a",
+      "explicacion": "Composite resuelve jerarquías todo-parte en estructura de árbol permitiendo que tanto la parte (filial sin subfiliales) como el todo (empresa con filiales anidadas) ofrezcan la misma interfaz al cliente.",
+      "motivos": {
+        "b": "Bridge desacopla una abstracción de su implementación para variarlas por separado, no modela estructuras recursivas de árbol donde el todo y la parte comparten interfaz.",
+        "c": "Façade simplifica el acceso a un subsistema mediante una interfaz de alto nivel, pero no estructura objetos compuestos de forma recursiva ni uniformiza hojas y nodos.",
+        "d": "Decorator añade responsabilidades dinámicas envolviendo un objeto individual, no representa agrupaciones jerárquicas todo-parte con colecciones de componentes."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 31-35 y 88"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-008",
+      "enunciado": "En el diseño del editor gráfico con ElementoDibujo, FiguraSimple y FiguraCompuesta, ¿cómo consigue el patrón Composite tratar de forma uniforme figuras simples y agrupaciones y facilitar la incorporación de nuevos tipos como Triangulo?",
+      "etiqueta": "Estructura de Composite",
+      "objetivo": "Comprender cómo Composite combina herencia y agregación para delegar operaciones recursivamente.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Asociando el lienzo directamente con cada clase concreta de figura y evitando referencias recursivas entre agrupaciones.",
+        "b": "Definiendo interfaces distintas para hojas y compuestos que se unifican después mediante un adaptador.",
+        "c": "Manteniendo en cada figura simple una referencia al contenedor raíz para que las hojas coordinen el dibujo.",
+        "d": "Combinando herencia de una clase base común con agregación en el compuesto, que propaga las operaciones a sus hijos."
+      },
+      "correcta": "d",
+      "explicacion": "Composite combina una jerarquía de herencia (ElementoDibujo como clase base común para el polimorfismo) con una de agregación (FiguraCompuesta guarda una colección de ElementoDibujo y reenvía recursivamente Mostrar() a sus hijos), permitiendo añadir nuevas figuras sin alterar el cliente ni el compuesto.",
+      "motivos": {
+        "a": "Asociar el lienzo con cada figura concreta corresponde a la estructura inicial acoplada que impide escalar limpiamente al añadir nuevos tipos como Triangulo.",
+        "b": "El patrón exige precisamente que hojas y compuestos compartan la misma interfaz dentro de una jerarquía común, sin necesidad de un adaptador adicional.",
+        "c": "La propagación de operaciones en Composite desciende desde el objeto compuesto hacia sus hijos almacenados, no desde las hojas hacia la raíz."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 33-39"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-009",
+      "enunciado": "Una aplicación de matriculación gestiona formularios diferenciados para España y Portugal que pueden renderizarse tanto en HTML como en un Applet de Java. Usar únicamente herencia obliga a crear una subclase por cada par país-tecnología, disparando el número de clases al añadir nuevos países. ¿Qué patrón resuelve este problema?",
+      "etiqueta": "Patrón Bridge",
+      "objetivo": "Aplicar el patrón Bridge para desacoplar dos dimensiones independientes y evitar la explosión de subclases.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Adapter, porque traduce los métodos del formulario español para que coincidan con la interfaz del Applet de Java.",
+        "b": "Composite, porque organiza los países y las tecnologías de visualización como nodos de un mismo árbol jerárquico.",
+        "c": "Bridge, porque desacopla la abstracción del formulario de su implementación visual para extender ambas por separado.",
+        "d": "Singleton, porque unifica en una instancia global tanto las reglas de cada país como los distintos motores gráficos."
+      },
+      "correcta": "c",
+      "explicacion": "Bridge desacopla la abstracción (FormularioMatriculacion y sus subclases por país) de su implementación (HTML o Applet), evitando la explosión combinatoria de subclases y permitiendo extender ambas jerarquías de forma independiente.",
+      "motivos": {
+        "a": "Adapter sirve para hacer compatibles dos interfaces existentes distintas, no para separar dos dimensiones de variación ortogonales que evolucionan por herencia independiente.",
+        "b": "Composite modela jerarquías recursivas todo-parte con la misma interfaz, mientras que aquí país y tecnología son dos ejes distintos que deben desacoplarse.",
+        "d": "Singleton restringe la instanciación a un único objeto global y no resuelve la multiplicación de subclases causada por combinar dos jerarquías."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 42-43 y 93"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-010",
+      "enunciado": "En la estructura del patrón Bridge (como el ejemplo que desacopla BusinessObject respecto de DataObject), ¿qué característica define a la interfaz Implementor frente a Abstraction y qué inconveniente principal conlleva el patrón?",
+      "etiqueta": "Estructura y compromisos de Bridge",
+      "objetivo": "Analizar el nivel de abstracción de Implementor y el compromiso de rendimiento de la indirección en Bridge.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Implementor replica exactamente los mismos métodos de Abstraction, y obliga a elegir la implementación al compilar.",
+        "b": "Implementor ofrece métodos de menor nivel que no coinciden uno a uno, y la indirección añade un ligero coste.",
+        "c": "Implementor hereda de Abstraction para ahorrar referencias, pero impide extender las clases de dominio.",
+        "d": "Implementor expone operaciones de negocio más generales, pero impide cambiar la persistencia en ejecución."
+      },
+      "correcta": "b",
+      "explicacion": "En Bridge, los métodos de Implementor (DataObject) suelen tener un menor nivel de abstracción y no se corresponden uno a uno con los de Abstraction (BusinessObject). Como desventaja, la capa de indirección puede tener un ligero impacto sobre el rendimiento.",
+      "motivos": {
+        "a": "La interfaz de Implementor no suele coincidir método a método con Abstraction, y una ventaja clave de Bridge es que la implementación puede seleccionarse e intercambiarse en tiempo de ejecución.",
+        "c": "Bridge usa composición (Abstraction mantiene una referencia a Implementor), no herencia entre ambas, precisamente para que ambas jerarquías se extiendan con independencia.",
+        "d": "Ocurre lo contrario: Implementor define primitivas de menor nivel de abstracción y el patrón sí permite intercambiar la implementación en tiempo de ejecución."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 46-48 y 53"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-011",
+      "enunciado": "Un servidor web administra documentos mediante la interfaz Documento (setContenido, dibuja, imprime). Al incorporar documentos PDF mediante una librería comercial, sus métodos tienen nombres distintos (pdfFijaContenido, pdfPreparaVisualización, pdfRefresca, pdfEnviaImpresora) y exigen pasos previos. ¿Cómo debe integrarse sin modificar el código cliente?",
+      "etiqueta": "Patrón Adapter",
+      "objetivo": "Aplicar el patrón Adapter para integrar componentes externos con interfaz incompatible bajo una interfaz estable.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Con Bridge, modificando la librería comercial PDF para que sus métodos hereden directamente de la interfaz Documento.",
+        "b": "Con Builder, reemplazando la interfaz Documento por un director que ensamble archivos HTML y PDF paso a paso.",
+        "c": "Con State, haciendo que DocumentoHTML cambie dinámicamente de estado interno para invocar al PDF.",
+        "d": "Con Adapter, creando una clase que implemente Documento, se asocie al componente PDF y traduzca cada operación."
+      },
+      "correcta": "d",
+      "explicacion": "Adapter crea una clase adaptadora que extiende o implementa el Objetivo (Documento) para mantener la interfaz esperada por el cliente y se asocia con el Adaptado (el componente comercial PDF) para traducir las llamadas y gestionar sus pasos previos.",
+      "motivos": {
+        "a": "No es viable alterar una librería comercial externa ni ese es el objetivo de Bridge, que se diseña de antemano para desacoplar abstracción e implementación.",
+        "b": "Builder resuelve la construcción secuencial de objetos complejos, no la traducción entre una interfaz existente y un componente comercial incompatible.",
+        "c": "State modela variaciones de comportamiento debidas al estado interno de un objeto, no la adaptación estructural de una librería de terceros."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 55-56, 61-63 y 90"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-012",
+      "enunciado": "Un motor multimedia incluye doce clases internas para decodificar vídeo, sincronizar audio, gestionar búferes y cargar subtítulos. Para facilitar su uso desde otros módulos, el equipo decide ofrecer un único punto de entrada simplificado con operaciones como reproducir() y detener(). ¿Qué patrón estructural conviene aplicar?",
+      "etiqueta": "Façade vs Adapter",
+      "objetivo": "Diferenciar Façade de Adapter y otros patrones estructurales al simplificar el acceso a un subsistema.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Façade, porque provee una interfaz unificada de alto nivel que facilita el uso de un subsistema completo.",
+        "b": "Adapter, porque convierte la interfaz de una clase en otra distinta para encajar en un contrato previo del cliente.",
+        "c": "Flyweight, porque comparte eficientemente instancias repetidas para reducir el consumo de memoria del subsistema.",
+        "d": "Proxy, porque interpone un subrogado de un objeto concreto para controlar el acceso a sus operaciones originales."
+      },
+      "correcta": "a",
+      "explicacion": "Façade proporciona una interfaz unificada y de alto nivel para un conjunto de funciones de un subsistema, simplificando su utilización por parte de los módulos clientes sin intentar adaptar una clase concreta a una interfaz previa.",
+      "motivos": {
+        "b": "Adapter traduce la interfaz incompatible de una clase existente hacia otra interfaz esperada por el cliente, en lugar de crear una interfaz simplificada nueva sobre un subsistema amplio.",
+        "c": "Flyweight persigue compartir objetos repetidos de forma eficiente en memoria, no unificar el acceso a múltiples clases de un subsistema.",
+        "d": "Proxy actúa como subrogado de un objeto individual para controlar su acceso manteniendo su misma interfaz, no como fachada simplificada de varias clases."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 31 y 55-56"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-013",
+      "enunciado": "En un editor gráfico se desea incorporar opcionalmente bordes, sombras y marcas de agua a una imagen concreta en tiempo de ejecución, combinándolos libremente sin multiplicar la jerarquía de herencia. ¿Qué patrón estructural resulta más adecuado?",
+      "etiqueta": "Decorator vs Proxy",
+      "objetivo": "Distinguir Decorator de otros patrones estructurales al añadir responsabilidades dinámicamente.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Proxy, porque interpone un subrogado cuya función principal es controlar el acceso al objeto de imagen original.",
+        "b": "Decorator, porque agrega responsabilidades a un objeto dinámicamente como alternativa flexible al uso de subclases.",
+        "c": "Adapter, porque transforma la interfaz incompatible de la imagen en otra interfaz distinta esperada por el editor.",
+        "d": "Flyweight, porque comparte una única instancia de la imagen entre varios lienzos para evitar duplicaciones en memoria."
+      },
+      "correcta": "b",
+      "explicacion": "Decorator permite agregar responsabilidades a un objeto de manera dinámica en tiempo de ejecución, ofreciendo una alternativa flexible a la extensión mediante subclases.",
+      "motivos": {
+        "a": "Proxy controla el acceso a un objeto a través de un subrogado, pero su intención no es componer libremente responsabilidades funcionales adicionales sobre él.",
+        "c": "Adapter resuelve incompatibilidades de interfaz entre clases existentes, mientras que aquí la imagen y los efectos comparten la misma interfaz.",
+        "d": "Flyweight optimiza memoria compartiendo objetos repetidos, no añade comportamientos opcionales y combinables a una instancia concreta."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "pág. 31"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-014",
+      "enunciado": "Un sistema multimedia gestiona vídeos de gran tamaño alojados en un servidor remoto y requiere interponer un intermediario con la misma interfaz que verifique permisos antes de activar la descarga del recurso real. ¿Qué patrón estructural describe esta solución?",
+      "etiqueta": "Proxy vs Flyweight",
+      "objetivo": "Diferenciar el propósito de Proxy frente a Flyweight, Decorator y Façade.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Flyweight, porque permite compartir objetos de manera eficiente sin repetir sus instancias en el sistema.",
+        "b": "Decorator, porque agrega nuevas funcionalidades visuales a un objeto en ejecución en lugar de crear subclases.",
+        "c": "Proxy, porque proporciona un subrogado a otro objeto con el propósito de controlar el acceso al mismo.",
+        "d": "Façade, porque agrupa múltiples clases de un subsistema detrás de una interfaz simplificada de más alto nivel."
+      },
+      "correcta": "c",
+      "explicacion": "Proxy provee un subrogado (intermediario con la misma interfaz) a otro objeto para controlar el acceso al recurso real, como comprobar permisos o diferir la carga remota.",
+      "motivos": {
+        "a": "Flyweight busca compartir eficientemente múltiples objetos idénticos sin duplicarlos, no controlar el acceso a un recurso mediante un subrogado.",
+        "b": "Decorator añade responsabilidades dinámicas combinables al objeto original como alternativa a las subclases, no restringe ni gestiona el acceso a un recurso remoto.",
+        "d": "Façade define una interfaz de alto nivel nueva para simplificar un subsistema entero, mientras que Proxy conserva la interfaz del objeto representado."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "pág. 31"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-015",
+      "enunciado": "En un sistema de ventas, un Pedido atraviesa las fases EnCurso, Validado y Entregado. Operaciones como agregaProducto() o borra() actúan de forma distinta según la situación actual del pedido y en el futuro podrían añadirse nuevas fases sin llenar la clase de condicionales. ¿Qué patrón de conducta resuelve mejor este escenario?",
+      "etiqueta": "State vs Strategy",
+      "objetivo": "Distinguir State de Strategy y otros patrones de comportamiento en objetos con ciclo de vida.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Strategy, porque define una familia de algoritmos intercambiables sin gestionar transiciones de estado.",
+        "b": "Memento, porque captura una instantánea del estado del pedido para restaurarlo en el futuro.",
+        "c": "Command, porque encapsula cada operación en un objeto independiente para encolar y deshacer peticiones.",
+        "d": "State, porque permite al objeto cambiar su conducta cuando varía su estado interno, simulando que cambia de clase."
+      },
+      "correcta": "d",
+      "explicacion": "State separa el comportamiento dependiente de cada estado en clases independientes para que un objeto cambie su conducta al variar su estado interno, simulando que cambia de clase en tiempo de ejecución y facilitando añadir nuevos estados.",
+      "motivos": {
+        "a": "Strategy encapsula algoritmos alternativos intercambiables para una misma tarea, pero no modela el ciclo de vida de un objeto ni transiciones entre fases internas.",
+        "b": "Memento sirve para guardar y restaurar el estado previo de un objeto sin exponer su estructura interna, no para factorizar comportamientos dependientes del estado.",
+        "c": "Command encapsula peticiones como objetos para registrarlas, encolarlas o deshacerlas, no para modificar la respuesta de los métodos según la fase del objeto."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 69-72 y 92"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-016",
+      "enunciado": "En la implementación del patrón State vista en el tema (clases Contexto, State, StateConcretoA y StateConcretoB), ¿cómo se reparte la responsabilidad cuando el cliente invoca c.Solicitar()?",
+      "etiqueta": "Mecanismo de State",
+      "objetivo": "Analizar la delegación pura del contexto y la gestión de transiciones en el patrón State.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "El contexto delega la petición sin condicionales al estado activo y cada estado concreto dicta la transición.",
+        "b": "El contexto comprueba mediante un bloque switch el estado actual para decidir qué lógica interna debe ejecutar.",
+        "c": "El cliente inspecciona primero el estado interno del contexto para invocar directamente a StateConcretoA o StateConcretoB.",
+        "d": "Cada estado concreto devuelve un código numérico al cliente para que este sustituya la instancia completa del contexto."
+      },
+      "correcta": "a",
+      "explicacion": "En la estrategia presentada, el Contexto realiza una delegación pura transfiriendo la petición al objeto State activo sin tomar decisiones lógicas, y cada estado concreto (StateConcretoA, StateConcretoB) dicta la transición asignando el nuevo estado en contexto.Estado.",
+      "motivos": {
+        "b": "Mantener un bloque switch en el contexto contradice el objetivo de State, que elimina la lógica condicional factorizándola en objetos de estado.",
+        "c": "Las fuerzas del patrón indican precisamente que obligar al cliente a conocer el estado provocaría un acoplamiento elevado entre cliente y objeto invocado.",
+        "d": "El contexto permanece intacto ante el cliente; lo que cambia internamente es su referencia al objeto State, no la instancia del propio contexto."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 71-75"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-017",
+      "enunciado": "Un editor de audio necesita lanzar acciones desde botones, menús y atajos sin que la interfaz conozca cómo se implementan ni qué objeto interno las procesa, además de registrarlas para formar colas y revertir cambios. ¿Qué patrón de conducta satisface estos requisitos?",
+      "etiqueta": "Patrón Command",
+      "objetivo": "Aplicar el patrón Command para desacoplar peticiones, registrarlas y soportar deshacer/rehacer.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Interpreter, porque representa la gramática formal de un lenguaje junto con su evaluador de expresiones.",
+        "b": "Command, porque encapsula cada petición en un objeto, permitiendo hacer colas, llevar registro y deshacerla.",
+        "c": "Iterator, porque permite recorrer secuencialmente una colección sin exponer su estructura interna.",
+        "d": "State, porque delega el comportamiento de la interfaz en objetos que cambian según la fase del editor."
+      },
+      "correcta": "b",
+      "explicacion": "Command encapsula una petición en un objeto, permitiendo enviar órdenes sin conocer la operación concreta ni su receptor, gestionar colas o historiales de peticiones y soportar operaciones de undo y redo.",
+      "motivos": {
+        "a": "Interpreter se utiliza para definir la representación de la gramática de un lenguaje y su intérprete, no para encolar o deshacer acciones de interfaz.",
+        "c": "Iterator abstrae el recorrido sobre los elementos de una colección, pero no encapsula peticiones ejecutables ni ofrece un mecanismo de deshacer.",
+        "d": "State gestiona cambios de conducta dependientes del estado interno de un objeto, no el desacoplamiento, registro y reversión de peticiones."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 68 y 77-79"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-018",
+      "enunciado": "En la implementación de la calculadora con el patrón Command (clases Invoker, CalculadoraCommand y Calculadora), ¿qué responsabilidad desempeña específicamente el Invoker (Invocador)?",
+      "etiqueta": "Participantes de Command",
+      "objetivo": "Diferenciar los roles de Invocador, ComandoConcreto y Receptor en la ejecución y el historial de Command.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Almacenar el valor acumulado curr y realizar directamente las operaciones de suma, resta, producto o división.",
+        "b": "Calcular el operador aritmético inverso para convertir una suma en resta al revertir cada operación.",
+        "c": "Declarar la interfaz abstracta Command con las firmas comunes que implementan los comandos concretos.",
+        "d": "Disparar Ejecutar() sobre el comando, guardarlo en el historial y recorrerlo hacia atrás en Deshacer()."
+      },
+      "correcta": "d",
+      "explicacion": "El Invoker crea o recibe el comando, dispara su ejecución llamando a command.Ejecutar(), lo registra en su colección de historial (commands) incrementando current y, en Undo(levels), retrocede por dicho historial llamando a command.Deshacer().",
+      "motivos": {
+        "a": "Mantener el estado numérico curr y ejecutar el cálculo real es responsabilidad del Receptor (la clase Calculadora), no del Invoker.",
+        "b": "La traducción al operador inverso (método privado Undo(@operador)) está encapsulada dentro del ComandoConcreto (CalculadoraCommand).",
+        "c": "Las firmas abstractas Ejecutar() y Deshacer() pertenecen a la clase base Command (Comando Abstracto), de la cual hereda CalculadoraCommand."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 80-85"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-019",
+      "enunciado": "En un panel de control multimedia, cuando cambia la posición de reproducción de un vídeo deben actualizarse automáticamente la barra de progreso, el contador de tiempo y las estadísticas, sin vincular rígidamente el reproductor a cada vista concreta. ¿Qué patrón de conducta modela esta relación?",
+      "etiqueta": "Observer vs Mediator",
+      "objetivo": "Distinguir Observer de Mediator, Memento y Visitor en escenarios de notificación desacoplada.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Observer, porque define una relación uno a muchos entre un objeto y otros interesados en sus cambios sin acoplarlos.",
+        "b": "Mediator, porque coordina interacciones variadas entre varios objetos para evitar acoples fuertes entre ellos.",
+        "c": "Memento, porque captura el estado de un objeto sin exponer su estructura para restaurarlo más adelante.",
+        "d": "Visitor, porque recorre una estructura de elementos aplicando una operación sobre cada nodo encontrado."
+      },
+      "correcta": "a",
+      "explicacion": "Observer establece una relación uno a muchos entre un sujeto y varios objetos dependientes interesados en sus cambios, permitiendo notificar las actualizaciones sin introducir un acoplamiento fuerte entre ellos.",
+      "motivos": {
+        "b": "Mediator centraliza la interacción compleja entre varios objetos que se comunican entre sí, no una difusión unidireccional uno a muchos ante cambios de estado.",
+        "c": "Memento guarda el estado de un objeto para restaurarlo en el futuro sin romper su encapsulación, pero no notifica cambios a múltiples vistas.",
+        "d": "Visitor aplica operaciones sobre los elementos de una estructura al recorrerla, no gestiona suscripciones ni notificaciones automáticas."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 68-69"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-020",
+      "enunciado": "Un sistema de exportación multimedia ejecuta siempre la misma secuencia general (abrir archivo, codificar bloques y cerrar flujo), pero cada formato concreto adapta únicamente los pasos de codificación mediante subclases. ¿Qué patrón de conducta describe este diseño?",
+      "etiqueta": "Template Method vs Strategy",
+      "objetivo": "Diferenciar Template Method de Strategy y otros patrones de comportamiento al estructurar algoritmos.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Strategy, porque define una familia de algoritmos completos y los hace intercambiables entre sí.",
+        "b": "Visitor, porque recorre una estructura de elementos aplicando una nueva operación sobre cada nodo visitado.",
+        "c": "Template Method, porque define el esqueleto de una operación y delega sus pasos básicos en las subclases.",
+        "d": "Interpreter, porque construye una representación de la gramática de un lenguaje junto con su intérprete."
+      },
+      "correcta": "c",
+      "explicacion": "Template Method define en una clase base el esqueleto fijo de una operación y delega la implementación de sus operaciones más básicas en las subclases, manteniendo invariable la secuencia general.",
+      "motivos": {
+        "a": "Strategy encapsula una familia de algoritmos alternativos intercambiables por composición, en lugar de fijar el esqueleto del algoritmo y redefinir pasos parciales por herencia.",
+        "b": "Visitor se orienta a recorrer una estructura (como un árbol) aplicando una operación a cada elemento, no a definir el esqueleto heredable de un algoritmo.",
+        "d": "Interpreter modela gramáticas de lenguajes y su interpretación, sin relación con la delegación de pasos básicos de un flujo fijo en subclases."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "pág. 69"
+      },
+      "barajar": true
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Practica {{asignatura}} con preguntas explicadas y temario actualizado, tests por tema, simulacros y repaso de errores. {{centro}}">
+  <title>{{nombre}}</title>
+  <script src="./theme.js"></script>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./readability.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./responsive.css">
+  <link rel="stylesheet" href="./identidad.css">
+<style>:root{--accent:{{color}};--accent-dark:{{colorOscuro}}}</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <aside class="sidebar">
+    <a class="brand" href="#inicio" aria-label="{{nombre}}, inicio"><img class="site-logo" src="./icon.svg" alt="" width="43" height="44"><span>{{nombre}}</span></a>
+    <nav aria-label="Navegación principal">
+      <a href="#inicio" data-nav="inicio"><span data-icon="grid"></span>Vista general</a>
+      <a href="#temas" data-nav="temas"><span data-icon="layers"></span>Cuestionarios<span id="topic-count" class="nav-count">0</span></a>
+      <a href="#fallos" data-nav="fallos"><span data-icon="refresh"></span>Mis fallos<span id="error-count" class="nav-count">0</span></a>
+      <a href="#progreso" data-nav="progreso"><span data-icon="chart"></span>Mi progreso</a>
+    </nav>
+    <a href="#guia" class="help-link" data-nav="guia"><span data-icon="help"></span>Guía y materiales</a>
+    <div class="sidebar-footer"><span>{{centro}}</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <a class="mobile-brand" href="#inicio" aria-label="{{nombre}}, inicio"><img src="./icon.svg" alt="" width="30" height="30">{{nombre}}</a>
+      <div class="breadcrumb"><strong id="breadcrumb">Vista general</strong></div>
+      <span class="course-badge">{{asignatura}}</span>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Modo oscuro. Cambiar a modo claro" title="Modo actual: Oscuro" aria-pressed="true">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M20.7 13A9 9 0 0 1 11 3.3 9 9 0 1 0 20.7 13Z"/></svg>
+        <span class="theme-label">Oscuro</span>
+      </button>
+    </header>
+    <main id="main" tabindex="-1"><div class="loading"><span class="loader"></span>Cargando…</div></main>
+    <footer class="page-footer"><span>Progreso guardado en este navegador.</span><a href="#guia">Guía y materiales</a></footer>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="confirm-dialog"><form method="dialog"><h2 id="dialog-title"></h2><p id="dialog-text"></p><div class="dialog-actions"><button value="cancel" class="button secondary">Cancelar</button><button value="confirm" class="button primary" id="dialog-confirm">Confirmar</button></div></form></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

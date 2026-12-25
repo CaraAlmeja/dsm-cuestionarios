@@ -1,0 +1,507 @@
+{
+  "id": "diseno-conceptual-anatomia-iu",
+  "titulo": "Diseño Conceptual y Anatomía de la Interfaz",
+  "descripcion": "Modelos mentales, metáforas, diseño conceptual, cognición humana y principios de diseño de interfaces multimedia.",
+  "preguntas": [
+    {
+      "id": "t2-001",
+      "enunciado": "Durante la fase de diseño conceptual de una aplicación multimedia, un equipo debate qué decisiones deben quedar cerradas antes de pasar al diseño de la interfaz de usuario. ¿Cuál de las siguientes tareas corresponde propiamente a esta etapa?",
+      "etiqueta": "Alcance del diseño conceptual",
+      "objetivo": "Distinguir las decisiones propias del diseño conceptual frente al diseño visual final.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Seleccionar la paleta cromática corporativa, las familias tipográficas definitivas y los iconos finales de marca.",
+        "b": "Definir la organización de la información, las acciones disponibles, las metáforas y el hardware o software de E/S.",
+        "c": "Programar la arquitectura de base de datos, las consultas de persistencia y el despliegue de servicios en red.",
+        "d": "Ajustar los degradados visuales, las animaciones de transición y el estilo estético final de cada pantalla."
+      },
+      "correcta": "b",
+      "explicacion": "El diseño conceptual es el proceso creativo de establecer la organización de la información y las acciones disponibles, incluyendo la selección de metáforas y del hardware y software de entrada/salida, evitando los detalles estéticos del diseño visual final.",
+      "motivos": {
+        "a": "Los colores y tipografías finales pertenecen al diseño visual final, que se evita explícitamente en la etapa conceptual.",
+        "c": "La persistencia de datos y el despliegue de red pertenecen a la ingeniería de implementación técnica, no a la estructuración conceptual de la interfaz.",
+        "d": "Los degradados, animaciones y acabados estéticos son decisiones de diseño gráfico final y deben posponerse tras definir la estructura base."
+      },
+      "referencia": {
+        "archivo": "Conceptual_Design_Blueprint v4.pdf",
+        "paginas": "pág. 2"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-002",
+      "enunciado": "En el Plan Maestro de diseño conceptual, ¿qué transformación caracteriza el paso de un caso de uso esencial a un caso de uso concreto?",
+      "etiqueta": "Casos de uso esenciales y concretos",
+      "objetivo": "Diferenciar el nivel de abstracción entre un caso de uso esencial y uno concreto.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Se sustituyen las responsabilidades del sistema por decisiones de paleta cromática y tipografía final.",
+        "b": "Se abstraen las acciones del usuario para reducirlas a una declaración general de intenciones.",
+        "c": "Se reemplazan los datos del dominio por diagramas de clases orientados a la codificación del servidor.",
+        "d": "Se concretan la interacción exacta del usuario y los datos específicos intercambiados con el sistema."
+      },
+      "correcta": "d",
+      "explicacion": "Mientras que el caso de uso esencial actúa casi como una declaración de intenciones (propósito del usuario y responsabilidad del sistema), el caso de uso concreto detalla la interacción exacta y los datos específicos que se cruzan entre usuario y sistema.",
+      "motivos": {
+        "a": "El diseño visual final no forma parte ni de los casos de uso esenciales ni de los concretos.",
+        "b": "Describe el sentido inverso: la declaración general de intenciones corresponde al caso de uso esencial, no al concreto.",
+        "c": "Los casos de uso concretos especifican acciones de usuario y respuestas del sistema con datos del dominio, no código ni diagramas internos de servidor."
+      },
+      "referencia": {
+        "archivo": "Conceptual_Design_Blueprint v4.pdf",
+        "paginas": "págs. 5-6"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-003",
+      "enunciado": "Al descomponer el recurso «CD-ROM» en el paso de identificación de los «ladrillos» del diseño conceptual de una biblioteca compartida, ¿cómo se clasifican los elementos «plataforma» y «reservar» respectivamente?",
+      "etiqueta": "Objetos de tarea, atributos y acciones",
+      "objetivo": "Clasificar correctamente objetos de tarea, atributos y acciones en un dominio dado.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Un atributo o campo del objeto de tarea y una acción ejecutable sobre dicho objeto.",
+        "b": "Un objeto de tarea independiente y una restricción de disponibilidad del contenedor.",
+        "c": "Una acción ejecutada por el usuario y un enlace bidireccional de intercambio de datos.",
+        "d": "Un contenedor de funcionalidad abstracta y un atributo descriptivo del sistema base."
+      },
+      "correcta": "a",
+      "explicacion": "En el ejemplo del objeto de tarea CD-ROM (unidad de información con la que interactúa el usuario), «plataforma» junto con autor, año y palabras clave son atributos o campos, mientras que «reservar» junto con ver, editar, añadir e imprimir son acciones sobre el objeto.",
+      "motivos": {
+        "b": "El objeto de tarea es el propio CD-ROM, no su plataforma, y «reservar» es una acción del usuario, no una restricción técnica.",
+        "c": "Invierte la categoría del primer elemento («plataforma» es un dato descriptivo, no una acción) y confunde una operación del objeto con un enlace entre contenedores.",
+        "d": "Ni «plataforma» representa un contenedor de funcionalidad ni «reservar» describe una propiedad estática del recurso."
+      },
+      "referencia": {
+        "archivo": "Conceptual_Design_Blueprint v4.pdf",
+        "paginas": "pág. 7"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-004",
+      "enunciado": "Un estudiante asume que cada caja de un diagrama de contenido corresponde a una pantalla independiente y que todas las flechas indican transiciones de navegación. ¿Qué precisión corrige ambos malentendidos?",
+      "etiqueta": "Diagrama de contenido",
+      "objetivo": "Interpretar contenedores y enlaces de un diagrama de contenido sin confundirlo con un mapa de pantallas.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Cada contenedor se traduce en una ventana modal separada y las flechas representan consultas a la base de datos.",
+        "b": "Cada pantalla agrupa un caso de uso completo y las flechas modelan dependencias entre campos de un formulario.",
+        "c": "Una pantalla puede integrar varios contenedores y los enlaces distinguen entre navegación e intercambio de datos.",
+        "d": "Los contenedores fijan el estilo gráfico de cada vista y las flechas detallan el orden de carga de los recursos."
+      },
+      "correcta": "c",
+      "explicacion": "Un diagrama de contenido no es un mapa de pantallas: una pantalla GUI puede contener uno o varios contenedores (reaprovechables como widgets), y existen dos tipos de enlaces: navegación (`>`) e intercambio de información (`<>`).",
+      "motivos": {
+        "a": "Un contenedor no exige una ventana modal propia y los enlaces modelan navegación o intercambio de información en la interfaz, no consultas SQL.",
+        "b": "La correspondencia no es de una pantalla por caso de uso ni las flechas se limitan a validar campos internos de un formulario.",
+        "d": "Los contenedores son representaciones abstractas de funcionalidad sin diseño gráfico y las flechas no indican secuencia de carga de archivos."
+      },
+      "referencia": {
+        "archivo": "Conceptual_Design_Blueprint v4.pdf",
+        "paginas": "págs. 8 y 11"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-005",
+      "enunciado": "Se proyecta el contenedor principal (C0) de una aplicación que gestiona incidencias críticas de red y además ofrece acceso en quioscos públicos. ¿Qué criterio describe adecuadamente cómo debe configurarse C0?",
+      "etiqueta": "Contenedor Principal (C0)",
+      "objetivo": "Determinar las funciones y accesos prioritarios del contenedor principal C0.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Se vincula directamente al primer caso de uso y traslada las tareas frecuentes a paneles internos secundarios.",
+        "b": "Oculta las acciones críticas tras menús de confirmación para centrar el inicio en informes administrativos.",
+        "c": "No se asocia a un único caso de uso y prioriza tareas vitales, tareas frecuentes y ayudas a la navegación.",
+        "d": "Reúne las opciones de configuración avanzada del sistema y relega las ayudas de orientación a un manual externo."
+      },
+      "correcta": "c",
+      "explicacion": "El contenedor principal (C0) es lo primero que encuentra el usuario al entrar, no está asociado a un único caso de uso y debe ofrecer acceso a tareas vitales (rápidas y sin tensión añadida), tareas frecuentes (el 80 % de lo que buscan los usuarios) y ayudas a la navegación, especialmente en quioscos o sistemas públicos.",
+      "motivos": {
+        "a": "C0 no depende de un solo caso de uso y las tareas frecuentes deben quedar accesibles desde el principio, no ocultas en niveles secundarios.",
+        "b": "Las tareas vitales, como re-enrutar tráfico ante un corte de cable, exigen ejecución rápida sin tensión añadida desde C0.",
+        "d": "En quioscos o sistemas públicos, las ayudas a la navegación resultan esenciales dentro del propio contenedor principal."
+      },
+      "referencia": {
+        "archivo": "Conceptual_Design_Blueprint v4.pdf",
+        "paginas": "pág. 10"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-006",
+      "enunciado": "Al aplicar la fórmula de traducción del diagrama de contenido hacia la interfaz de usuario, ¿en qué elementos de UI se convierten respectivamente un atributo de objeto, un enlace de navegación y un contenedor completo?",
+      "etiqueta": "Traducción del diagrama de contenido al UI",
+      "objetivo": "Aplicar la correspondencia entre elementos del diagrama de contenido y componentes de la interfaz.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Ventana modal o panel lateral; campo de texto o desplegable; y botón, menú principal o hipervínculo.",
+        "b": "Control de entrada o selección; botón, menú o hipervínculo; y widget, panel lateral o ventana modal.",
+        "c": "Botón, menú o hipervínculo; widget o panel lateral flotante; y campo de texto o lista desplegable.",
+        "d": "Tabla relacional en servidor; estilo visual o paleta cromática; y hoja de especificaciones técnicas."
+      },
+      "correcta": "b",
+      "explicacion": "Según la fórmula de traducción al UI, un atributo de objeto se convierte en un control (campo de texto, dropdown), un enlace de navegación en un botón, menú o hipervínculo, y un contenedor completo en un widget, panel lateral o ventana modal.",
+      "motivos": {
+        "a": "Permuta las tres correspondencias, asignando al atributo el destino propio del contenedor completo.",
+        "c": "Confunde el mapeo de los tres elementos al asignar controles de entrada al contenedor completo y botones a los atributos.",
+        "d": "Mezcla artefactos de bases de datos, diseño estético y documentación que no corresponden a esta traducción de componentes de UI."
+      },
+      "referencia": {
+        "archivo": "Conceptual_Design_Blueprint v4.pdf",
+        "paginas": "pág. 12"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-007",
+      "enunciado": "Un equipo entrega mockups estilo wireframe sin colores corporativos, con flechas de navegación, anotaciones tipo «post-it» que aclaran campos autocompletables y una matriz que vincula zonas de un mismo mockup con dos casos de uso concretos. ¿Cómo debe evaluarse esta entrega?",
+      "etiqueta": "Mockups y trazabilidad",
+      "objetivo": "Evaluar la adecuación de mockups de baja fidelidad y de la matriz de trazabilidad en el diseño conceptual.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Cumple las reglas del mockup y la trazabilidad, pues un mockup puede resolver varios casos de uso mediante múltiples contenedores.",
+        "b": "Incumple la matriz de trazabilidad, porque cada caso de uso concreto exige diseñarse en un mockup separado sin compartir pantalla.",
+        "c": "Resulta incompleta en el plano visual, ya que los mockups conceptuales deben incorporar colores corporativos y tipografías finales.",
+        "d": "Introduce elementos ajenos al boceto, puesto que la lógica oculta y los flujos de navegación deben reservarse para la fase de código."
+      },
+      "correcta": "a",
+      "explicacion": "Los mockups deben ser de baja fidelidad sin decisiones de diseño gráfico final, emplear punteros y flechas para detallar la navegación y notas para explicar lógica oculta; además, la matriz de trazabilidad admite que un solo mockup resuelva varios casos de uso gracias a múltiples contenedores.",
+      "motivos": {
+        "b": "Un único mockup puede resolver varios casos de uso concretos cuando integra varios contenedores, siempre que la matriz especifique qué parte atiende a cada uno.",
+        "c": "Una regla explícita de los mockups conceptuales prohíbe tomar decisiones de diseño gráfico final como colores corporativos, tipografías finales o logos pulidos.",
+        "d": "Precisamente se recomienda usar flechas para definir la navegación y comentarios o post-its para documentar la lógica oculta en el mockup."
+      },
+      "referencia": {
+        "archivo": "Conceptual_Design_Blueprint v4.pdf",
+        "paginas": "págs. 13-15"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-008",
+      "enunciado": "Un usuario espera que el atajo de teclado `Ctrl+C` copie un objeto dentro de una aplicación multimedia nueva igual que en el resto de herramientas que utiliza habitualmente. ¿Qué patrón de la taxonomía del comportamiento humano-digital explica esta expectativa?",
+      "etiqueta": "Taxonomía del comportamiento humano-digital",
+      "objetivo": "Identificar los patrones de la taxonomía del comportamiento humano-digital en situaciones de uso.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Memoria espacial, dentro del eje de recuerdo de la ubicación de los controles.",
+        "b": "Construcción incremental, dentro del eje de ajustes iterativos en el flujo.",
+        "c": "Gratificación al instante, dentro del eje de acceso rápido sin registro previo.",
+        "d": "Habituación, dentro del eje de eficiencia en la interacción con la interfaz."
+      },
+      "correcta": "d",
+      "explicacion": "La habituación, ubicada en el eje de eficiencia, refleja que si una acción o atajo como `Ctrl+C` funciona en otros entornos conocidos, el usuario espera que funcione igual en la nueva interfaz.",
+      "motivos": {
+        "a": "La memoria espacial se refiere a localizar funciones en posiciones universales de la pantalla, no a la consistencia de atajos aprendidos.",
+        "b": "La construcción incremental describe el trabajo mediante ajustes iterativos típicos de editores creativos, no la transferencia de atajos.",
+        "c": "La gratificación al instante alude a obtener valor o acceso inmediato sin pasos previos como el registro."
+      },
+      "referencia": {
+        "archivo": "Multimedia_Interface_Anatomy_v5.pdf",
+        "paginas": "pág. 3"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-009",
+      "enunciado": "Al comparar las tipologías de arquitectura de la información en sistemas multimedia, ¿qué asociación vincula correctamente cada tipo de aplicación con su enfoque principal de diseño?",
+      "etiqueta": "Tipologías de interfaces",
+      "objetivo": "Relacionar herramientas de edición, comercio electrónico y reproductores multimedia con sus estrategias estructurales.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Editores con interfaz oculta tras el lienzo; e-commerce con alta densidad técnica; reproductores centrados en filtros complejos.",
+        "b": "Editores con alta densidad para construcción incremental; e-commerce con filtros semánticos; reproductores con UI ocultable.",
+        "c": "Editores orientados a gratificación sin registro; e-commerce inmersivo sin controles; reproductores diseñados para ajuste iterativo.",
+        "d": "Editores con navegación visual por catálogo; e-commerce basado en paneles ocultables; reproductores con barra fija de código fuente."
+      },
+      "correcta": "b",
+      "explicacion": "Las herramientas y editores priorizan la construcción incremental con alta densidad y mínimas distracciones; el e-commerce busca gratificación instantánea con navegación visual rápida y filtros semánticos; y los media players son inmersivos, situando el contenido en el centro mientras la UI se oculta sutilmente.",
+      "motivos": {
+        "a": "Intercambia los rasgos propios de cada categoría: la interfaz ocultable corresponde a los reproductores y la alta densidad a los editores.",
+        "c": "Atribuye la gratificación instantánea a los editores y la construcción incremental a los reproductores, invirtiendo sus objetivos reales.",
+        "d": "La navegación por catálogo visual caracteriza al comercio electrónico y una barra fija de código rompería el carácter inmersivo de un media player."
+      },
+      "referencia": {
+        "archivo": "Multimedia_Interface_Anatomy_v5.pdf",
+        "paginas": "pág. 4"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-010",
+      "enunciado": "Al estructurar el flujo visual y los puntos focales de una página destinada a lectores de idiomas occidentales, ¿qué criterio conviene aplicar a las llamadas a la acción (CTAs)?",
+      "etiqueta": "Flujo visual y puntos focales",
+      "objetivo": "Aplicar el equilibrio diagonal, el flujo de CTAs y el aislamiento con espacio en blanco en el diseño de páginas.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Situarlas tras el texto principal siguiendo la diagonal arriba-izquierda a abajo-derecha y aislar las críticas con espacio en blanco.",
+        "b": "Colocarlas antes del título en la esquina superior derecha en sentido inverso y rodearlas de anuncios para reforzar su contraste.",
+        "c": "Agruparlas en una barra compacta junto a enlaces secundarios para suprimir espacios vacíos alrededor de los botones críticos.",
+        "d": "Repartirlas de forma simétrica por los cuatro bordes de la pantalla para interrumpir el recorrido diagonal y provocar pausas."
+      },
+      "correcta": "a",
+      "explicacion": "El equilibrio diagonal aprovecha el movimiento natural de la vista de arriba-izquierda a abajo-derecha; además, las llamadas a la acción deben situarse después del texto principal y los CTAs críticos deben aislarse mediante espacio en blanco (whitespace).",
+      "motivos": {
+        "b": "Contradice la dirección natural de lectura diagonal y satura el entorno del CTA en lugar de aislarlo con espacio en blanco.",
+        "c": "Suprimir el espacio en blanco alrededor de botones críticos reduce su visibilidad y compite con los enlaces secundarios.",
+        "d": "Romper el recorrido visual diagonal dispersa la atención del usuario en lugar de guiarla hacia el punto de acción."
+      },
+      "referencia": {
+        "archivo": "Multimedia_Interface_Anatomy_v5.pdf",
+        "paginas": "pág. 7"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-011",
+      "enunciado": "Una plataforma multimedia muestra pantallas de carga tipo «skeleton» con bloques grises trazados de forma esquemática y un anillo segmentado para que el usuario reconozca la estructura antes de que lleguen los datos. ¿Qué ley de Gestalt aprovecha principalmente este recurso?",
+      "etiqueta": "Leyes de Gestalt en UI",
+      "objetivo": "Aplicar las leyes de Gestalt (proximidad, similitud, continuidad y cierre) a patrones concretos de interfaz.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Ley de continuidad, porque la vista sigue trayectorias alineadas en carruseles.",
+        "b": "Ley de similitud, porque objetos con igual forma o color comparten una función.",
+        "c": "Ley de proximidad, porque los elementos cercanos se perciben como relacionados.",
+        "d": "Ley de cierre, porque el cerebro completa figuras e iconos parcialmente trazados."
+      },
+      "correcta": "d",
+      "explicacion": "La ley de cierre explica que el cerebro tiende a completar figuras incompletas, principio que se aplica en interfaces de usuario mediante pantallas de carga tipo skeleton e iconografía simplificada.",
+      "motivos": {
+        "a": "La ley de continuidad describe cómo el ojo sigue rutas visuales alineadas, aplicada sobre todo a carruseles y listas.",
+        "b": "La ley de similitud asocia elementos que comparten forma o color, como botones primarios del mismo color.",
+        "c": "La ley de proximidad agrupa visualmente elementos colocados cerca unos de otros, como menús y tarjetas."
+      },
+      "referencia": {
+        "archivo": "Multimedia_Interface_Anatomy_v5.pdf",
+        "paginas": "pág. 8"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-012",
+      "enunciado": "En un formulario con etiquetas de distinta longitud como «Nombre», «Correo Electrónico» y «Contraseña», ¿por qué la alineación derecha/izquierda (Right/Left Alignment) supera a la alineación de etiquetas a la izquierda?",
+      "etiqueta": "Alineación de formularios",
+      "objetivo": "Analizar el efecto cognitivo de la alineación derecha/izquierda en la lectura y compleción de formularios.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Aumenta la distancia horizontal entre etiqueta y campo para distinguir los datos obligatorios de los opcionales.",
+        "b": "Sitúa el botón de envío en la esquina superior izquierda para compensar el peso visual de las etiquetas largas.",
+        "c": "Pega cada etiqueta a su campo de entrada y organiza los controles en una ruta continua hasta el botón de acción.",
+        "d": "Provoca saltos oculares en zigzag que ralentizan el escaneo y reducen errores al introducir datos sensibles."
+      },
+      "correcta": "c",
+      "explicacion": "Alinear las etiquetas a la izquierda genera un escaneo visual difícil y agotador por la brecha variable hasta los campos; en cambio, la alineación derecha/izquierda pega cada etiqueta a su campo de entrada, reduce drásticamente el esfuerzo cognitivo y guía la vista en una ruta continua hasta el botón final.",
+      "motivos": {
+        "a": "Aumentar la brecha horizontal empeora la asociación entre etiqueta y campo; ese es precisamente el defecto de alinear a la izquierda.",
+        "b": "El botón de acción debe colocarse al final de la línea continua de controles, no en la esquina superior izquierda.",
+        "d": "El recorrido en zigzag es el error común que causa fatiga visual, no una ventaja del patrón Right/Left Alignment."
+      },
+      "referencia": {
+        "archivo": "Multimedia_Interface_Anatomy_v5.pdf",
+        "paginas": "pág. 10"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-013",
+      "enunciado": "Dentro de las fronteras del UX 2026, ¿qué rasgo define específicamente al paradigma de «Agentic UX» frente a una arquitectura de información estática y frente a la interacción espacial «Gaze & Pinch»?",
+      "etiqueta": "Computación espacial y Agentic UX",
+      "objetivo": "Diferenciar Agentic UX de la computación espacial XR y de la UX tradicional sobre pantallas 2D estáticas.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "El usuario recorre menús 2D jerárquicos fijos cuya importancia depende de la escala y el contraste en los ejes X e Y.",
+        "b": "El usuario expresa una intención mediante un prompt y la IA genera una interfaz temporal que se disuelve al concluir.",
+        "c": "El seguimiento ocular sustituye al cursor y ordena la relevancia visual por proximidad en el eje Z con glassmorphism.",
+        "d": "El sistema reemplaza las instrucciones de texto por gestos táctiles sobre una rejilla fija que mantiene las mismas vistas."
+      },
+      "correcta": "b",
+      "explicacion": "Agentic UX abandona la arquitectura de información estática: el usuario expresa su intención mediante un prompt, la inteligencia artificial renderiza al vuelo una interfaz temporal adaptada a la tarea y, al finalizar, dicha interfaz se disuelve.",
+      "motivos": {
+        "a": "Describe la UX tradicional basada en pantallas 2D estáticas y jerarquía sobre los ejes X e Y.",
+        "c": "Corresponde a la interacción Gaze & Pinch propia de la computación espacial XR, no a las interfaces efímeras de Agentic UX.",
+        "d": "Una rejilla fija con vistas permanentes contradice la naturaleza generativa y efímera de Agentic UX."
+      },
+      "referencia": {
+        "archivo": "Multimedia_Interface_Anatomy_v5.pdf",
+        "paginas": "págs. 12-13"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-014",
+      "enunciado": "Una aplicación móvil diseñada con criterios de Diseño Afectivo y Green UX detecta a la vez estrés biométrico en el usuario y batería baja en una pantalla OLED. ¿Qué conjunto de adaptaciones responde coherentemente a ambos enfoques?",
+      "etiqueta": "Diseño afectivo y Green UX",
+      "objetivo": "Aplicar las medidas de la interfaz empática y la ingeniería sostenible ante carga cognitiva y escasez de batería.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Aumentar las alertas visuales prioritarias para guiar al usuario, elevar el fondo blanco brillante y mantener animaciones continuas.",
+        "b": "Desplegar todos los controles avanzados a la vez, descargar tipografías externas de alta resolución y activar transiciones 3D.",
+        "c": "Sustituir el modo oscuro por grises intermedios, pausar el análisis de carga cognitiva y precargar todos los recursos multimedia.",
+        "d": "Aplicar Responsive Disclosure emocional ocultando notificaciones, usar negro puro (#000000), fuentes del sistema y frenar animaciones."
+      },
+      "correcta": "d",
+      "explicacion": "Ante estrés biométrico, la interfaz empática aplica Responsive Disclosure emocional ocultando notificaciones y frenando animaciones para reducir ansiedad; ante batería baja en OLED, Green UX emplea modo oscuro absoluto (#000000) para apagar diodos, renderiza fuentes del sistema y frena el Motion UX.",
+      "motivos": {
+        "a": "Multiplicar notificaciones agrava la carga cognitiva y los fondos blancos con animaciones incrementan el consumo energético en OLED.",
+        "b": "Mostrar opciones avanzadas simultáneamente y cargar recursos pesados contradice tanto la reducción de ansiedad como la carga adaptativa sostenible.",
+        "c": "Los grises intermedios no apagan los diodos OLED como el negro absoluto (#000000) y precargar todos los recursos malgasta batería."
+      },
+      "referencia": {
+        "archivo": "Multimedia_Interface_Anatomy_v5.pdf",
+        "paginas": "pág. 14"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-015",
+      "enunciado": "Durante la identificación de objetos de tarea previa a crear contenedores en el diseño conceptual, ¿cómo se modelan la jerarquía de información y las operaciones sobre dichos objetos?",
+      "etiqueta": "Jerarquía de objetos de tarea",
+      "objetivo": "Comprender la presencia de objetos de tarea hijos y la combinación de acciones del dominio y genéricas.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Un objeto de tarea incluye atributos y objetos hijos vinculados, admitiendo operaciones del dominio y acciones básicas de gestión.",
+        "b": "Un objeto de tarea agrupa campos planos sin relaciones jerárquicas y sus acciones representan saltos de navegación entre pantallas.",
+        "c": "Los objetos de tarea hijos sustituyen a los contenedores del diagrama y restringen las operaciones a consultas de solo lectura.",
+        "d": "Las acciones del objeto especifican restricciones físicas de velocidad y se definen separadas de las unidades de información."
+      },
+      "correcta": "a",
+      "explicacion": "Los objetos de tarea son unidades de información con atributos y jerarquía de objetos hijos (como «Dueño del recurso» respecto a «CD-ROM»), y sus acciones combinan operaciones propias del dominio (p. ej., ubicar a un cliente en una habitación) con operaciones generales como insertar, borrar, editar, imprimir o buscar.",
+      "motivos": {
+        "b": "Los objetos de tarea sí contemplan jerarquía de hijos y sus acciones son operaciones sobre el objeto, no transiciones entre pantallas.",
+        "c": "Los objetos hijos no sustituyen a los contenedores y admiten operaciones de modificación como añadir, editar, salvar o borrar.",
+        "d": "Las restricciones de velocidad o disponibilidad se documentan en la plantilla del contenedor, mientras que las acciones recaen directamente sobre los objetos de tarea."
+      },
+      "referencia": {
+        "archivo": "3bdisenyoConceptual (1).pdf",
+        "paginas": "págs. 13-14"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-016",
+      "enunciado": "Al completar la plantilla de especificación de un contenedor en el diagrama de contenido, ¿qué par de ejemplos corresponde respectivamente a un enlace doble (`<>`) y a una restricción del contenedor?",
+      "etiqueta": "Plantilla de contenedor",
+      "objetivo": "Aplicar la notación de enlaces dobles y restricciones en la plantilla de contenedores.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "El salto desde el menú principal hacia los resultados y fijar el código hexadecimal exacto de los títulos de cabecera.",
+        "b": "La dependencia jerárquica entre un objeto padre y su objeto hijo y registrar las tareas del usuario en el bloque `S:`.",
+        "c": "El intercambio `Editar documento <> Corrector ortográfico` y exigir que la búsqueda se realice en menos de un segundo.",
+        "d": "La navegación unidireccional hacia una confirmación de envío y listar el inventario completo de casos de uso esenciales."
+      },
+      "correcta": "c",
+      "explicacion": "En la plantilla de contenedores, el enlace doble (`<>`) expresa intercambio de información entre contenedores —como `Editar documento <> Corrector ortográfico`— y el apartado de restricciones recoge condiciones de velocidad o disponibilidad, como exigir que la búsqueda tarde menos de un segundo.",
+      "motivos": {
+        "a": "El salto hacia resultados es un enlace simple de navegación (`>`), y el código de color corresponde al diseño gráfico, no a una restricción del contenedor.",
+        "b": "Confunde relaciones entre objetos de tarea con enlaces entre contenedores, y el bloque `S:` corresponde al sistema, mientras las tareas del usuario van en `U:`.",
+        "d": "La transición unidireccional es un enlace simple (`>`) y el listado de casos de uso esenciales no constituye una restricción técnica ni de disponibilidad."
+      },
+      "referencia": {
+        "archivo": "3bdisenyoConceptual (1).pdf",
+        "paginas": "págs. 15 y 18"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-017",
+      "enunciado": "En el diseño conceptual de la biblioteca compartida, además de las tablas de casos de uso esenciales (búsqueda y petición; ver actualizaciones y pedir recurso), se redacta un escenario protagonizado por Julia y Tomás. ¿Qué función cumple dicho escenario en el proceso?",
+      "etiqueta": "Escenarios y refinamiento",
+      "objetivo": "Analizar el papel de los escenarios narrativos como puente hacia los casos de uso concretos.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Sustituye por completo a los casos de uso esenciales y suprime la asignación de responsabilidades entre el usuario y el sistema.",
+        "b": "Fija el esquema de tablas de la base de datos y define el protocolo de envío de correo del servidor de la biblioteca.",
+        "c": "Determina la disposición exacta de controles en Balsamiq para impedir que distintos casos de uso compartan pasos finales.",
+        "d": "Describe una situación narrativa realista con pasos y datos concretos que ayuda a derivar las interacciones usuario-sistema."
+      },
+      "correcta": "d",
+      "explicacion": "El escenario relata un episodio concreto de uso (Julia entrando a la biblioteca, escribiendo el título «Object oriented analysis and design», recibiendo que el libro lo tiene Tomás y enviándole el correo) que facilita aterrizar la declaración de intenciones en casos de uso concretos de acción del usuario y respuesta del sistema.",
+      "motivos": {
+        "a": "El escenario complementa a los casos de uso esenciales sin sustituirlos ni eliminar el reparto de tareas entre usuario y sistema.",
+        "b": "Se centra en la experiencia y la secuencia de interacción de la usuaria, no en el modelo físico de base de datos ni en protocolos de red.",
+        "c": "El escenario es previo a los mockups y, de hecho, los casos de uso A y B comparten los pasos finales de detalles, correo y confirmación."
+      },
+      "referencia": {
+        "archivo": "3bdisenyoConceptual (1).pdf",
+        "paginas": "págs. 6-8 y 11-12"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-018",
+      "enunciado": "Un usuario aparta un elemento dentro de una aplicación con la intención de recordarse a sí mismo retomarlo en otro momento. ¿Qué patrón de comportamiento del usuario describe esta conducta y cómo se apoya en la interfaz?",
+      "etiqueta": "Patrones de comportamiento del usuario",
+      "objetivo": "Distinguir memoria prospectiva, microbreaks, satisfacción y repetición simplificada en el diseño de IU.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Microbreaks, diseñando acciones breves y rápidas de alcanzar cuando el usuario dispone de unos minutos libres.",
+        "b": "Memoria prospectiva, ofreciendo accesos sencillos a contenidos pendientes mediante marcadores, notas o carpetas.",
+        "c": "Satisfacción, asumiendo que el usuario elige un método suficientemente bueno sin dedicar tiempo a optimizarlo.",
+        "d": "Repetición simplificada, reutilizando datos aportados previamente para evitar introducirlos en varias ocasiones."
+      },
+      "correcta": "b",
+      "explicacion": "La memoria prospectiva refleja el comportamiento de apartar un recurso para recordar tratarlo más tarde; la interfaz lo facilita ofreciendo accesos simples a contenidos para después, como marcadores de página, notas o carpetas organizativas.",
+      "motivos": {
+        "a": "Microbreaks responde a aprovechar pocos minutos libres para completar una tarea rápida en el momento, no a posponer un elemento para recordarlo después.",
+        "c": "Satisfacción describe conformarse con una forma de uso suficientemente buena en lugar de invertir esfuerzo en aprender otra mejor.",
+        "d": "Repetición simplificada busca evitar reescribir información ya introducida, no gestionar recordatorios de tareas o lecturas pendientes."
+      },
+      "referencia": {
+        "archivo": "Sesión 2.2. Patrones de diseño IU.pdf",
+        "paginas": "págs. 5-7"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-019",
+      "enunciado": "Al definir el patrón Visual Framework (marco visual) en una etapa temprana de un proyecto multimedia, las páginas iniciales suelen diferir en estructura respecto a las páginas internas. ¿Qué tres dimensiones deben compartir para mantener coherencia y hacer destacar el contenido?",
+      "etiqueta": "Patrón Visual Framework",
+      "objetivo": "Identificar los elementos comunes del patrón Visual Framework entre pantallas principales y secundarias.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "El sistema de color, la jerarquía de fuentes tipográficas y el estilo de escritura junto con su gramática.",
+        "b": "La misma rejilla de columnas, el mismo número exacto de enlaces y la repetición literal de cada encabezado.",
+        "c": "El motor de base de datos, el lenguaje de programación de servidor y la arquitectura de caché de imágenes.",
+        "d": "El tamaño fijo de ventana en píxeles, el manejo mediante atajos de teclado y el ocultamiento de paneles."
+      },
+      "correcta": "a",
+      "explicacion": "El patrón Visual Framework establece que, aunque las páginas iniciales y ventanas principales difieran del resto, comparten tres características comunes que dan cohesión y hacen destacar el contenido: color (fondos, texto, acento), fuentes (títulos, subtítulos, cuerpo, texto menor) y estilo de escritura y gramática.",
+      "motivos": {
+        "b": "El patrón admite expresamente que la estructura de las páginas iniciales difiera del resto sin repetir de forma rígida columnas ni encabezados literales.",
+        "c": "Corresponden a decisiones de infraestructura backend que no definen el marco visual percibido por el usuario.",
+        "d": "Un tamaño fijo en píxeles y ocultar paneles no forman parte de las dimensiones comunes del marco visual; de hecho, se contraponen a diseños flexibles."
+      },
+      "referencia": {
+        "archivo": "Sesión 2.2. Patrones de diseño IU.pdf",
+        "paginas": "págs. 24-25"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-020",
+      "enunciado": "En un panel de configuración de reloj, las opciones de formato (24 horas, segundos, día de la semana) permanecen visibles pero deshabilitadas hasta que el usuario marca la casilla «Mostrar fecha y hora». ¿Qué patrón se aplica y qué efecto persigue?",
+      "etiqueta": "Responsive Enabling vs. Responsive Disclosure",
+      "objetivo": "Diferenciar los patrones Responsive Enabling y Responsive Disclosure en el guiado interactivo del usuario.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Responsive Disclosure, porque oculta los controles dependientes y crea la interfaz paso a paso ante el usuario.",
+        "b": "Liquid Layout, porque recalcula dinámicamente el tamaño de los controles según el espacio disponible en pantalla.",
+        "c": "Responsive Enabling, porque guía interactivamente al usuario y ayuda a formar un modelo mental de causa y efecto.",
+        "d": "Movable Panels, porque permite arrastrar las casillas de ajuste cerca de la zona de trabajo usando memoria espacial."
+      },
+      "correcta": "c",
+      "explicacion": "Responsive Enabling (habilitación en respuesta) mantiene visibles pero inactivas las opciones dependientes hasta activar el control principal, guiando interactivamente al usuario y ayudándole a formar un modelo mental correcto sobre causa y efecto.",
+      "motivos": {
+        "a": "Responsive Disclosure oculta las opciones hasta que se activa un paso, haciendo que la interfaz parezca crearse delante del usuario, en lugar de mostrarlas deshabilitadas.",
+        "b": "Liquid Layout resuelve la adaptación de la página a cambios de tamaño de pantalla o fuente, no la habilitación condicional de controles.",
+        "d": "Movable Panels permite recolocar herramientas con arrastrar y soltar apoyándose en la memoria espacial, no activar opciones dependientes."
+      },
+      "referencia": {
+        "archivo": "Sesión 2.2. Patrones de diseño IU.pdf",
+        "paginas": "págs. 37-38"
+      },
+      "barajar": true
+    }
+  ]
+}

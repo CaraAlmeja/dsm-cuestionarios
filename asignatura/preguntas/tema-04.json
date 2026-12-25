@@ -1,0 +1,507 @@
+{
+  "id": "patrones-iu-mvc-adaptable",
+  "titulo": "Patrones de IU, ASP.NET Core MVC y Diseño Adaptable",
+  "descripcion": "MVC, Master Template, MVP, Transfer Object Assembler, Front Controller en ASP.NET Core MVC y diseño web responsive con Bootstrap 5.",
+  "preguntas": [
+    {
+      "id": "t4-001",
+      "enunciado": "En una arquitectura por capas compuesta por Presentación, Aplicación y Dominio, ¿cómo deben orientarse las dependencias para lograr bajo acoplamiento y proteger el núcleo del negocio?",
+      "etiqueta": "Arquitectura de IU",
+      "objetivo": "Aplicar la regla de dirección de dependencias entre presentación, aplicación y dominio para preservar el bajo acoplamiento y la alta cohesión.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Desde la capa de aplicación hacia los controles de pantalla, delegando en la vista la ejecución de las consultas a la base.",
+        "b": "Desde la capa externa de presentación hacia el dominio, de modo que el núcleo desconozca tanto la web como la base de datos.",
+        "c": "En sentido bidireccional entre presentación y dominio, suprimiendo la capa intermedia de aplicación para reducir las clases.",
+        "d": "Desde el núcleo de dominio hacia la presentación, permitiendo que las entidades actualicen directamente los controles visuales."
+      },
+      "correcta": "b",
+      "explicacion": "La regla de oro en la arquitectura por capas establece que las dependencias apuntan hacia dentro: la capa de presentación (la más cambiante y dependiente de la tecnología) depende de la aplicación y del dominio, mientras que el núcleo de dominio permanece aislado de la web y de la base de datos.",
+      "motivos": {
+        "a": "Hacer depender la aplicación de la pantalla y colocar consultas de datos en la vista produce baja cohesión y alto acoplamiento.",
+        "c": "El acoplamiento bidireccional contamina el núcleo y elimina la capa de aplicación encargada de coordinar los casos de uso.",
+        "d": "Invertir la dependencia acopla las entidades del negocio a los controles de interfaz, provocando que cada rediseño visual ponga en riesgo las reglas de dominio."
+      },
+      "referencia": {
+        "archivo": "Patrones_de_IU_mejorada.pdf",
+        "paginas": "págs. 4-5"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-002",
+      "enunciado": "En una página ASP.NET WebForms estructurada con MVC, el usuario elige una categoría en un DropDownList con AutoPostBack=\"true\", pero el desplegable vuelve al primer elemento y no filtra la selección. ¿Cuál es la causa más probable en el code-behind?",
+      "etiqueta": "Patrón MVC",
+      "objetivo": "Diagnosticar el efecto de omitir la comprobación !IsPostBack durante la carga inicial en el controlador de una página WebForms.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "El manejador SelectedIndexChanged consulta la fachada devolviendo DTOs planos en lugar de controles de servidor enlazables.",
+        "b": "La propiedad DataValueField del desplegable exige que el Modelo acceda al objeto Request antes de devolver las categorías.",
+        "c": "La directiva CodeBehind del archivo .aspx desactiva el ViewState del formulario e impide recordar el índice seleccionado.",
+        "d": "El método Page_Load recarga y enlaza el desplegable sin comprobar !IsPostBack, sobrescribiendo la selección en cada PostBack."
+      },
+      "correcta": "d",
+      "explicacion": "En WebForms, Page_Load se ejecuta tanto en la primera petición GET como en cada PostBack posterior. Si la carga inicial de categorías no se protege con if (!IsPostBack), el desplegable vuelve a poblarse en cada evento y se pierde la elección del usuario.",
+      "motivos": {
+        "a": "Devolver DTOs sencillos desde la fachada es precisamente la práctica recomendada en MVC para mantener el Modelo independiente de la interfaz.",
+        "b": "El Modelo no debe leer Request ni conocer detalles de la IU; DataValueField solo indica qué propiedad del DTO actúa como valor.",
+        "c": "La directiva CodeBehind simplemente vincula la vista .aspx con su clase controladora .aspx.cs y no desactiva el ViewState."
+      },
+      "referencia": {
+        "archivo": "Patrones_de_IU_mejorada.pdf",
+        "paginas": "págs. 16-19"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-003",
+      "enunciado": "Una tienda implementada con MVC en ASP.NET WebForms necesita incorporar una aplicación móvil reutilizando la arquitectura existente. ¿Qué pieza se reutiliza directamente y por qué el controlador no ofrece esa misma portabilidad?",
+      "etiqueta": "Patrón MVC",
+      "objetivo": "Evaluar la reutilización del Modelo frente al acoplamiento tecnológico del Controlador en MVC sobre WebForms.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Se reutilizan la Vista .aspx y el Controlador en paralelo, ya que la fachada adapta los controles de servidor a pantallas móviles.",
+        "b": "Se reutiliza el Controlador code-behind para compartir eventos, mientras que el Modelo queda ligado al marcado del archivo .aspx.",
+        "c": "Resulta necesario reescribir las tres piezas al migrar, porque en MVC el Modelo depende tanto de la Vista como del Controlador.",
+        "d": "Se reutiliza el Modelo porque devuelve DTOs ajenos a la IU, mientras que el Controlador depende de los controles de WebForms."
+      },
+      "correcta": "d",
+      "explicacion": "En MVC, Vista y Controlador dependen del Modelo, pero ninguna flecha sale del Modelo. Al exponer una fachada que devuelve DTOs sin HTML ni controles, el Modelo es reutilizable en web, escritorio o móvil; en cambio, el Controlador code-behind depende de la tecnología cliente (WebForms) y no se reutiliza en otras vistas.",
+      "motivos": {
+        "a": "La fachada del Modelo devuelve objetos de datos (DTOs) y no traduce controles de servidor ni archivos .aspx a interfaces móviles.",
+        "b": "Ocurre lo contrario: el Modelo es independiente del marcado .aspx y el Controlador code-behind está fuertemente ligado a la tecnología WebForms.",
+        "c": "En el diagrama de dependencias de MVC ninguna flecha sale del Modelo, por lo que no depende ni de la Vista ni del Controlador."
+      },
+      "referencia": {
+        "archivo": "Patrones_de_IU_mejorada.pdf",
+        "paginas": "págs. 13, 18, 20"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-004",
+      "enunciado": "En una aplicación WebForms con Master Pages, una página de contenido intenta leer dentro de su propio Page_Load un dato que la página maestra inicializa en MasterPage.master.cs durante su Page_Load, y lo encuentra vacío. ¿A qué se debe este comportamiento?",
+      "etiqueta": "Master Template",
+      "objetivo": "Identificar el orden de ejecución entre el controlador de una página de contenido y el controlador de su página maestra.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "La directiva MasterType impide compartir propiedades o variables de sesión entre la plantilla común y sus páginas asociadas.",
+        "b": "La página maestra carece de controlador propio y se limita a definir el marcado común junto a cada etiqueta ContentPlaceHolder.",
+        "c": "El método Page_Load de la página de contenido se ejecuta antes que el método Page_Load perteneciente a la página maestra.",
+        "d": "Una página de contenido es solo un fragmento visual sin code-behind, por lo que su lógica se ignora al aplicar MasterPageFile."
+      },
+      "correcta": "c",
+      "explicacion": "En el ciclo de vida de Master Pages en ASP.NET WebForms, el Page_Load de la página de contenido se ejecuta antes que el Page_Load de la página maestra, por lo que cualquier valor que dependa de inicializarse en el Page_Load de la master todavía no estará disponible en ese instante.",
+      "motivos": {
+        "a": "Al contrario, la directiva <%@ MasterType %> facilita que la página de contenido acceda de forma tipada a propiedades públicas de la master.",
+        "b": "La página maestra aplica MVC a la parte común: combina vista (.master) y controlador (.master.cs) para ejecutar tareas comunes.",
+        "d": "Aunque la página de contenido es un fragmento sin html ni body, sí posee su propio controlador code-behind para la lógica específica."
+      },
+      "referencia": {
+        "archivo": "Patrones_de_IU_mejorada.pdf",
+        "paginas": "págs. 26-32"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-005",
+      "enunciado": "Un equipo aplica Model View Presenter (Supervised Controller) en WebForms para probar la lógica de pantalla con MSTest sin arrancar servidor ni navegador. ¿Qué elemento de diseño hace posible esa ejecución aislada?",
+      "etiqueta": "Patrón MVP",
+      "objetivo": "Analizar el papel del contrato IVista y la inyección de dependencias para habilitar pruebas unitarias del Presenter sin interfaz real.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "El Presenter recibe por constructor una interfaz IVista sin tipos de ASP.NET, permitiendo inyectar una vista falsa en el test.",
+        "b": "La página .aspx expone sus controles DropDownList mediante la interfaz IVista para comprobar el HTML final en cada aserción.",
+        "c": "El Presenter hereda directamente de System.Web.UI.Page para simular el evento Page_Load y poblar los controles en memoria.",
+        "d": "La Vista consulta directamente al Modelo al cargar la pantalla, dejando al Presenter únicamente la generación de datos de prueba."
+      },
+      "correcta": "a",
+      "explicacion": "En MVP, el Presenter solo conoce el contrato IVista (libre de clases de ASP.NET como Page o DropDownList), que se le inyecta desde fuera. Gracias a ello, un test unitario puede pasar una VistaFalsa (mock) que implemente IVista y verificar la lógica siguiendo el patrón AAA sin servidor ni navegador.",
+      "motivos": {
+        "b": "La interfaz IVista expone propiedades de datos como DTOs, no controles concretos de ASP.NET ni marcado HTML.",
+        "c": "Heredar de System.Web.UI.Page volvería a acoplar el Presenter a la tecnología WebForms e impediría reutilizarlo y testearlo aislado.",
+        "d": "En MVP la Vista no conoce al Modelo; es el Presenter el único intermediario que consulta al Modelo y actualiza la Vista a través de IVista."
+      },
+      "referencia": {
+        "archivo": "Patrones_de_IU_mejorada.pdf",
+        "paginas": "págs. 38-43"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-006",
+      "enunciado": "En una pantalla de categorías construida con MVP, existe la regla de saltar automáticamente a la página de productos cuando solo hay una categoría disponible. ¿Cómo debe repartirse esta responsabilidad para mantener la regla testeable?",
+      "etiqueta": "Patrón MVP",
+      "objetivo": "Determinar el reparto de responsabilidades entre Presenter y Vista al implementar navegación mediante eventos en MVP.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "La Vista evalúa el tamaño de la lista dentro del setter de Categorias y notifica al Modelo para detener la carga de la página.",
+        "b": "El Modelo intercepta el resultado de una única categoría y redirige al navegador sin invocar al Presenter ni al code-behind.",
+        "c": "El Presenter comprueba el recuento y llama directamente a Server.Transfer, mientras la Vista actualiza el listado del combo.",
+        "d": "El Presenter evalúa el recuento y lanza un evento, mientras la Vista se suscribe y ejecuta Server.Transfer."
+      },
+      "correcta": "d",
+      "explicacion": "En MVP, la navegación con eventos separa el cuándo del cómo: el Presenter contiene la regla testeable (si categorias.Count == 1, invoca el evento ObtenerProductos) y la Vista, suscrita a dicho evento, ejecuta el mecanismo técnico dependiente de la plataforma (como Server.Transfer).",
+      "motivos": {
+        "a": "Colocar la regla de decisión en el setter de la Vista saca la lógica de pantalla del Presenter y acopla la Vista al Modelo.",
+        "b": "El Modelo encapsula datos y reglas del dominio, por lo que desconoce las pantallas, los eventos de interfaz y la navegación web.",
+        "c": "Invocar Server.Transfer dentro del Presenter introduciría una dependencia directa de ASP.NET y rompería la testabilidad y reutilización."
+      },
+      "referencia": {
+        "archivo": "Patrones_de_IU_mejorada.pdf",
+        "paginas": "pág. 44"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-007",
+      "enunciado": "Una pantalla de detalle de pedido debe mostrar datos de Pedido, Cliente, LineaPedido y Producto, además del importe total, tanto en web como en escritorio. ¿Qué aporta aplicar Transfer Object Assembler en la lógica de negocio?",
+      "etiqueta": "Transfer Object Assembler",
+      "objetivo": "Evaluar los beneficios y criterios de uso de Transfer Object Assembler para componer DTOs con datos agregados y derivados.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Permite que cada cliente consuma directamente las entidades del dominio sin crear DTOs ni clases ensambladoras adicionales.",
+        "b": "Carga por defecto todas las relaciones completas del modelo de dominio para reutilizar el mismo DTO en cualquier pantalla futura.",
+        "c": "Compone un DTO agregado con el total calculado en una sola llamada, evitando duplicar la agregación y el cálculo en cada IU.",
+        "d": "Envuelve cada lectura de datos dentro de una transacción de escritura para mantener sincronizados los DTOs con la pantalla."
+      },
+      "correcta": "c",
+      "explicacion": "Transfer Object Assembler vive en la lógica, delega en el assembler de cada entidad relacionada para reunir los datos en un único DTO compuesto (pasando de 2 + 2N llamadas a una sola) y calcula datos derivados como el total una única vez para todos los clientes.",
+      "motivos": {
+        "a": "El patrón precisamente desacopla la IU del dominio creando DTOs y assemblers, lo que supone como contrapartida más clases que mantener.",
+        "b": "Cargar relaciones que la pantalla no muestra es un riesgo expresamente advertido como inconveniente del patrón (traer datos de más).",
+        "d": "Al ser una operación de consulta, la versión del framework abre y cierra la sesión sin transacción porque solo se leen datos."
+      },
+      "referencia": {
+        "archivo": "Patrones_de_IU_mejorada.pdf",
+        "paginas": "págs. 50-56"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-008",
+      "enunciado": "¿Cómo supera ASP.NET Core MVC mediante el patrón Front Controller la dispersión de tareas transversales propia de un controlador por página?",
+      "etiqueta": "Front Controller y routing",
+      "objetivo": "Explicar cómo el pipeline de middleware y el enrutamiento implementan Front Controller en ASP.NET Core MVC.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Centraliza todas las peticiones en un único pipeline que ejecuta HTTPS, sesión y seguridad antes de enrutar hacia la acción.",
+        "b": "Sustituye los formularios HTML basados en GET y POST por peticiones REST puras donde la URL omite el nombre de la acción.",
+        "c": "Almacena el mapa de navegación en un fichero externo independiente del código para alterar rutas sin recompilar la aplicación.",
+        "d": "Asocia cada vista .cshtml con una clase code-behind encargada de decidir qué filtros de seguridad aplicar en cada petición."
+      },
+      "correcta": "a",
+      "explicacion": "En ASP.NET Core MVC, el Front Controller se materializa en el pipeline de Program.cs junto con el routing: todas las peticiones HTTP pasan por una única entrada donde se ejecutan tareas comunes (redirección HTTPS, sesión, autenticación y autorización) una sola vez antes de despachar la acción concreta.",
+      "motivos": {
+        "b": "Aunque las URLs se inspiran en recursos, no son REST puro porque la acción forma parte de la URL y los formularios HTML solo usan GET y POST.",
+        "c": "El mapa de navegación en ASP.NET Core MVC reside en el código (rutas y llamadas a acciones), por lo que modificarlo sí implica recompilar.",
+        "d": "En ASP.NET Core MVC desaparece la pareja .aspx/.aspx.cs con code-behind y la seguridad se gestiona de forma centralizada en el pipeline."
+      },
+      "referencia": {
+        "archivo": "ASP_NET_Core_MVC_TiendaAnimales_v2 (2).pptx",
+        "paginas": "diaps. 9-11, 23"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-009",
+      "enunciado": "En ArticuloViewModel de TiendaAnimales, la propiedad Imagen (ruta almacenada) lleva [BindNever, ValidateNever], mientras que ImagenUpload es de tipo IFormFile?. ¿Qué problema evita específicamente el atributo [BindNever] sobre Imagen?",
+      "etiqueta": "ViewModel y validación",
+      "objetivo": "Analizar la función de [BindNever] en ViewModels para prevenir ataques de over-posting durante el model binding.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Verifica los bytes iniciales del archivo subido en el formulario para rechazar formatos que no correspondan a PNG o JPEG.",
+        "b": "Impide que el model binding rellene la ruta de la imagen con un valor manipulado desde el formulario, evitando over-posting.",
+        "c": "Oculta la etiqueta del campo en la tabla del listado cuando la vista Razor genera las cabeceras mediante DisplayNameFor.",
+        "d": "Detiene la carga perezosa del ORM al leer la entidad de negocio antes de ejecutar la conversión dentro del assembler."
+      },
+      "correcta": "b",
+      "explicacion": "[BindNever] indica al model binding de ASP.NET Core que ignore cualquier valor enviado por el cliente para esa propiedad. Así se evita que un formulario manipulado fije arbitrariamente la ruta Imagen (ataque de over-posting), ya que esa ruta solo debe calcularla y asignarla el servidor.",
+      "motivos": {
+        "a": "La comprobación de tamaño, extensión, Content-Type y bytes iniciales la realiza el servicio IWebFileStorage.ValidateAsync, no [BindNever].",
+        "c": "La presentación de etiquetas y textos de ayuda corresponde a anotaciones como [Display(Name, Prompt)], no a [BindNever].",
+        "d": "La carga perezosa ocurre en el ORM sobre la entidad de dominio antes del ensamblado; el ViewModel es ajeno al ORM."
+      },
+      "referencia": {
+        "archivo": "ASP_NET_Core_MVC_TiendaAnimales_v2 (2).pptx",
+        "paginas": "diaps. 15-17, 45, 47"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-010",
+      "enunciado": "En TiendaAnimales, necesitas añadir el atributo [Authorize(Roles = \"Administrador\")] a ArticuloController y crear una nueva acción personalizada sin perder ninguno de los dos cambios al regenerar con HariaWeb. ¿Dónde debes escribir cada uno?",
+      "etiqueta": "HariaWeb y arquitectura",
+      "objetivo": "Aplicar las convenciones de regiones protegidas y clases parciales de HariaWeb para conservar código personalizado tras regenerar.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "El atributo en una PROTECTED REGION marcada solo como START y la acción al final de Controllers/ArticuloController.cs.",
+        "b": "El atributo dentro de una PROTECTED REGION con ENABLED START y la acción en Controllers/manual/ArticuloController.Manual.cs.",
+        "c": "Ambos cambios dentro de appsettings.Haria.json, porque HariaWeb sobrescribe cualquier archivo C# de la carpeta Controllers.",
+        "d": "El atributo dentro de Program.cs en un bloque HARIA-WEB y la acción personalizada en Views/Shared/_BusinessNavigation.cshtml."
+      },
+      "correcta": "b",
+      "explicacion": "HariaWeb reescribe las regiones marcadas solo como START, pero conserva intacto el contenido dentro de una PROTECTED REGION activada con ENABLED START (como class_attributes para [Authorize]). Además, cada controlador es una partial class cuyo fichero en Controllers/manual/ no se regenera.",
+      "motivos": {
+        "a": "Una región marcada únicamente como START y el código fuera de regiones habilitadas en el archivo generado se sobrescriben al regenerar.",
+        "c": "appsettings.Haria.json almacena configuración (TDM, roles, cultura, archivos), pero las acciones C# manuales se conservan en Controllers/manual/.",
+        "d": "Los bloques HARIA-WEB de Program.cs son gestionados por el generador y _BusinessNavigation.cshtml solo contiene los enlaces de la portada."
+      },
+      "referencia": {
+        "archivo": "ASP_NET_Core_MVC_TiendaAnimales_v2 (2).pptx",
+        "paginas": "diaps. 26, 28, 66"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-011",
+      "enunciado": "En TiendaAnimales, ¿qué diferencia la gestión del Unit of Work y las transacciones entre las acciones de consulta (GET) y las acciones de escritura (POST) en un controlador CRUD?",
+      "etiqueta": "Unit of Work y CRUD",
+      "objetivo": "Distinguir el ciclo de vida de la sesión y el uso de transacciones explícitas entre lecturas GET y escrituras POST.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Tanto GET como POST deben abrir y cerrar manualmente la sesión dentro del assembler antes de retornar la vista al navegador.",
+        "b": "Las lecturas GET abren una transacción explícita para habilitar la carga perezosa, mientras las escrituras POST omiten transacciones.",
+        "c": "Las lecturas GET usan el servicio Scoped inyectado sin transacción, mientras las escrituras POST crean un Unit of Work con transacción.",
+        "d": "Las escrituras POST reutilizan el servicio Scoped sin RollbackAsync y delegan la atomicidad de los cambios en RedirectToAction."
+      },
+      "correcta": "c",
+      "explicacion": "En las consultas GET (Index, Details, Edit GET, Delete GET) se emplea el servicio Scoped inyectado cuya sesión vive toda la petición, sin necesidad de transacción. En las escrituras POST (Create, Edit POST, DeleteConfirmed), la acción crea su propio Unit of Work con IUnitOfWorkFactory, abre una transacción y ejecuta CommitAsync o RollbackAsync.",
+      "motivos": {
+        "a": "El contenedor de inyección gestiona la sesión del servicio Scoped durante la petición y en POST se usa await using en el controlador, no en el assembler.",
+        "b": "Invierte la regla: las consultas GET no requieren transacción explícita y son las escrituras POST las que abren y confirman transacción.",
+        "d": "RedirectToAction solo implementa Post/Redirect/Get a nivel HTTP y no garantiza atomicidad en base de datos ni sustituye a RollbackAsync."
+      },
+      "referencia": {
+        "archivo": "ASP_NET_Core_MVC_TiendaAnimales_v2 (2).pptx",
+        "paginas": "diaps. 30, 33, 39, 42"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-012",
+      "enunciado": "En un listado de artículos se propone que el enlace «Eliminar» invoque directamente a una acción [HttpGet] que llame a DestroyAsync(id) y devuelva la vista Index. ¿Por qué esta decisión vulnera las buenas prácticas de ASP.NET Core MVC?",
+      "etiqueta": "CRUD y HTTP seguro",
+      "objetivo": "Evaluar los riesgos de modificar estado mediante GET y la importancia de combinar confirmación GET, borrado POST con token y PRG.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Un GET que borra datos queda expuesto a rastreadores y ataques CSRF, y devolver la vista sin redirigir incumple Post/Redirect/Get.",
+        "b": "Al ejecutar DestroyAsync dentro de un enlace GET se borra el archivo de imagen en disco antes de localizar la entidad en la base.",
+        "c": "Una acción decorada con [HttpGet] no recibe servicios por inyección de dependencias ni puede invocar a IUnitOfWorkFactory.",
+        "d": "El sistema de enrutamiento de ASP.NET Core rechaza cualquier parámetro id en la URL cuando la acción lleva el atributo [HttpGet]."
+      },
+      "correcta": "a",
+      "explicacion": "Por regla HTTP, GET solo consulta y nunca debe alterar estado: un rastreador que siga enlaces o una página ajena que incruste la URL (CSRF) podrían borrar registros. Lo correcto es usar GET para la vista de confirmación, POST con [ValidateAntiForgeryToken] para borrar y RedirectToAction (PRG) al terminar.",
+      "motivos": {
+        "b": "El orden entre borrar en base de datos y eliminar el archivo del disco depende del código de la acción, no del verbo HTTP utilizado.",
+        "c": "La inyección de dependencias del controlador opera igual para todas sus acciones con independencia de si responden a GET o a POST.",
+        "d": "El enrutamiento por defecto {controller=Home}/{action=Index}/{id?} acepta perfectamente el parámetro id en acciones GET como Details o Edit."
+      },
+      "referencia": {
+        "archivo": "ASP_NET_Core_MVC_TiendaAnimales_v2 (2).pptx",
+        "paginas": "diaps. 37, 49-50, 66"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-013",
+      "enunciado": "Al construir una vista Razor para editar un artículo, un desarrollador compara enviar los datos principales del formulario mediante ViewData, ViewBag o un ViewModel con @model. ¿Qué ventaja decisiva ofrece el ViewModel frente a los otros dos mecanismos?",
+      "etiqueta": "Datos y vistas Razor",
+      "objetivo": "Contrastar ViewModel tipado frente a ViewData y ViewBag en términos de comprobación en compilación, validación y scaffolding.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Detecta errores en nombres de propiedades al compilar e integra soporte directo para validación de formularios y scaffolding.",
+        "b": "Hace innecesario verificar ModelState.IsValid en el controlador, porque Razor impide enviar al servidor formularios inválidos.",
+        "c": "Permite enviar propiedades arbitrarias sin declarar ninguna clase previa mediante un objeto dinámico resuelto en ejecución.",
+        "d": "Conserva automáticamente los datos en el servidor tras una redirección 302 generada por RedirectToAction entre dos acciones."
+      },
+      "correcta": "a",
+      "explicacion": "Frente a ViewData (diccionario) y ViewBag (objeto dinámico), cuyos errores tipográficos solo afloran en ejecución y carecen de validación o scaffolding, un ViewModel tipado con @model valida los nombres al compilar y aporta anotaciones para validación y generación de formularios.",
+      "motivos": {
+        "b": "Comprobar ModelState.IsValid en el servidor sigue siendo imprescindible; omitirlo permite guardar datos inválidos aunque existan anotaciones.",
+        "c": "Usar un objeto dinámico sin clase previa describe precisamente a ViewBag, no a un ViewModel fuertemente tipado.",
+        "d": "Pasar mensajes o datos breves a través de una redirección corresponde a TempData, no al ViewModel de una vista."
+      },
+      "referencia": {
+        "archivo": "ASP_NET_Core_MVC_TiendaAnimales_v2 (2).pptx",
+        "paginas": "diaps. 53, 66"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-014",
+      "enunciado": "En TiendaAnimales, un usuario de la clase Administrador inicia sesión correctamente, pero RolesByUserClass en appsettings.Haria.json está vacío ({}). ¿Qué sucede cuando intenta acceder a /Articulo, decorado con [Authorize(Roles = \"Administrador\")]?",
+      "etiqueta": "Seguridad y autorización",
+      "objetivo": "Predecir el flujo de autorización basado en cookies, claims de rol y RolesByUserClass en ASP.NET Core MVC.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Accede a las acciones [HttpGet] del controlador y queda bloqueado en los formularios que exigen token antifalsificación.",
+        "b": "Se le redirige a /Account/Login, porque UseAuthentication invalida la cookie al detectar que el diccionario de roles está vacío.",
+        "c": "Se le redirige a /Account/AccessDenied, porque la clase <User> por sí sola no añade claims de rol a la cookie si no se configuran.",
+        "d": "Accede al listado sin restricciones, porque guardar la entidad en Session.SetUser concede automáticamente permisos de administrador."
+      },
+      "correcta": "c",
+      "explicacion": "La autorización comprueba los claims de rol que viajan en la cookie emitida por SignInAsync. La clase <User> por sí sola no concede roles: si RolesByUserClass está vacío, el usuario está autenticado pero carece del rol exigido, por lo que UseAuthorization lo redirige a AccessDeniedPath (/Account/AccessDenied).",
+      "motivos": {
+        "a": "[Authorize(Roles = \"Administrador\")] a nivel de clase protege todas las acciones del controlador, tanto GET como POST.",
+        "b": "La redirección a /Account/Login ocurre cuando el usuario no está autenticado; aquí sí tiene sesión válida, pero le falta el rol requerido.",
+        "d": "HttpContext.Session.SetUser solo guarda datos auxiliares del usuario en sesión y no otorga identidad ni permisos de autorización."
+      },
+      "referencia": {
+        "archivo": "ASP_NET_Core_MVC_TiendaAnimales_v2 (2).pptx",
+        "paginas": "diaps. 59, 61-65"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-015",
+      "enunciado": "En una página de portada móvil con .portada { min-height: 100vh; }, el botón principal colocado en la parte inferior queda parcialmente tapado por la barra del navegador. ¿Qué ajuste de CSS resuelve este problema de forma adecuada?",
+      "etiqueta": "Viewport y unidades móviles",
+      "objetivo": "Resolver problemas de altura real del viewport en navegadores móviles eligiendo entre vh, lvh, svh y dvh.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Sustituir 100vh por 100lvh, ya que esta unidad calcula el alto mínimo disponible con todas las barras del navegador visibles.",
+        "b": "Añadir user-scalable=no en la etiqueta meta viewport para inmovilizar las barras del navegador durante el desplazamiento.",
+        "c": "Suprimir la etiqueta meta viewport del layout para que el móvil simule un lienzo de 980 px y ajuste toda la portada en pantalla.",
+        "d": "Reemplazar 100vh por 100dvh o 100svh, pues 100vh mide el viewport grande sin descontar las barras visibles del navegador."
+      },
+      "correcta": "d",
+      "explicacion": "En móviles, 100vh equivale a 100lvh (barras ocultas), provocando que el borde inferior quede tapado cuando las barras están visibles. Usar 100dvh (dinámico, sigue a las barras en vivo) o 100svh (alto pequeño con barras visibles) evita ocultar el contenido inferior.",
+      "motivos": {
+        "a": "100lvh representa el viewport grande (Large, barras ocultas), igual que 100vh; la unidad de barras visibles es 100svh (Small).",
+        "b": "Nunca debe usarse user-scalable=no porque bloquea el zoom del usuario e incumple criterios básicos de accesibilidad.",
+        "c": "Eliminar el meta viewport hace que el móvil encoja una página de 980 px con texto diminuto y obligue a hacer zoom constante."
+      },
+      "referencia": {
+        "archivo": "Diseño Web Adaptable con Bootstrap 5 y ASP.NET Core MVC.pdf",
+        "paginas": "págs. 12-14, 57"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-016",
+      "enunciado": "Al rediseñar una tienda con enfoque mobile-first, el equipo decide cómo escribir las media queries y cómo tratar los filtros avanzados en móvil. ¿Qué combinación sigue las recomendaciones actuales de diseño adaptable y SEO?",
+      "etiqueta": "Mobile-first y UX móvil",
+      "objetivo": "Aplicar el enfoque mobile-first con min-width y la divulgación progresiva evitando ocultar contenido indexable en móvil.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Fijar breakpoints exactos para los modelos de teléfono líderes y bloquear la orientación horizontal para estabilizar la página.",
+        "b": "Definir estilos base de móvil sin media query, añadir mejoras con width >= y plegar los filtros con divulgación progresiva.",
+        "c": "Crear una versión separada en m.sitio.com sin filtros secundarios, puesto que los buscadores indexan antes la web de escritorio.",
+        "d": "Definir estilos base de escritorio sin media query, deshacer columnas con max-width y ocultar los filtros con display: none."
+      },
+      "correcta": "b",
+      "explicacion": "En mobile-first los estilos base (móvil apilado) van sin media query y las consultas min-width / width >= suman mejoras progresivamente. Además, debido al mobile-first indexing de Google, en lugar de ocultar contenido esencial con display: none se reordena o se pliega con divulgación progresiva (details/summary, acordeón u offcanvas).",
+      "motivos": {
+        "a": "Los cortes deben definirse según el contenido, no por modelos concretos, y WCAG 2.2 (1.3.4) prohíbe bloquear la orientación de la pantalla.",
+        "c": "Mantener plantillas fijas separadas en m.sitio.com corresponde a la web adaptativa clásica y Google indexa precisamente la versión móvil.",
+        "d": "Partir de escritorio y restar estilos con max-width es el enfoque desktop-first, y ocultar contenido en móvil hace que desaparezca del índice móvil."
+      },
+      "referencia": {
+        "archivo": "Diseño Web Adaptable con Bootstrap 5 y ASP.NET Core MVC.pdf",
+        "paginas": "págs. 6-7, 27-28, 30, 33"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-017",
+      "enunciado": "Una misma tarjeta de producto aparece tanto en la columna principal ancha como en una barra lateral estrecha en escritorio, y debe pasar a diseño horizontal solo cuando disponga de espacio suficiente en su zona. ¿Qué técnica de CSS moderno resuelve este caso?",
+      "etiqueta": "CSS moderno adaptable",
+      "objetivo": "Seleccionar Container Queries frente a media queries de viewport cuando la adaptación depende del ancho del contenedor padre.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Declarar container-type: inline-size en el envoltorio y usar @container (width >= ...) para adaptar la tarjeta a su contenedor.",
+        "b": "Definir display: flex sin consultas condicionales, ya que Flexbox gobierna de forma bidimensional tanto las filas como las columnas.",
+        "c": "Aplicar @media (width >= 1200px) sobre la tarjeta, porque las media queries consultan automáticamente el ancho del bloque padre.",
+        "d": "Asignar clamp() a la propiedad font-size de la tarjeta para reorganizar automáticamente sus bloques internos entre barra y zona principal."
+      },
+      "correcta": "a",
+      "explicacion": "Las Container Queries permiten que un componente decida su disposición según el ancho de su contenedor (container-type: inline-size y @container (width >= 30rem)), resolviendo el caso de una misma tarjeta insertada tanto en una barra lateral estrecha como en la zona principal ancha.",
+      "motivos": {
+        "b": "Flexbox es un modelo de diseño unidimensional (una fila o una columna); el control bidimensional simultáneo corresponde a CSS Grid.",
+        "c": "Las @media queries evalúan el tamaño del viewport completo (la ventana), no el ancho particular de la barra lateral o zona padre.",
+        "d": "clamp(mínimo, preferido, máximo) sirve para escalar valores continuos como la tipografía fluida, no para alternar el layout de un componente según su contenedor."
+      },
+      "referencia": {
+        "archivo": "Diseño Web Adaptable con Bootstrap 5 y ASP.NET Core MVC.pdf",
+        "paginas": "págs. 17, 20, 22"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-018",
+      "enunciado": "Una vista Razor muestra un catálogo dentro de <div class=\"row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4\">, ubicando cada tarjeta en un <div class=\"col\">. ¿Cuántas tarjetas por fila se muestran en una tableta de 768 px de ancho y por qué?",
+      "etiqueta": "Rejilla de Bootstrap 5",
+      "objetivo": "Calcular el número de columnas activas en un ancho concreto aplicando las reglas mobile-first de breakpoints en Bootstrap 5.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Una tarjeta por fila, porque row-cols-sm-2 solo aplica entre 576 px y 767 px y al llegar a 768 px recupera el valor base.",
+        "b": "Doce tarjetas por fila, porque al utilizar la clase .col sin número explícito Bootstrap distribuye todos los hijos en una sola línea.",
+        "c": "Dos tarjetas por fila, porque en un sistema mobile-first a 768 px sigue vigente sm (>= 576 px) al no alcanzarse lg (>= 992 px).",
+        "d": "Tres tarjetas por fila, porque al superar el umbral md (768 px) Bootstrap adelanta automáticamente la siguiente clase declarada."
+      },
+      "correcta": "c",
+      "explicacion": "Los seis breakpoints de Bootstrap 5 son mobile-first (cada regla aplica desde ese ancho hacia arriba hasta que otra superior la sustituye). A 768 px se supera sm (576 px) pero no se alcanza lg (992 px), por lo que permanece activa row-cols-sm-2 mostrando dos tarjetas por fila.",
+      "motivos": {
+        "a": "Las clases con infijo en Bootstrap 5 no se limitan a un rango cerrado ni vuelven al valor base; se heredan hacia arriba hasta el siguiente breakpoint declarado.",
+        "b": "Cuando el contenedor .row fija row-cols-*, es el padre quien define cuántas columnas caben por fila, haciendo que las restantes pasen a las filas siguientes.",
+        "d": "Bootstrap nunca adelanta ni interpola un breakpoint superior como lg (992 px) antes de alcanzar su ancho mínimo."
+      },
+      "referencia": {
+        "archivo": "Diseño Web Adaptable con Bootstrap 5 y ASP.NET Core MVC.pdf",
+        "paginas": "págs. 45, 48-49, 55"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-019",
+      "enunciado": "En una plantilla de Bootstrap 5.3 se escribe <nav class=\"navbar navbar-expand-lg bg-dark\" data-bs-theme=\"dark\"> con un botón data-bs-toggle=\"collapse\" data-bs-target=\"#menu\" y la lista <ul class=\"navbar-nav ms-auto\">. ¿Qué comportamiento produce este marcado?",
+      "etiqueta": "Utilidades y Bootstrap 5",
+      "objetivo": "Interpretar las clases de navbar responsive, atributos data-bs-* y utilidades lógicas de espaciado de Bootstrap 5.3.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Muestra el menú extendido desde 768 px, requiere jQuery para desplegar el botón hamburguesa y centra los enlaces con ms-auto.",
+        "b": "Expande la barra a partir de 1200 px y activa el modo oscuro empleando la clase heredada .navbar-inverse de Bootstrap 3.",
+        "c": "Oculta la barra de navegación en móvil mediante data-bs-toggle=\"collapse\" y agrega margen superior automático con ms-auto.",
+        "d": "Pliega el menú en botón hamburguesa bajo 992 px, lo expande desde lg sin jQuery y empuja los enlaces al final con ms-auto."
+      },
+      "correcta": "d",
+      "explicacion": "La clase navbar-expand-lg mantiene el menú colapsado en un botón hamburguesa por debajo de 992 px (lg) y lo expande a partir de ese ancho; Bootstrap 5 usa atributos data-bs-* y JS propio sin jQuery; y ms-auto aplica margin-start: auto, empujando la lista al extremo final de la barra.",
+      "motivos": {
+        "a": "El umbral lg corresponde a 992 px (no 768 px), Bootstrap 5 no depende de jQuery y ms-auto empuja los enlaces al final en lugar de centrarlos.",
+        "b": "1200 px corresponde al breakpoint xl, y el tema oscuro en Bootstrap 5.3 se controla con data-bs-theme=\"dark\", que sustituyó a .navbar-inverse.",
+        "c": "data-bs-toggle=\"collapse\" permite abrir y cerrar el menú en móvil sin eliminar la barra, y la letra s en ms-auto indica start, no superior (mt)."
+      },
+      "referencia": {
+        "archivo": "Diseño Web Adaptable con Bootstrap 5 y ASP.NET Core MVC.pdf",
+        "paginas": "págs. 38, 45, 50, 54, 62"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-020",
+      "enunciado": "La barra de navegación de _Layout.cshtml debe renderizar en todas las páginas el listado actualizado de categorías procedente de ICategoriaService, sin obligar a cada controlador a cargar esas categorías en sus acciones. ¿Qué pieza de ASP.NET Core MVC conviene usar?",
+      "etiqueta": "Patrones de vista en MVC",
+      "objetivo": "Elegir entre View Component y vista parcial según la necesidad de encapsular lógica y acceso a servicios en componentes de layout.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Una vista parcial estándar invocada con <partial>, porque resuelve automáticamente los servicios de negocio sin recibir modelo.",
+        "b": "Un View Component como MenuViewComponent, que inyecta ICategoriaService, ejecuta InvokeAsync() y se invoca desde _Layout.",
+        "c": "El archivo _ViewStart.cshtml, porque ejecuta consultas asíncronas contra los servicios antes de que el controlador seleccione la vista.",
+        "d": "El Tag Helper asp-append-version=\"true\" en la barra de navegación para sincronizar las categorías con la base de datos en cada vista."
+      },
+      "correcta": "b",
+      "explicacion": "Mientras una vista parcial solo encapsula marcado y depende de recibir un modelo preparado desde fuera, un View Component (derivado de ViewComponent) combina lógica, inyección de dependencias (ICategoriaService) y vista propia mediante InvokeAsync(), integrándose directamente en _Layout.",
+      "motivos": {
+        "a": "Una vista parcial se limita al marcado y espera que la vista o controlador llamante le suministre los datos ya preparados.",
+        "c": "_ViewStart.cshtml únicamente fija configuraciones comunes como el Layout de las vistas, no consulta servicios de dominio.",
+        "d": "asp-append-version=\"true\" añade un hash a ficheros estáticos (como site.css) para invalidar la caché del navegador, no consulta datos."
+      },
+      "referencia": {
+        "archivo": "Diseño Web Adaptable con Bootstrap 5 y ASP.NET Core MVC.pdf",
+        "paginas": "págs. 42-43, 53"
+      },
+      "barajar": true
+    }
+  ]
+}

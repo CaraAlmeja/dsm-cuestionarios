@@ -1,0 +1,507 @@
+{
+  "id": "ddd-mde-haria",
+  "titulo": "Diseño Dirigido por Dominio (DDD y MDE)",
+  "descripcion": "Arquitectura en capas, lenguaje ubicuo, entidades, objetos de valor, agregados, contextos delimitados, ingeniería dirigida por modelos y enfoque HARIA.",
+  "preguntas": [
+    {
+      "id": "t5-001",
+      "enunciado": "En ingeniería de software, ¿qué característica de un modelo permite emplearlo para deducir conclusiones sobre el comportamiento del sistema real antes de construirlo?",
+      "etiqueta": "Características de los modelos",
+      "objetivo": "Distinguir la propiedad predictiva de un modelo frente a la abstracción, la precisión y el bajo coste.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Abstracto, porque oculta los detalles irrelevantes y resalta lo esencial.",
+        "b": "Predictivo, porque admite extraer conclusiones válidas sobre el sistema.",
+        "c": "Preciso, porque refleja fielmente la estructura real del sistema modelado.",
+        "d": "Barato, porque resulta mucho más económico que construir el producto final."
+      },
+      "correcta": "b",
+      "explicacion": "La propiedad predictiva de un modelo es la que permite analizarlo para deducir conclusiones sobre el sistema que representa sin necesidad de haberlo implementado por completo.",
+      "motivos": {
+        "a": "Ser abstracto consiste en enfatizar los elementos importantes y ocultar los irrelevantes, no en inferir comportamientos.",
+        "c": "Ser preciso implica representar de forma fiel el sistema, pero no define por sí solo la capacidad de extraer conclusiones.",
+        "d": "Ser barato se refiere a que construir el modelo cuesta menos que construir el sistema real."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "pág. 15"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-002",
+      "enunciado": "Según el principio de modelado ágil \"Just Barely Good Enough\" recogido en el tema, ¿cuál de estas afirmaciones describe mejor cómo debe modelarse un sistema?",
+      "etiqueta": "Modelado con propósito",
+      "objetivo": "Comprender el equilibrio entre esfuerzo de modelado y valor aportado.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Todo modelo debe elaborarse obligatoriamente con notación UML estándar.",
+        "b": "Conviene detallar al máximo cada elemento aunque el esfuerzo se dispare.",
+        "c": "Un modelo carece de valor si no genera directamente el código ejecutable.",
+        "d": "Debe ser apenas lo suficientemente bueno y aportar un valor positivo claro."
+      },
+      "correcta": "d",
+      "explicacion": "El principio \"Just Barely Good Enough\" establece que los modelos deben ser apenas lo suficientemente buenos: entendibles, consistentes, suficientemente precisos y detallados, y con un valor positivo sin recurrir necesariamente a UML.",
+      "motivos": {
+        "a": "El tema subraya expresamente que los modelos no tienen por qué ser necesariamente UML.",
+        "b": "El exceso de detalle eleva el esfuerzo por encima del valor real que aporta el modelo.",
+        "c": "Los modelos pueden servir para comprender, comunicar y razonar sobre el sistema aunque no generen código."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "pág. 16"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-003",
+      "enunciado": "En el paradigma MDE (Model-Driven Engineering), ¿cómo se formaliza la definición de un modelo?",
+      "etiqueta": "Paradigma MDE",
+      "objetivo": "Identificar los componentes formales de la definición de un modelo en MDE.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Mediante su sintaxis abstracta (metamodelo) y su sintaxis concreta (notación).",
+        "b": "Mediante un compilador nativo y un conjunto de pruebas unitarias automáticas.",
+        "c": "Mediante un esquema relacional normalizado y sus procedimientos almacenados.",
+        "d": "Mediante una interfaz gráfica de usuario y su hoja de estilos de presentación."
+      },
+      "correcta": "a",
+      "explicacion": "En MDE, un modelo se formaliza mediante su sintaxis abstracta (metamodelo) y su sintaxis concreta (notación), y luego se conecta con la implementación mediante DSLs y transformaciones modelo a modelo y modelo a texto.",
+      "motivos": {
+        "b": "Un compilador y pruebas unitarias pertenecen a la fase de construcción y verificación de código, no a la formalización del modelo.",
+        "c": "El esquema relacional es un artefacto de persistencia en base de datos, no la definición formal de un modelo en MDE.",
+        "d": "La interfaz y los estilos corresponden a la capa de presentación, no a la sintaxis abstracta ni concreta del modelo."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "pág. 19"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-004",
+      "enunciado": "Un equipo con poca experiencia en herramientas MDE valora adoptar este paradigma en una empresa conservadora. ¿Qué inconveniente real descrito en el tema debería considerar primero?",
+      "etiqueta": "Ventajas e inconvenientes de MDE",
+      "objetivo": "Evaluar los riesgos de adopción de MDE frente a sus beneficios.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Reduce la mantenibilidad del software al impedir cambios en el dominio.",
+        "b": "Incrementa los errores humanos por obligar a codificar todo manualmente.",
+        "c": "Presenta mayor curva de aprendizaje, alto coste de herramientas y baja adopción.",
+        "d": "Impide especificar con precisión el modelado de un dominio muy concreto."
+      },
+      "correcta": "c",
+      "explicacion": "Entre los inconvenientes de MDE figuran una mayor curva de aprendizaje para los desarrolladores, el elevado coste de las herramientas MDE y el bajo nivel de adopción en empresas con baja innovación.",
+      "motivos": {
+        "a": "Por el contrario, mejorar la mantenibilidad es una de las ventajas reconocidas de MDE.",
+        "b": "En realidad, MDE reduce los errores al automatizar parte o todo el código generado.",
+        "d": "Precisamente una ventaja de MDE es especificar con mayor precisión el modelado de un dominio concreto."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "pág. 21"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-005",
+      "enunciado": "En Diseño Dirigido por Dominio (DDD), ¿qué diferencia existe entre el dominio y el modelo de dominio?",
+      "etiqueta": "Dominio y modelo de dominio",
+      "objetivo": "Diferenciar el mundo o actividad de negocio de su abstracción en el modelo.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "El dominio es el código en producción y el modelo es la base de datos física.",
+        "b": "El dominio es la esfera de actividad y el modelo abstrae aspectos seleccionados.",
+        "c": "El dominio solo incluye la interfaz y el modelo define los servidores de red.",
+        "d": "Ambos son sinónimos que incluyen todos los detalles técnicos de despliegue."
+      },
+      "correcta": "b",
+      "explicacion": "El dominio es la esfera de conocimiento o actividad de una organización, mientras que el modelo de dominio es un conjunto de abstracciones que describe aspectos seleccionados de ese dominio e ignora los detalles de implementación.",
+      "motivos": {
+        "a": "Ni el dominio ni el modelo de dominio se reducen al código en producción o a la base de datos física.",
+        "c": "La interfaz y la infraestructura de red son detalles tecnológicos ajenos a la definición de dominio.",
+        "d": "El modelo de dominio deliberadamente ignora los detalles de implementación para explicar un dominio complejo."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "págs. 30-31"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-006",
+      "enunciado": "¿Qué tres capacidades principales aporta la extensión HARIA dentro de Visual Studio Code?",
+      "etiqueta": "Concepto de HARIA",
+      "objetivo": "Reconocer la función de HARIA como entorno DSL integrado en VS Code.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Diseño de interfaces web, empaquetado Docker y despliegue automático en nube.",
+        "b": "Edición de escenas 3D, simulación de físicas y exportación a motores de juego.",
+        "c": "Editor de modelos .tdm, validación continua y generación de solución .NET.",
+        "d": "Control de versiones Git, gestión de incidencias y monitorización de tráfico."
+      },
+      "correcta": "c",
+      "explicacion": "HARIA ofrece un editor de modelos .tdm con gramática propia, validación continua de sintaxis y consistencia en el editor, y generación de proyectos .NET (Domain, Application, Infrastructure, InitializeDB y Tests) para NHibernate o EF Core.",
+      "motivos": {
+        "a": "HARIA no está orientado a maquetación web ni a orquestación de contenedores en la nube.",
+        "b": "La edición 3D y las físicas no forman parte de la propuesta DDD textual de HARIA.",
+        "d": "Git, seguimiento de incidencias y monitorización son tareas externas al flujo de HARIA."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "págs. 36-37"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-007",
+      "enunciado": "En un archivo .tdm de HARIA, ¿qué efecto tiene anotar una clase como `Class Cliente <User> { ... }`?",
+      "etiqueta": "Clases y estereotipos",
+      "objetivo": "Interpretar el uso de estereotipos semánticos en las clases de HARIA.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Obliga a escribir toda la clase directamente en sintaxis C# dentro del .tdm.",
+        "b": "Impide que la clase pueda tener atributos propios o relaciones de asociación.",
+        "c": "Convierte automáticamente la clase en un enumerado de valores constantes.",
+        "d": "Añade semántica de dominio al concepto sin convertir el modelo en código."
+      },
+      "correcta": "d",
+      "explicacion": "La anotación `<User>` enriquece la clase del dominio con semántica específica (por ejemplo, de usuario del sistema) manteniendo el modelo en un nivel conceptual independiente de la implementación C#.",
+      "motivos": {
+        "a": "El archivo .tdm utiliza un DSL textual de dominio; la implementación C# se genera posteriormente.",
+        "b": "Una clase anotada con `<User>` sigue pudiendo declarar sus atributos, operaciones y relaciones.",
+        "c": "Las enumeraciones se declaran con la palabra clave `Enumeration`, no con el estereotipo `<User>`."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "pág. 42"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-008",
+      "enunciado": "En HARIA, se declara `private fechaNacimiento : Time (0, 1);`. ¿Cómo se traduce esa cardinalidad `(0, 1)` al generar la implementación en C#?",
+      "etiqueta": "Atributos y cardinalidades",
+      "objetivo": "Aplicar las reglas de cardinalidad de atributos en HARIA.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Como un atributo opcional que admite valor nulo (nullable) en C#.",
+        "b": "Como un identificador autogenerado que sustituye al atributo OID.",
+        "c": "Como un atributo obligatorio que nunca puede quedar sin valor asignado.",
+        "d": "Como una colección de cero o muchos valores temporales ordenados."
+      },
+      "correcta": "a",
+      "explicacion": "En HARIA, la cardinalidad `(1, 1)` indica un atributo obligatorio (valor por defecto), mientras que `(0, 1)` indica que es opcional y se traduce como nullable en C#.",
+      "motivos": {
+        "b": "El identificador autogenerado se marca con `oid` y tipo `Autogenerated`, no con `(0, 1)`.",
+        "c": "La obligatoriedad corresponde a la cardinalidad `(1, 1)`, no a `(0, 1)`.",
+        "d": "Una colección de muchos valores requiere una multiplicidad superior `*`, no `1`."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "pág. 43"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-009",
+      "enunciado": "¿Qué propósito tienen los marcadores `isToken` y `Password` al definir atributos especiales en HARIA?",
+      "etiqueta": "Atributos de seguridad",
+      "objetivo": "Identificar la semántica de los atributos de identidad y seguridad en HARIA.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Sustituir automáticamente el modelo de dominio por un diagrama ER clásico.",
+        "b": "Desactivar la validación continua del archivo .tdm para esa clase concreta.",
+        "c": "Expresar semántica de token y contraseña que PlantUML conserva en estereotipos.",
+        "d": "Indicar que ambos atributos se almacenarán siempre en texto plano sin cifrar."
+      },
+      "correcta": "c",
+      "explicacion": "En HARIA, `isToken` señala que el atributo actúa como token y `Password` aporta semántica de contraseña; al convertir el modelo a PlantUML, estos marcadores se conservan mediante estereotipos.",
+      "motivos": {
+        "a": "Los marcadores no reemplazan el modelo de dominio por un diagrama entidad-relación.",
+        "b": "No desactivan la validación; al contrario, enriquecen la especificación comprobable.",
+        "d": "La infraestructura de HARIA realiza hashing de contraseñas; nunca se prescribe texto plano."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "pág. 45"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-010",
+      "enunciado": "¿Cuándo conviene definir una `Enumeration` en HARIA en lugar de usar un atributo de tipo `String`?",
+      "etiqueta": "Enumeraciones",
+      "objetivo": "Decidir el uso adecuado de enumeraciones para modelar conceptos cerrados del dominio.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Cuando el dominio contempla un conjunto finito y conocido de valores válidos.",
+        "b": "Cuando se necesita almacenar texto libre de longitud variable sin límites.",
+        "c": "Cuando el atributo representa la clave primaria autogenerada de la clase.",
+        "d": "Cuando el concepto requiere identidad propia y ciclo de vida independiente."
+      },
+      "correcta": "a",
+      "explicacion": "Las enumeraciones son útiles cuando el dominio tiene opciones cerradas y conocidas (como `TipoVoto`: Positivo, Negativo, Abstencion), pudiendo usarse en atributos y argumentos de operaciones para evitar strings sin semántica.",
+      "motivos": {
+        "b": "El texto libre y sin valores predefinidos debe modelarse como `String`, no como enumeración.",
+        "c": "Las claves autogeneradas se definen con `oid` y tipo `Autogenerated`.",
+        "d": "Los conceptos con identidad propia y ciclo de vida se modelan como clases/entidades, no como enumeraciones."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "pág. 46"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-011",
+      "enunciado": "En un modelo DDD, ¿qué distingue una composición de una agregación en cuanto al ciclo de vida de los objetos relacionados?",
+      "etiqueta": "Asociación, agregación y composición",
+      "objetivo": "Analizar la dependencia de ciclo de vida entre el todo y la parte.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "La agregación prohíbe navegar desde el todo hacia la parte en el modelo.",
+        "b": "La composición solo puede utilizarse entre dos enumeraciones del dominio.",
+        "c": "La agregación impone mayor dependencia de existencia que la composición.",
+        "d": "La composición es parte-todo estricta y la parte depende del todo para existir."
+      },
+      "correcta": "d",
+      "explicacion": "Mientras la asociación vincula objetos relacionados y la agregación expresa una relación parte-todo relajada, la composición es una relación parte-todo estricta en la que la parte depende del todo.",
+      "motivos": {
+        "a": "La agregación no prohíbe la navegabilidad desde el todo hacia la parte.",
+        "b": "La composición relaciona clases del dominio, no enumeraciones.",
+        "c": "Es justo al revés: la composición es la relación estricta y la agregación la relajada."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "pág. 50"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-012",
+      "enunciado": "Al declarar una relación `Association` en HARIA, ¿cómo se indica que se trata de una agregación o de una composición en lugar de una asociación por defecto?",
+      "etiqueta": "Sintaxis de relaciones en HARIA",
+      "objetivo": "Aplicar la sintaxis `:Share` y `Composite` en asociaciones de HARIA.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Escribiendo `Aggregate` delante del nombre de la clase más fuerte.",
+        "b": "Indicando `:Share` o `Composite` tras el nombre del rol más débil.",
+        "c": "Cambiando la palabra clave `Association` por la palabra `Inheritance`.",
+        "d": "Duplicando el identificador `oid` en las dos clases relacionadas."
+      },
+      "correcta": "b",
+      "explicacion": "En HARIA, por defecto la relación es `None` (asociación); para expresar agregación se añade `:Share` y para composición se añade `Composite` después del nombre del rol del objeto más débil.",
+      "motivos": {
+        "a": "No se antepone `Aggregate` a la clase fuerte; el marcador se especifica en el rol del objeto más débil.",
+        "c": "`Inheritance` representa generalización, no agregación ni composición.",
+        "d": "Duplicar el `oid` no define el tipo de relación entre clases."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "pág. 53"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-013",
+      "enunciado": "¿Qué problema estructural intenta impedir HARIA al prohibir asociaciones y agregaciones con cardinalidad mínima 1 en ambos lados?",
+      "etiqueta": "Validación de restricciones",
+      "objetivo": "Analizar por qué ciertas multiplicidades generan estados imposibles de instanciar.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Que el modelo tenga demasiadas enumeraciones en un mismo archivo .tdm.",
+        "b": "Que el código generado supere el tamaño máximo admitido por .NET 9.0.",
+        "c": "Que surjan dependencias circulares obligatorias que impidan crear los objetos.",
+        "d": "Que la aplicación no pueda conectarse a Entity Framework Core o NHibernate."
+      },
+      "correcta": "c",
+      "explicacion": "Si ambos extremos de una asociación o agregación exigen cardinalidad mínima 1 (o en relaciones recursivas con mínimo 1 que induzcan ciclo infinito), resulta imposible crear la primera instancia por una dependencia circular obligatoria.",
+      "motivos": {
+        "a": "El número de enumeraciones no guarda relación con la cardinalidad mínima en ambos extremos.",
+        "b": "No se trata de una limitación de tamaño del proyecto .NET.",
+        "d": "El problema es lógico/estructural al instanciar los objetos, no de conectividad con el ORM."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "pág. 54"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-014",
+      "enunciado": "En el agregado `Pedido` (`<AggregateRoot>`) con `LineaPedido` (`<AggregateMember:Pedido>`), ¿qué responsabilidad cumple `Pedido`?",
+      "etiqueta": "Agregados en DDD y HARIA",
+      "objetivo": "Analizar la función del AggregateRoot como único punto de entrada y frontera de consistencia.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Es el único punto de entrada para modificar el agregado y proteger invariantes.",
+        "b": "Permite que cualquier servicio altere `LineaPedido` sin pasar por la raíz.",
+        "c": "Sirve únicamente para agrupar clases relacionadas por comodidad visual en UML.",
+        "d": "Elimina la necesidad de persistir `Pedido` cuando se crean nuevas líneas."
+      },
+      "correcta": "a",
+      "explicacion": "El `AggregateRoot` (`Pedido`) gobierna el agregado, actúa como único punto de entrada para modificarlo y garantiza las invariantes que afectan al pedido y a sus líneas dentro del mismo límite de consistencia.",
+      "motivos": {
+        "b": "Modificar `LineaPedido` saltándose la raíz rompería la frontera de consistencia del agregado.",
+        "c": "El tema recalca que no se agrupan clases por comodidad, sino para mantener invariantes consistentes juntos.",
+        "d": "La raíz del agregado es precisamente el objeto principal que se persiste y gobierna el conjunto."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "págs. 55-56"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-015",
+      "enunciado": "¿Por qué resulta preferible modelar `Dinero` como `ObjectValue` (con `moneda` y `cantidad`) en lugar de usar un `Double` aislado en `Pedido`?",
+      "etiqueta": "ObjectValue",
+      "objetivo": "Evaluar las ventajas de modelar conceptos por valor en DDD frente a tipos primitivos.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Porque los `ObjectValue` requieren un `oid` autogenerado distinto en cada uso.",
+        "b": "Porque un `Double` no puede almacenarse en bases de datos relacionales.",
+        "c": "Porque los `ObjectValue` sustituyen por completo a las clases `AggregateRoot`.",
+        "d": "Porque se define por sus valores, sin identidad propia, y aporta semántica."
+      },
+      "correcta": "d",
+      "explicacion": "Un `ObjectValue` como `Dinero` no necesita identidad propia; se define por la combinación de sus valores (`moneda` y `cantidad`) y evita perder semántica de dominio al usar un `Double` aislado.",
+      "motivos": {
+        "a": "Al contrario: un `ObjectValue` carece de identidad propia y no se identifica por `oid`.",
+        "b": "Los números en coma flotante sí pueden almacenarse en BBDD; el problema es la pérdida semántica.",
+        "c": "Los `ObjectValue` complementan a las entidades y agregados, no los sustituyen."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "págs. 57-58"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-016",
+      "enunciado": "Si en HARIA definimos `Class ClientePremium extends Cliente`, ¿qué regla de validación semántica comprueba el editor sobre la clase especializada?",
+      "etiqueta": "Herencia y validación",
+      "objetivo": "Aplicar las reglas de herencia que HARIA valida automáticamente.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Que la subclase declare obligatoriamente un segundo `oid` distinto al padre.",
+        "b": "Que no declare un `oid` propio ni duplique atributos o roles heredados.",
+        "c": "Que redefina todos los atributos y asociaciones que ya poseía la clase padre.",
+        "d": "Que elimine la relación de herencia antes de poder generar el código .NET."
+      },
+      "correcta": "b",
+      "explicacion": "HARIA valida en la herencia que una clase especializada no declare un `oid` propio, no duplique atributos de la clase padre y no duplique roles heredados.",
+      "motivos": {
+        "a": "Declarar un `oid` propio en la clase especializada está prohibido por el validador de HARIA.",
+        "c": "La herencia busca evitar duplicación conceptual; no se deben repetir atributos ni roles del padre.",
+        "d": "La herencia se conserva como parte del modelo y no tiene que eliminarse para generar código."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "págs. 59-60"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-017",
+      "enunciado": "¿Qué operación de intención declarativa en HARIA se utiliza para eliminar una instancia identificada del dominio?",
+      "etiqueta": "Operaciones CRUD",
+      "objetivo": "Relacionar los tipos de operación de HARIA con su intención CRUD.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "`OpReadOID`",
+        "b": "`OpReadAll`",
+        "c": "`OpModify`",
+        "d": "`OpDestroy`"
+      },
+      "correcta": "d",
+      "explicacion": "En HARIA, `OpDestroy` expresa la intención de borrar/eliminar el objeto identificado; `OpNew` crea, `OpModify` actualiza, `OpReadAll` lista y `OpReadOID` busca por identificador.",
+      "motivos": {
+        "a": "`OpReadOID` sirve para buscar una instancia concreta por su OID.",
+        "b": "`OpReadAll` sirve para listar todas las instancias de la clase.",
+        "c": "`OpModify` actualiza el estado de una instancia existente sin eliminarla."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "págs. 61-62"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-018",
+      "enunciado": "En HARIA, ¿qué palabras clave se añaden detrás del tipo de una operación CRUD cuando se desea personalizar su comportamiento?",
+      "etiqueta": "Customización de operaciones",
+      "objetivo": "Reconocer la sintaxis para personalizar operaciones CRUD en HARIA.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "`customized` o `customizedTransaction`",
+        "b": "`override` o `overrideDatabase`",
+        "c": "`manual` o `manualPersist`",
+        "d": "`customOp` o `customQuery`"
+      },
+      "correcta": "a",
+      "explicacion": "Para customizar una operación CRUD en HARIA se añade `customized` o `customizedTransaction` detrás del tipo de la operación CRUD.",
+      "motivos": {
+        "b": "`override` y `overrideDatabase` no son las palabras clave definidas en HARIA para esto.",
+        "c": "`manual` y `manualPersist` no existen en la sintaxis de customización CRUD de HARIA.",
+        "d": "`customOp` y `customQuery` no son los modificadores del DSL descritos en el tema."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "pág. 65"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-019",
+      "enunciado": "En la operación `Login` generada por HARIA (`public login :: Login (p_oid : Long, p_password : String) : String;`), ¿qué devuelve cuando las credenciales no son válidas?",
+      "etiqueta": "Operación Login",
+      "objetivo": "Analizar el comportamiento de la operación de autenticación generada por HARIA.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Devuelve una cadena con la contraseña almacenada para que el cliente compare.",
+        "b": "Devuelve un token temporal de invitado con permisos de solo lectura.",
+        "c": "Devuelve `null` tras comparar la contraseña introducida con la hasheada.",
+        "d": "Devuelve siempre el valor `p_oid` convertido a texto para reintentar el acceso."
+      },
+      "correcta": "c",
+      "explicacion": "La operación `Login` recupera el usuario, compara la contraseña con la versión hasheada, devuelve un token si las credenciales son válidas y devuelve `null` en caso de error de login.",
+      "motivos": {
+        "a": "Nunca se devuelve la contraseña almacenada al cliente; se compara contra el hash en infraestructura.",
+        "b": "No genera tokens de invitado cuando la autenticación falla.",
+        "d": "En caso de error no retorna el `p_oid` convertido a texto, sino `null`."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "pág. 66"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t5-020",
+      "enunciado": "Al regenerar una solución .NET configurada con `haria.config.json`, ¿qué mecanismo evita que se pierda el código manual añadido por el desarrollador?",
+      "etiqueta": "Configuración y evolución en HARIA",
+      "objetivo": "Comprender cómo HARIA preserva el código personalizado entre regeneraciones del modelo.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "El archivo `haria.config.json` impide por defecto volver a ejecutar el generador.",
+        "b": "Las regiones protegidas preservan el código manual al regenerar los proyectos.",
+        "c": "El generador copia todo el código manual únicamente dentro del proyecto `Tests`.",
+        "d": "El ORM seleccionado (NHibernate o EF Core) reescribe las clases desde la BBDD."
+      },
+      "correcta": "b",
+      "explicacion": "HARIA utiliza regiones protegidas para conservar el código escrito manualmente por el desarrollador cuando se regenera la solución (`Domain`, `Application`, `Infrastructure`, `InitializeDB` y `Tests`) a partir de `haria.config.json`.",
+      "motivos": {
+        "a": "`haria.config.json` configura el ORM, `outputDirectory`, `projectName` y `targetFramework`, pero no bloquea la regeneración.",
+        "c": "El código manual no se traslada únicamente a `Tests`.",
+        "d": "Los ORM no regeneran el código manual del desarrollador desde la base de datos en el flujo de HARIA."
+      },
+      "referencia": {
+        "archivo": "Tema_4_DDD_MDE_HARIA_def (1).pdf",
+        "paginas": "págs. 67-68"
+      },
+      "barajar": true
+    }
+  ]
+}
