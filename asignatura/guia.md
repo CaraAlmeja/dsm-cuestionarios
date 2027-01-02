@@ -1,6 +1,6 @@
 # Guía de la asignatura
 
-Este banco cubre el temario completo de teoría de Diseño de Sistemas Multimedia (DSM) para el examen final del curso, organizado en 10 temas de 20 preguntas cada uno (200 preguntas en total).
+Este banco cubre el temario completo de teoría de Diseño de Sistemas Multimedia (DSM) para el examen final del curso, organizado en 10 temas con un total de 225 preguntas.
 
 ## Temario incluido
 

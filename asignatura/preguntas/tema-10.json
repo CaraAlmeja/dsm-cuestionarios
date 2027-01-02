@@ -502,6 +502,56 @@
         "paginas": "págs. 43, 64-65"
       },
       "barajar": true
+    },
+    {
+      "id": "t10-021",
+      "enunciado": "En Tienda de Animales se necesita implementar `MarcarEnviadoAsync(p_oid, p_fechaEnvio)`, que recupera un pedido concreto, comprueba que no esté ya enviado ni cancelado, cambia su estado y fecha y guarda esa misma entidad mediante su repositorio, sin coordinar otros servicios ni abrir una transacción propia. ¿Dónde debe implementarse y bajo qué categoría HARIA?",
+      "etiqueta": "Service (Custom) frente a UseCase",
+      "objetivo": "Determinar cuándo una regla de negocio centrada en una sola entidad corresponde a un Application Service (Custom) y no a un UseCase.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "En `PedidoService` (`Services/manual`) como operación `Custom`, porque aplica una regla centrada en una sola entidad.",
+        "b": "En `PedidoRepository` como operación `ReadFilter`, porque consulta primero el pedido antes de modificar su estado.",
+        "c": "En la entidad `Pedido` de `Domain`, porque cualquier cambio de estado debe invocar directamente al repositorio interno.",
+        "d": "En `PedidoUseCase` (`UseCases/manual`) como `CustomTransaction`, porque toda operación manual exige abrir transacción propia."
+      },
+      "correcta": "a",
+      "explicacion": "En Tienda de Animales, `MarcarEnviadoAsync` (al igual que `DecrementarStockAsync` o `ActualizarTotalAsync`) es una operación `Custom` escrita en `Services/manual` dentro de `PedidoService`, porque implementa lógica de negocio centrada en una única entidad y no una orquestación transaccional multi-operación.",
+      "motivos": {
+        "b": "`ReadFilter` es una consulta de lectura generada a partir de HQL o LINQ, nunca una operación que modifique y persista el estado de una entidad.",
+        "c": "La entidad de dominio modela la estructura de datos y no invoca repositorios ni gestiona flujos transaccionales.",
+        "d": "Crear un `UseCase` y una transacción independiente para cada regla de una sola entidad contradice el reparto de responsabilidades y rompería la atomicidad si después participa en un flujo mayor como `EnviarPedidoAsync`."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 4, 24, 46-48"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t10-022",
+      "enunciado": "Al diseñar la capa de aplicación de un proyecto generado con HARIA, ¿qué criterio diferencia con exactitud cuándo ubicar una operación en un `Application Service` frente a cuándo ubicarla en un `UseCase`?",
+      "etiqueta": "Criterio Service vs. UseCase",
+      "objetivo": "Contrastar las responsabilidades de Application Service y UseCase respecto a operaciones CRUD, Custom, Customized y CustomTransaction.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "El `Service` gestiona exclusivamente consultas `ReadFilter` sin modificar datos, mientras el `UseCase` implementa todas las operaciones de escritura (`New`, `Modifier` y `Destroy`).",
+        "b": "El `Service` agrupa operaciones CRUD, `Custom` y `Customized` de una entidad, mientras el `UseCase` se reserva para `CustomTransaction` que orquestan varias operaciones en una transacción.",
+        "c": "El `Service` pertenece a la capa de infraestructura junto al ORM concreto, mientras el `UseCase` reside en `Domain` sustituyendo a las entidades de negocio.",
+        "d": "El `Service` abre y confirma su propia transacción independiente en cada llamada, mientras el `UseCase` solo valida precondiciones sin acceder nunca a `IUnitOfWork`."
+      },
+      "correcta": "b",
+      "explicacion": "Según el reparto de responsabilidades en Clean Architecture y HARIA, los `Application Services` ejecutan operaciones CRUD y lógicas centradas en una entidad (`Custom`/`Customized` en `Services/manual`), mientras que los `UseCases` (`UseCases/manual`, `CustomTransaction`) orquestan múltiples operaciones de uno o varios servicios bajo una única unidad transaccional con `BeginTransactionAsync`, `CommitAsync` y `RollbackAsync`.",
+      "motivos": {
+        "a": "Los servicios sí ejecutan operaciones CRUD de escritura (`New`, `Modifier`, `Destroy`) y reglas `Custom` de su entidad, no únicamente consultas `ReadFilter`.",
+        "c": "Tanto `Application Services` como `UseCases` viven en la capa `Application` independientes del ORM; `Domain` aloja las entidades e `Infrastructure` implementa `UnitOfWork` y repositorios.",
+        "d": "Invierte el papel transaccional: es el `UseCase` quien recibe `IUnitOfWork` y controla el límite transaccional, evitando que cada servicio confirme transacciones independientes dentro del mismo flujo."
+      },
+      "referencia": {
+        "archivo": "Tema_7_UseCases_Transacciones_Pruebas_def.pdf",
+        "paginas": "págs. 3-4, 11, 46-47"
+      },
+      "barajar": true
     }
   ]
 }

@@ -502,6 +502,131 @@
         "paginas": "pág. 69"
       },
       "barajar": true
+    },
+    {
+      "id": "t7-021",
+      "enunciado": "Una aplicación multimedia en C# necesita centralizar los datos de configuración del sistema para que sean únicos en memoria y accesibles desde cualquier módulo, sin contar con variables globales sueltas. ¿Qué patrón creacional resuelve este escenario y cómo garantiza la unicidad?",
+      "etiqueta": "Identificación de Singleton",
+      "objetivo": "Identificar el patrón Singleton en un escenario práctico y justificar los mecanismos que garantizan una única instancia global.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Prototype, clonando una instancia prototípica inicial cada vez que un módulo solicita leer parámetros de configuración.",
+        "b": "Abstract Factory, ofreciendo una interfaz de factoría para crear familias enteras de objetos de configuración relacionados.",
+        "c": "Factory Method, delegando en subclases de configuración qué clase concreta se instancia mediante una llamada polimórfica.",
+        "d": "Singleton, declarando un constructor privado e impidiendo nuevas instancias mientras un acceso estático devuelve el objeto único."
+      },
+      "correcta": "d",
+      "explicacion": "Singleton resuelve la necesidad de que ciertos datos (como la configuración del sistema) sean únicos y accesibles globalmente en lenguajes sin variables globales como C# o Java, combinando un constructor privado con un método o propiedad estática de acceso.",
+      "motivos": {
+        "a": "Clonar una instancia prototípica generaría copias múltiples en memoria, contradiciendo el requisito de unicidad de los datos de configuración.",
+        "b": "Abstract Factory crea familias de objetos relacionados sin especificar clases concretas, pero no restringe el sistema a una sola instancia global.",
+        "c": "Factory Method difiere a las subclases qué producto concreto instanciar, sin asegurar que exista una única instancia accesible desde todo el sistema."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 7-9"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-022",
+      "enunciado": "Un comercio electrónico permite calcular el coste de envío de un pedido mediante varias reglas intercambiables (tarifa plana, envío exprés o cálculo por peso y zona) elegidas por el cliente antes de pagar, sin que el pedido atraviese fases ni gestione transiciones internas. ¿Qué patrón de conducta encaja mejor y por qué?",
+      "etiqueta": "Strategy frente a State",
+      "objetivo": "Diferenciar Strategy de State y Template Method ante una familia de algoritmos intercambiables.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Strategy, porque define una familia de algoritmos alternativos y los hace intercambiables para resolver una misma tarea.",
+        "b": "Command, porque encapsula peticiones de usuario para encolarlas en un historial y soportar operaciones de deshacer.",
+        "c": "State, porque exige que cada tarifa de envío cambie automáticamente la fase interna del pedido simulando cambiar de clase.",
+        "d": "Template Method, porque fija por herencia un esqueleto único cuyos pasos parciales se redefinen sin cambiar el algoritmo."
+      },
+      "correcta": "a",
+      "explicacion": "Strategy encapsula una familia de algoritmos equivalentes (distintas fórmulas de envío) y los hace intercambiables entre sí sin que el objeto cambie de estado ni gestione transiciones internas de ciclo de vida.",
+      "motivos": {
+        "b": "Command busca encapsular órdenes para desacoplar emisor y receptor, encolarlas o revertirlas con undo/redo, no elegir entre algoritmos de cálculo.",
+        "c": "State modela variaciones de comportamiento debidas a cambios en el estado interno de un objeto y sus transiciones, no la selección libre de una fórmula intercambiable.",
+        "d": "Template Method fija la secuencia general en una clase base delegando pasos básicos en subclases, en lugar de intercambiar algoritmos completos independientes."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 68-69"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-023",
+      "enunciado": "Un equipo afronta dos requisitos distintos: (1) integrar una librería externa de firma digital ya existente cuyos nombres de métodos y pasos previos no coinciden con la interfaz actual del sistema, y (2) diseñar desde el inicio un módulo de alertas cuya jerarquía de avisos y cuya jerarquía de canales de envío puedan extenderse de forma independiente. ¿Qué asignación de patrones estructurales es correcta?",
+      "etiqueta": "Adapter frente a Bridge",
+      "objetivo": "Contrastar la intención y el uso adecuado de Adapter frente a Bridge en dos escenarios arquitectónicos diferenciados.",
+      "nivel": "Evaluación",
+      "opciones": {
+        "a": "Façade en (1) para adaptar una clase a una interfaz previa y Composite en (2) para separar avisos y canales en un árbol.",
+        "b": "Bridge en (1) para traducir una librería externa ya existente y Adapter en (2) para evitar la explosión de subclases.",
+        "c": "Adapter en (1) para traducir una interfaz externa incompatible y Bridge en (2) para desacoplar abstracción e implementación.",
+        "d": "Adapter en ambos casos, porque cualquier separación entre dos jerarquías se resuelve envolviendo una clase en otra."
+      },
+      "correcta": "c",
+      "explicacion": "Adapter se aplica para ofrecer una interfaz estable traduciendo un componente externo ya existente con interfaz incompatible (caso 1), mientras que Bridge se diseña para desacoplar una abstracción de su implementación permitiendo extender ambas por herencia de forma independiente (caso 2).",
+      "motivos": {
+        "a": "Façade crea una interfaz simplificada nueva sobre un subsistema en vez de encajar en una interfaz previa, y Composite modela árboles todo-parte con interfaz común, no dos dimensiones ortogonales.",
+        "b": "Invierte la intención de ambos patrones: Bridge separa dos dimensiones diseñadas para evolucionar por separado, y Adapter resuelve la incompatibilidad con componentes externos existentes.",
+        "d": "Usar Adapter en el caso (2) no modela la doble jerarquía extensible e intercambiable en ejecución que proporciona Bridge."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "págs. 31, 42-43, 54-56"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-024",
+      "enunciado": "En un motor de videojuegos, construir desde cero cada enemigo con sus mallas, texturas y parámetros iniciales resulta muy costoso. Para agilizar la generación en cada nivel, el sistema mantiene un ejemplar ya inicializado de cada arquetipo y crea nuevos enemigos clonándolo para ajustar solo sus coordenadas. ¿Qué patrón creacional corresponde?",
+      "etiqueta": "Identificación de Prototype",
+      "objetivo": "Identificar el patrón Prototype frente a Builder, Factory Method y Singleton en escenarios de clonación de instancias.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Factory Method, porque delega en subclases la decisión polimórfica de qué constructor invocar sin usar copias.",
+        "b": "Prototype, porque obtiene nuevas instancias copiando una instancia prototípica ya creada sin repetir la inicialización.",
+        "c": "Singleton, porque garantiza que todos los enemigos del nivel compartan una única instancia global en memoria.",
+        "d": "Builder, porque un director ejecuta una secuencia fija de pasos para construir representaciones distintas de cada enemigo."
+      },
+      "correcta": "b",
+      "explicacion": "Prototype permite crear nuevas instancias de un objeto a partir de una instancia prototípica existente (clonándola), evitando repetir procesos costosos de creación cuando se necesitan múltiples ejemplares configurados.",
+      "motivos": {
+        "a": "Factory Method abstrae qué clase concreta instancian las subclases, sin apoyarse en la clonación de un objeto prototípico ya inicializado.",
+        "c": "Singleton impide crear más de una instancia de la clase, lo cual impediría tener decenas de enemigos con coordenadas independientes en el nivel.",
+        "d": "Builder separa un proceso secuencial multipaso dirigido por un Director respecto a la representación del objeto, pero no crea instancias clonando un prototipo."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "pág. 7"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t7-025",
+      "enunciado": "Un editor multimedia debe guardar puntos de restauración periódicos del estado interno de un proyecto para devolverlo a una versión previa si algo falla, sin exponer sus atributos privados ni su estructura interna al módulo encargado de custodiar dichas copias. ¿Qué patrón de conducta responde específicamente a este requisito?",
+      "etiqueta": "Memento frente a Command",
+      "objetivo": "Identificar el patrón Memento cuando se requiere capturar y restaurar estado preservando el encapsulamiento.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Memento, porque captura el estado de un objeto sin entrar en su estructura interna para restaurarlo más adelante.",
+        "b": "Command, porque encapsula peticiones ejecutables como objetos con operaciones inversas sin guardar instantáneas opacas.",
+        "c": "Mediator, porque centraliza la comunicación variada entre varios objetos evitando acoples fuertes entre ellos.",
+        "d": "Observer, porque notifica automáticamente a múltiples objetos dependientes cada vez que el proyecto cambia de estado."
+      },
+      "correcta": "a",
+      "explicacion": "Memento permite capturar el estado interno de un objeto sin necesidad de entrar en su estructura interna (respetando el encapsulamiento) para poder restaurarlo posteriormente.",
+      "motivos": {
+        "b": "Command encapsula llamadas u operaciones como objetos (por ejemplo, aplicando el operador inverso en deshacer), pero no está concebido específicamente para capturar instantáneas opacas del estado.",
+        "c": "Mediator coordina interacciones complejas entre varios objetos para desacoplar sus relaciones, sin gestionar copias de restauración de estado.",
+        "d": "Observer resuelve notificaciones uno a muchos ante cambios de estado, no la captura y restauración de versiones anteriores de un objeto."
+      },
+      "referencia": {
+        "archivo": "Tema_PatronesGOF_2026.pdf",
+        "paginas": "pág. 68"
+      },
+      "barajar": true
     }
   ]
 }

@@ -502,6 +502,131 @@
         "paginas": "págs. 37-38"
       },
       "barajar": true
+    },
+    {
+      "id": "t2-021",
+      "enunciado": "Al abrir un procesador de textos como Google Docs o un visor interactivo de mapas, el área de trabajo principal ocupa al menos el doble de ancho y de alto que los márgenes y contrasta con las barras laterales para centrar de inmediato la vista en la tarea. ¿Qué patrón de diseño de página implementa?",
+      "etiqueta": "Patrón Center Stage",
+      "objetivo": "Reconocer la aplicación del patrón Center Stage en aplicaciones reales de edición o consulta.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Center Stage (escenario central), que coloca la tarea más importante en el foco dominante de la pantalla.",
+        "b": "Grid of Equals (rejilla de iguales), que distribuye muchos elementos con el mismo estilo e importancia.",
+        "c": "Visual Framework (marco visual), que unifica color, tipografía y estilo de escritura entre vistas distintas.",
+        "d": "Right/Left Alignment (alineación derecha/izquierda), que acerca cada etiqueta textual a su campo de entrada."
+      },
+      "correcta": "a",
+      "explicacion": "Center Stage (escenario central) guía inmediatamente los ojos del usuario hacia el contenido o tarea más importante —como el documento en Google Docs, un editor gráfico o un mapa—, recomendando que el área central sea al menos dos veces más ancha y alta que sus márgenes y contraste con ellos.",
+      "motivos": {
+        "b": "Grid of Equals se utiliza cuando existen muchos elementos homogéneos con igual relevancia visual, no cuando una única área central domina sobre barras laterales.",
+        "c": "Visual Framework aporta coherencia global de color, fuentes y lenguaje entre páginas, sin imponer la proporción dominante del escenario central.",
+        "d": "Right/Left Alignment es un patrón específico para asociar etiquetas y controles dentro de formularios o fichas de datos."
+      },
+      "referencia": {
+        "archivo": "Sesión 2.2. Patrones de diseño IU.pdf",
+        "paginas": "págs. 27-28"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-022",
+      "enunciado": "En la página de reproducción de YouTube, el usuario puede desplegar o plegar a voluntad la caja de descripción ampliada y el bloque de estadísticas bajo el vídeo para adaptar su «espacio vital» sin abandonar la pantalla. ¿Qué patrón de pantalla dinámica se encuentra implementado ahí?",
+      "etiqueta": "Patrón Collapsible Panels",
+      "objetivo": "Identificar el patrón Collapsible Panels en ejemplos reales de interfaces web dinámicas.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Collapsible Panels (paneles colapsables), que permiten abrir y plegar bloques de contenido según convenga.",
+        "b": "Movable Panels (paneles móviles), que permiten arrastrar herramientas y recolocarlas mediante Drag & Drop.",
+        "c": "Responsive Enabling (habilitación en respuesta), que mantiene controles visibles pero inactivos hasta activarlos.",
+        "d": "Diagonal Balance (equilibrio diagonal), que dirige la lectura desde la esquina superior izquierda al botón final."
+      },
+      "correcta": "a",
+      "explicacion": "Collapsible Panels (paneles colapsables) agrupa y oculta secciones de contenido —como la descripción extendida y las estadísticas de un vídeo de YouTube— para que el usuario modifique su «espacio vital» desplegando solo lo que necesita en cada momento.",
+      "motivos": {
+        "b": "Movable Panels exige poder arrastrar y recolocar paneles en distintas posiciones de la pantalla apoyándose en la memoria espacial.",
+        "c": "Responsive Enabling habilita controles que estaban deshabilitados al marcar una opción previa, en lugar de plegar o desplegar bloques de información.",
+        "d": "Diagonal Balance organiza la colocación estática de elementos a lo largo de la diagonal de lectura, no el plegado dinámico de paneles."
+      },
+      "referencia": {
+        "archivo": "Sesión 2.2. Patrones de diseño IU.pdf",
+        "paginas": "pág. 33"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-023",
+      "enunciado": "Un escritorio web de widgets (tiempo, noticias y calendario) o un entorno de edición permite al usuario arrastrar módulos cerca de su zona de trabajo, esconder los que no usa y recordar dónde dejó cada herramienta gracias a su memoria espacial. ¿Qué patrón de interfaz dinámica aplica?",
+      "etiqueta": "Patrón Movable Panels",
+      "objetivo": "Reconocer el patrón Movable Panels y su relación con Drag & Drop y la memoria espacial.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Secciones Tituladas, que divide una página estática en bloques con encabezados bien definidos y nombrados.",
+        "b": "Responsive Disclosure (revelación en respuesta), que muestra nuevos campos paso a paso según elecciones previas.",
+        "c": "Movable Panels (paneles móviles), que emplea arrastrar y soltar para situar cada herramienta donde se trabaja.",
+        "d": "Module Tabs (pestañas de módulo), que intercambia trozos de contenido en una misma área fija por solapas."
+      },
+      "correcta": "c",
+      "explicacion": "Movable Panels (paneles móviles) permite mediante Drag & Drop acercar herramientas y contenidos a la zona de trabajo, ocultar lo innecesario y aprovechar la memoria espacial del usuario para localizar cada módulo.",
+      "motivos": {
+        "a": "Secciones Tituladas estructura información de forma fija mediante títulos claros y no ofrece reubicación interactiva de paneles.",
+        "b": "Responsive Disclosure va revelando controles dependientes de un paso anterior, no permite reorganizar paneles de herramientas por arrastre.",
+        "d": "Module Tabs oculta contenido detrás de pestañas fijas que se alternan por clic, sin permitir recolocar libremente los paneles en pantalla."
+      },
+      "referencia": {
+        "archivo": "Sesión 2.2. Patrones de diseño IU.pdf",
+        "paginas": "pág. 34"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-024",
+      "enunciado": "¿Cuál de las siguientes parejas asocia correctamente un ejemplo web real con el patrón de organización de página que implementa?",
+      "etiqueta": "Grid of Equals y Secciones Tituladas",
+      "objetivo": "Distinguir las aplicaciones prácticas reales de Grid of Equals frente a Secciones Tituladas, Accordion y Module Tabs.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Un editor de texto con el documento ocupando el centro aplica Secciones Tituladas, y un escaparate de tarjetas homogéneas con idéntica jerarquía aplica Module Tabs.",
+        "b": "Un inspector de estilos desplegable por bloques en DevTools aplica Grid of Equals, y un selector de mapa con solapas «Maps / Directions» aplica Center Stage.",
+        "c": "El panel de cuenta agrupado en Pedidos, Pagos y Ajustes (tipo Amazon) aplica Grid of Equals, y un escaparate de tarjetas deportivas iguales (tipo Nike) aplica Secciones Tituladas.",
+        "d": "Un escaparate de tarjetas deportivas homogéneas (tipo Nike) aplica Grid of Equals, y el panel de cuenta agrupado en Pedidos, Pagos y Ajustes (tipo Amazon) aplica Secciones Tituladas."
+      },
+      "correcta": "d",
+      "explicacion": "Grid of Equals se aplica para contener muchos elementos con estilo e importancia similares (como la cuadrícula de colecciones deportivas de Nike), mientras que Secciones Tituladas estructura contenido heterogéneo en bloques bien definidos y nombrados (como «Orders», «Payment» y «Settings» en la cuenta de Amazon).",
+      "motivos": {
+        "a": "El documento dominante en un editor corresponde a Center Stage, y un escaparate de tarjetas homogéneas visibles simultáneamente no es Module Tabs.",
+        "b": "El inspector de estilos de DevTools ilustra el patrón Accordion y el selector con solapas «Maps / Directions» corresponde a Module Tabs, no a Grid of Equals ni a Center Stage.",
+        "c": "Invierte exactamente ambos patrones: la rejilla de tarjetas de igual importancia es Grid of Equals y los bloques temáticos nombrados de la cuenta son Secciones Tituladas."
+      },
+      "referencia": {
+        "archivo": "Sesión 2.2. Patrones de diseño IU.pdf",
+        "paginas": "págs. 28-32"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t2-025",
+      "enunciado": "En un cuadro de diálogo de apertura de archivos o en la ficha de un artículo web, cuando el usuario ensancha la ventana o aumenta el tamaño de fuente, las columnas y bloques de texto se expanden y reajustan automáticamente para aprovechar el espacio disponible. ¿Qué patrón de interfaz flexible ilustra este comportamiento?",
+      "etiqueta": "Patrón Liquid Layout",
+      "objetivo": "Identificar el patrón Liquid Layout en ventanas de escritorio y webs que se adaptan a cambios de pantalla o tipografía.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Visual Framework (marco visual), que repite color, fuentes y estilo de redacción entre páginas del sitio.",
+        "b": "Liquid Layout (diseño líquido), que adapta la disposición a cambios de tamaño de pantalla, ventana y fuente.",
+        "c": "Accordion (acordeón), que agrupa bloques plegables para reducir la saturación vertical en barras laterales.",
+        "d": "Module Tabs (pestañas de módulo), que agrupa secciones en pestañas seleccionables dentro de una misma caja."
+      },
+      "correcta": "b",
+      "explicacion": "Liquid Layout (diseño líquido) hace la interfaz flexible ante condiciones cambiantes —tamaño de pantalla, redimensionado de ventanas y preferencias de fuente—, como se aprecia en cuadros de diálogo que añaden columnas al ensancharse o artículos web que refluyen su contenido.",
+      "motivos": {
+        "a": "Visual Framework mantiene la coherencia visual de colores, tipografía y redacción entre pantallas, sin resolver el reajuste fluido ante cambios de tamaño.",
+        "c": "Accordion sirve para desplegar o plegar secciones verticalmente a petición del usuario, no para reajustar anchos al redimensionar la ventana o la fuente.",
+        "d": "Module Tabs oculta contenido en pestañas seleccionables, pero no adapta automáticamente las dimensiones y el flujo de columnas al cambiar la ventana."
+      },
+      "referencia": {
+        "archivo": "Sesión 2.2. Patrones de diseño IU.pdf",
+        "paginas": "págs. 39-41"
+      },
+      "barajar": true
     }
   ]
 }

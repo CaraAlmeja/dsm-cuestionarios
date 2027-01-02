@@ -502,6 +502,81 @@
         "paginas": "págs. 17-18"
       },
       "barajar": true
+    },
+    {
+      "id": "t1-021",
+      "enunciado": "Antes de programar el sistema, un equipo quiere validar sobre un prototipo en papel si un usuario sabrá completar una tarea paso a paso, comprobando si sabe qué hacer antes y después, si conecta cada etiqueta con su intención y si entiende la respuesta del sistema. ¿Qué técnica corresponde aplicar?",
+      "etiqueta": "Ensayo cognitivo",
+      "objetivo": "Seleccionar el ensayo cognitivo como técnica para validar el ajuste entre el modelo mental del usuario y la interfaz en prototipos tempranos.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "El ensayo cognitivo, que revisa cada acción del prototipo para detectar desajustes entre el usuario y el diseñador.",
+        "b": "Las encuestas de diferencial semántico, que cuantifican opiniones generales entre dos polos opuestos tras el uso.",
+        "c": "El registro de sesiones en producción, que graba la interacción real de visitantes anónimos mediante analítica.",
+        "d": "Los mapas de calor digitales, que registran las zonas de mayor densidad de clics sobre una web en producción."
+      },
+      "correcta": "a",
+      "explicacion": "El ensayo cognitivo evalúa paso a paso las acciones necesarias para completar un objetivo sobre un prototipo (incluso en papel), comprobando si el usuario sabe qué hacer antes y después, si conecta la descripción de la acción con lo que busca y si interpreta la respuesta del sistema; cada «no» señala un problema a corregir en la UI.",
+      "motivos": {
+        "b": "El diferencial semántico mide actitudes u opiniones globales en una encuesta, no si la persona sabe ejecutar cada paso concreto de una tarea.",
+        "c": "La grabación de sesiones observa el comportamiento en un producto digital en uso, en lugar de validar un prototipo temprano en papel.",
+        "d": "Los mapas de calor forman parte de la analítica digital sobre interfaces ya desplegadas y no inspeccionan paso a paso un prototipo en papel."
+      },
+      "referencia": {
+        "archivo": "2requerimientos.pdf",
+        "paginas": "pág. 22"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-022",
+      "enunciado": "Al evaluar empíricamente el nuevo flujo de matrícula universitaria, el equipo necesita cuantificar por separado qué porcentaje de estudiantes completa la inscripción sin asistencia externa y cuánto tiempo invierten en lograrlo. ¿Qué par de métricas de éxito en UX cubre exactamente ambas medidas?",
+      "etiqueta": "Métricas de éxito en UX",
+      "objetivo": "Aplicar TSR (Task Success Rate) y Time on Task para cuantificar eficacia y eficiencia temporal en pruebas UX.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "User Personas para el porcentaje de éxito en tareas y SUS (System Usability Scale) para el tiempo invertido.",
+        "b": "SUS (System Usability Scale) para el porcentaje de éxito en tareas y Empathy Map para el tiempo invertido.",
+        "c": "TSR (Task Success Rate) para el porcentaje de completitud sin ayuda y Time on Task para el tiempo invertido.",
+        "d": "Time on Task para el porcentaje de completitud sin ayuda y TSR (Task Success Rate) para el esfuerzo temporal."
+      },
+      "correcta": "c",
+      "explicacion": "Dentro de las métricas de éxito en UX, TSR (Task Success Rate) mide el porcentaje de personas que completan una tarea crítica sin ayuda externa, mientras que Time on Task cuantifica el tiempo y esfuerzo empleados hasta alcanzar el objetivo.",
+      "motivos": {
+        "a": "Las User Personas sintetizan perfiles de usuario en la fase de investigación y SUS evalúa la usabilidad global percibida, no el tiempo exacto de ejecución.",
+        "b": "SUS es un cuestionario estandarizado de 10 ítems que produce una puntuación global sobre 100, y el Empathy Map es una herramienta cualitativa de perfiles previa al diseño.",
+        "d": "Invierte las definiciones de ambas métricas: TSR corresponde a la tasa porcentual de éxito y Time on Task mide la duración de la tarea."
+      },
+      "referencia": {
+        "archivo": "Sesion 1.2.Human_Centered_UX_Requirements_(2).pdf",
+        "paginas": "pág. 14"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t1-023",
+      "enunciado": "Al reescribir un caso de uso clásico de «Acción del usuario / Respuesta del sistema» en formato centrado en el usuario con «Propósito del usuario / Responsabilidad del sistema», ¿qué ventaja principal obtiene el diseñador de la interfaz?",
+      "etiqueta": "Casos de uso centrados en el usuario",
+      "objetivo": "Analizar por qué los casos de uso desde el punto de vista del usuario amplían la libertad de diseño y revelan la jerarquía de tareas.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Fija desde el principio cada pulsación de tecla y pantalla exacta para que el diseñador no deba decidir el flujo visual.",
+        "b": "Aporta mayor libertad de diseño al describir la tarea sin atarla a controles concretos y muestra el árbol objetivo-tareas-acciones.",
+        "c": "Sustituye el estudio de usuarios por la estructura de tablas maestras de la base de datos utilizada por el programador.",
+        "d": "Elimina la necesidad de especificar qué responsabilidades asume el sistema, limitándose a enumerar deseos del cliente."
+      },
+      "correcta": "b",
+      "explicacion": "Reescribir los casos de uso desde el punto de vista del usuario (Propósito del usuario y Responsabilidad del sistema) evita la visión cercana a la base de datos y a clics específicos del caso clásico, haciendo visible el árbol objetivo-tareas-acciones y dando libertad al diseñador para proponer mejores interfaces.",
+      "motivos": {
+        "a": "Detallar cada pulsación y tecla concreta corresponde precisamente al caso de uso clásico centrado en el sistema, que restringe la libertad de diseño.",
+        "c": "Partir de pantallas de tablas maestras y de la visión de base de datos es el anti-patrón centrado en el programador que este enfoque busca abandonar.",
+        "d": "El formato centrado en el usuario mantiene explícitamente la columna «Responsabilidad del sistema» junto al «Propósito del usuario»."
+      },
+      "referencia": {
+        "archivo": "2requerimientos.pdf",
+        "paginas": "págs. 19-21"
+      },
+      "barajar": true
     }
   ]
 }

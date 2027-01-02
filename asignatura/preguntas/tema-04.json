@@ -502,6 +502,256 @@
         "paginas": "págs. 42-43, 53"
       },
       "barajar": true
+    },
+    {
+      "id": "t4-021",
+      "enunciado": "En la tienda Petstore implementada con MVC, el equipo sustituye el DataGrid de productos por tarjetas con fotografía sin cambiar las reglas de negocio ni los datos devueltos por el Modelo. Según el diagrama de dependencias de MVC, ¿qué partes deberían modificarse?",
+      "etiqueta": "Dependencias en MVC",
+      "objetivo": "Aplicar la dirección de dependencias entre Vista, Controlador y Modelo en MVC ante un cambio visual.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Las tres piezas en paralelo, porque en MVC existen dependencias bidireccionales entre Modelo, Vista y Controlador.",
+        "b": "La Vista y quizá el Controlador, sin tocar el Modelo porque ninguna flecha de dependencia sale del Modelo.",
+        "c": "Únicamente el Controlador, porque la Vista permanece intacta al delegar el marcado HTML dentro del Modelo.",
+        "d": "Únicamente el Modelo, porque en MVC el Modelo decide qué controles visuales enlazan los datos en pantalla."
+      },
+      "correcta": "b",
+      "explicacion": "En MVC tanto la Vista como el Controlador dependen del Modelo, pero ninguna flecha sale del Modelo. Por ello, cambiar la presentación (de DataGrid a tarjetas con foto) afecta a la Vista y, en su caso, al Controlador, manteniendo intacto el Modelo.",
+      "motivos": {
+        "a": "El acoplamiento no es bidireccional hacia el Modelo: la clave del patrón es precisamente que el Modelo no depende ni de la Vista ni del Controlador.",
+        "c": "Sustituir un DataGrid por tarjetas cambia el marcado de la Vista (.aspx), y el Modelo nunca genera ni contiene HTML.",
+        "d": "El Modelo encapsula datos y reglas de negocio y desconoce por completo qué controles visuales pinta la interfaz."
+      },
+      "referencia": {
+        "archivo": "Patrones_de_IU_mejorada.pdf",
+        "paginas": "págs. 13, 21"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-022",
+      "enunciado": "Al revisar una aplicación WebForms que pretende seguir MVC, se detectan reglas de cálculo de descuentos escritas dentro del code-behind `.aspx.cs` y un método del Modelo que consulta el objeto `Request` devolviendo marcado HTML. ¿Qué dos errores frecuentes de MVC se han cometido?",
+      "etiqueta": "Errores frecuentes en MVC",
+      "objetivo": "Identificar los errores frecuentes de diseño en MVC (controlador gordo, SQL en página y modelo acoplado a la IU).",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "Exceso de clases ensambladoras y falta de `Front Controller`; conviene abrir conexiones SQL desde el code-behind.",
+        "b": "Uso indebido de `IVista` y sobreuso de `ViewState`; conviene trasladar el cálculo de descuentos al archivo `.aspx`.",
+        "c": "Controlador «gordo» y Modelo que conoce la IU; las reglas van al Modelo (CEN/CP) y este solo debe devolver DTOs.",
+        "d": "Olvido de `!IsPostBack` y falta de `MasterType`; las reglas deben quedarse en `.aspx.cs` y el Modelo emitir HTML."
+      },
+      "correcta": "c",
+      "explicacion": "Colocar reglas de negocio (descuentos, stock o validaciones de dominio) en el code-behind constituye el error de controlador «gordo» (deben moverse al Modelo), mientras que leer `Request` o devolver HTML desde el Modelo acopla el Modelo a la IU en lugar de devolver DTOs sencillos.",
+      "motivos": {
+        "a": "Abrir conexiones y lanzar SQL desde el code-behind es precisamente otro de los errores frecuentes de MVC que el patrón busca erradicar.",
+        "b": "Trasladar cálculos de descuentos al marcado `.aspx` empeoraría aún más la mezcla de presentación y lógica de negocio.",
+        "d": "Ni el problema descrito se debe a omitir `!IsPostBack` ni es correcto mantener reglas de negocio en `.aspx.cs` o devolver HTML desde el Modelo."
+      },
+      "referencia": {
+        "archivo": "Patrones_de_IU_mejorada.pdf",
+        "paginas": "págs. 18-19"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-023",
+      "enunciado": "En ASP.NET WebForms, MVC deja Vista (`.aspx`) y Controlador (`.aspx.cs`) en una relación 1 a 1 y con el Controlador ligado a los controles de servidor. ¿Qué dos patrones de interfaz de la Parte 1 surgen directamente para resolver respectivamente el código repetido y la falta de testabilidad y reutilización del controlador?",
+      "etiqueta": "Limitaciones de MVC 1:1",
+      "objetivo": "Relacionar los inconvenientes de la relación 1 a 1 de MVC en WebForms con Master Template y MVP.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "MVP centraliza cabecera, menú y pie comunes y Transfer Object Assembler sustituye el code-behind por eventos.",
+        "b": "Master Template elimina el código repetido entre páginas y MVP hace reutilizable y testeable la lógica de pantalla.",
+        "c": "Master Template desacopla la Vista del Modelo y MVC en WebForms ya permite probar el code-behind sin servidor.",
+        "d": "Transfer Object Assembler elimina cabeceras repetidas y Master Template aísla el controlador con una interfaz mock."
+      },
+      "correcta": "b",
+      "explicacion": "La valoración de MVC en WebForms muestra que la relación 1 a 1 genera código repetido (lo que lleva a Master Template para factorizar lo común) y que el Controlador depende de la tecnología y no se reutiliza ni testea aislado (lo que lleva a MVP).",
+      "motivos": {
+        "a": "Invierte las responsabilidades: cabecera, menú y pie comunes pertenecen a Master Template, mientras que MVP saca la lógica de pantalla a un Presenter testeable.",
+        "c": "Desacoplar completamente Vista y Modelo mediante `IVista` es propio de MVP, y en WebForms el code-behind de MVC depende de `Page` y no se prueba fácilmente sin servidor.",
+        "d": "Transfer Object Assembler resuelve mostrar datos agregados de varias entidades en una llamada, y el aislamiento con interfaz mock pertenece a MVP, no a Master Template."
+      },
+      "referencia": {
+        "archivo": "Patrones_de_IU_mejorada.pdf",
+        "paginas": "págs. 20, 23, 36"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-024",
+      "enunciado": "En una aplicación ASP.NET WebForms estructurada con Master Template, cuando se sirve una página de contenido como `Productos.aspx`, ¿cuántos controladores intervienen normalmente y qué control de la página maestra marca el hueco del contenido específico?",
+      "etiqueta": "Master Template: controladores y hueco",
+      "objetivo": "Identificar los dos controladores activos en Master Template, el control ContentPlaceHolder y el inconveniente de comunicación.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "Tres controladores (maestra, contenido y navegador) comunicados automáticamente sin necesidad de sesión ni `MasterType`.",
+        "b": "Un único controlador central para todas las vistas de la web sin code-behind en las páginas y `<asp:Content>`.",
+        "c": "Un solo controlador ubicado en `Productos.aspx.cs`, ya que la página maestra solo contiene HTML estático y `<asp:Panel>`.",
+        "d": "Dos controladores (el de la página maestra para tareas comunes y el de la página de contenido) y `<asp:ContentPlaceHolder>`."
+      },
+      "correcta": "d",
+      "explicacion": "La página maestra aplica MVC a la parte común (`.master` + `.master.cs`) y declara el hueco mediante `<asp:ContentPlaceHolder>`, mientras cada página de contenido mantiene además su propio controlador (`.aspx.cs`); así intervienen dos controladores por página.",
+      "motivos": {
+        "a": "No intervienen tres controladores; además, uno de los inconvenientes explícitos de Master Template es precisamente la comunicación entre master y páginas (resuelta con `MasterType`, propiedades, sesión o query string).",
+        "b": "Un único controlador central para todas las peticiones corresponde a Front Controller, y `<asp:Content>` va en la página de contenido para rellenar el hueco, no para declararlo en la master.",
+        "c": "La página maestra sí tiene su propio controlador (`.master.cs`) para ejecutar lógica común como identificar al usuario conectado, y el hueco no se declara con `<asp:Panel>`."
+      },
+      "referencia": {
+        "archivo": "Patrones_de_IU_mejorada.pdf",
+        "paginas": "págs. 26-34"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-025",
+      "enunciado": "Al comparar MVC, MVP y MVVM en el diseño de interfaces, ¿qué afirmación describe correctamente el funcionamiento de MVP en ASP.NET WebForms frente a los otros dos patrones?",
+      "etiqueta": "Comparativa MVC, MVP y MVVM",
+      "objetivo": "Distinguir con precisión el rol del code-behind, la relación con el Modelo y la actualización de la Vista en MVC, MVP y MVVM.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "El `.aspx` y su code-behind forman la Vista implementando `IVista`, la Vista no conoce al Modelo y solo el Presenter habla con ambos.",
+        "b": "La Vista consulta al Modelo mediante data binding automático bidireccional, por lo que no hace falta definir ninguna interfaz `IVista`.",
+        "c": "El code-behind `.aspx.cs` actúa como Presenter heredando de `Page`, mientras el archivo `.aspx` consulta directamente al Modelo.",
+        "d": "Tanto la Vista como el Presenter invocan al Modelo en paralelo, y el Presenter manipula directamente los controles `DropDownList`."
+      },
+      "correcta": "a",
+      "explicacion": "En MVP sobre WebForms, tanto el `.aspx` como su code-behind forman parte de la Vista e implementan `IVista`. A diferencia de MVC, la Vista nunca conoce al Modelo: el Presenter es el único intermediario que habla con el Modelo y actualiza la Vista a través de `IVista`.",
+      "motivos": {
+        "b": "La actualización mediante data binding automático sin `IVista` corresponde a MVVM (WPF/MAUI/Angular/Vue), no a MVP.",
+        "c": "Es el error clásico de examen sobre MVP: el code-behind pertenece a la Vista (no es el Presenter), y en MVP la Vista no consulta directamente al Modelo.",
+        "d": "En MVP solo el Presenter se comunica con el Modelo y nunca referencia controles concretos como `DropDownList` para seguir siendo reutilizable y testeable."
+      },
+      "referencia": {
+        "archivo": "Patrones_de_IU_mejorada.pdf",
+        "paginas": "págs. 37-41, 46-47"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-026",
+      "enunciado": "En `TiendaAnimales.Web`, una acción `POST` de `PedidoController` debe validar que un pedido no esté ya enviado, descontar el stock de todos sus artículos y marcarlo como enviado de forma atómica. ¿Qué responsabilidad corresponde al controlador MVC en esta operación?",
+      "etiqueta": "Controller, Service y UseCase en MVC",
+      "objetivo": "Aplicar la separación entre controlador MVC, servicio de entidad y caso de uso transaccional en ASP.NET Core MVC.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "Crear un `UnitOfWork` con la factoría y delegar la ejecución completa en `PedidoUseCase.EnviarPedidoAsync`, sin reglas en la acción.",
+        "b": "Recorrer las líneas de pedido dentro de la acción `POST` para restar el stock artículo por artículo antes de llamar a `RedirectToAction`.",
+        "c": "Utilizar únicamente el `ArticuloService` Scoped inyectado en una acción `[HttpGet]` para descontar existencias sin abrir transacción.",
+        "d": "Validar en la vista Razor mediante JavaScript si el stock es suficiente y enviar el nuevo estado del pedido directamente en la URL."
+      },
+      "correcta": "a",
+      "explicacion": "En ASP.NET Core MVC el controlador coordina pero no decide reglas de negocio: en `PedidoController.Manual.cs`, la acción `POST` crea el `UnitOfWork` mediante `_useCaseUnitOfWorkFactory.Create()` e instancia `PedidoUseCase` para delegar en `EnviarPedidoAsync`, donde residen las reglas y la transacción.",
+      "motivos": {
+        "b": "Meter el bucle de validación y descuento de stock en la acción del controlador duplica lógica de negocio en la capa web e impide reutilizarla.",
+        "c": "Las operaciones que modifican datos deben ir por `POST` con transacción, y una orquestación sobre varias entidades pertenece a un `UseCase`, no a una lectura `GET` sin transacción.",
+        "d": "La validación en cliente nunca sustituye a las reglas del dominio en el servidor, y alterar estado enviando parámetros por la URL vulnera las reglas básicas de HTTP y seguridad."
+      },
+      "referencia": {
+        "archivo": "ASP_NET_Core_MVC_TiendaAnimales_v2 (2).pptx",
+        "paginas": "diaps. 21, 34, 66"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-027",
+      "enunciado": "En `TiendaAnimales.Web` (ASP.NET Core MVC), cuando el navegador solicita `GET /Articulo/Details/5` sin ficheros `.aspx` ni code-behind, ¿cuál es la secuencia correcta que recorre la petición hasta generar la respuesta HTML?",
+      "etiqueta": "Ciclo de petición en ASP.NET Core MVC",
+      "objetivo": "Ordenar correctamente el flujo completo de una petición HTTP en ASP.NET Core MVC sin code-behind.",
+      "nivel": "Comprensión",
+      "opciones": {
+        "a": "`ArticuloController.Details(5)` devuelve primero `Details.cshtml`, que ejecuta el routing y llama a `ArticuloAssembler` para leer directamente la base de datos.",
+        "b": "Routing entrega la petición directamente a `Details.cshtml`, que consulta a `ArticuloService` y devuelve los datos al controlador para pintar el HTML.",
+        "c": "El archivo code-behind `Details.aspx.cs` intercepta la URL, invoca el repositorio del ORM y pasa la entidad `Articulo` sin transformar al navegador.",
+        "d": "Routing extrae controlador, acción e id → `ArticuloController.Details(5)` llama a `ArticuloService` → el assembler crea el ViewModel → `Views/Articulo/Details.cshtml` genera el HTML."
+      },
+      "correcta": "d",
+      "explicacion": "En ASP.NET Core MVC desaparece la pareja `.aspx`/`.aspx.cs`: el Front Controller (pipeline y routing) extrae controlador, acción e `id` de la URL, despacha `ArticuloController.Details(5)` para consultar `ArticuloService`, el assembler convierte la entidad en ViewModel y la vista `Views/Articulo/Details.cshtml` genera el HTML.",
+      "motivos": {
+        "a": "El routing ocurre antes de entrar en el controlador, y el assembler solo transforma la entidad en ViewModel sin acceder por su cuenta a la base de datos desde la vista.",
+        "b": "La vista Razor nunca recibe la petición directamente del routing ni llama a la lógica de negocio; es el controlador quien invoca al servicio y elige la vista con `return View()`.",
+        "c": "En ASP.NET Core MVC no existe la pareja `.aspx`/`.aspx.cs` con code-behind ni se pasa la entidad de dominio directamente al navegador."
+      },
+      "referencia": {
+        "archivo": "ASP_NET_Core_MVC_TiendaAnimales_v2 (2).pptx",
+        "paginas": "diaps. 10-11, 18"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-028",
+      "enunciado": "En el patrón Model View Presenter (MVP) aplicado a una página WebForms como `ContenidoInicio.aspx`, ¿qué secuencia describe correctamente qué ocurre al cargar la página por primera vez?",
+      "etiqueta": "Ciclo de carga en MVP",
+      "objetivo": "Secuenciar el flujo de colaboración entre Vista, Presenter, Modelo e IVista durante la carga inicial en MVP.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "El Modelo detecta la carga de la página → actualiza `IVista` mediante data binding automático → la Vista invoca `IniciarVista()` en el Presenter para validar el HTML.",
+        "b": "La Vista ejecuta `Page_Load` y consulta directamente al Modelo → recibe los DTOs → crea el Presenter para que enlace el `DropDownList` → el Presenter pinta el `.aspx`.",
+        "c": "La Vista ejecuta `Page_Load` y crea el Presenter pasándose a sí misma → el Presenter pide DTOs al Modelo → asigna `vista.Categorias` vía `IVista` → el setter de la Vista enlaza el combo.",
+        "d": "El Presenter intercepta la petición HTTP antes de `Page_Load` → crea la página `.aspx` → lee las categorías desde el `DropDownList` → las guarda en el Modelo."
+      },
+      "correcta": "c",
+      "explicacion": "Al cargar una página MVP en WebForms: 1) ASP.NET crea la Vista y ejecuta `Page_Load`; 2) la Vista crea el Presenter pasándose a sí misma (`this`) y llama a `IniciarVista()`; 3) el Presenter consulta al Modelo y recibe DTOs; 4) el Presenter asigna `vista.Categorias` a través de `IVista`; y 5) el setter de la Vista enlaza el `DropDownList` y pinta.",
+      "motivos": {
+        "a": "El Modelo desconoce la interfaz y no detecta cargas de página, y el data binding automático corresponde a MVVM, no a MVP.",
+        "b": "En MVP la Vista nunca consulta directamente al Modelo, y el Presenter no manipula controles concretos como `DropDownList` ni pinta el marcado `.aspx`.",
+        "d": "En WebForms es ASP.NET quien instancia la página y ejecuta `Page_Load` primero; además el Presenter no lee controles de servidor para inicializar el Modelo."
+      },
+      "referencia": {
+        "archivo": "Patrones_de_IU_mejorada.pdf",
+        "paginas": "págs. 41-42"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-029",
+      "enunciado": "En `TiendaAnimales.Web`, al trabajar con un assembler de ida y vuelta como `LineaPedidoAssembler` durante una petición web frente a invocar `PedidoUseCase`, ¿qué afirmación distingue correctamente ambos mecanismos?",
+      "etiqueta": "Assembler de ida y vuelta vs. UseCase",
+      "objetivo": "Diferenciar las responsabilidades de un Assembler (ToViewModel con sesión viva y ApplyToEntity seguro) frente a un UseCase transaccional.",
+      "nivel": "Análisis",
+      "opciones": {
+        "a": "`ToViewModel` aplana relaciones leyendo navegaciones con la sesión Scoped viva y `ApplyToEntity` actualiza campos validados sin copiar `Id` ni rutas, mientras `UseCase` orquesta reglas y transacciones.",
+        "b": "`LineaPedidoAssembler` orquesta los cambios sobre varias entidades con `CommitAsync` y `RollbackAsync`, mientras `PedidoUseCase` solo convierte entidades en `ViewModel` planos.",
+        "c": "`ToViewModel` abre y confirma una transacción explícita para leer `PedidoLabel`, y `ApplyToEntity` copia el `Id` y las rutas del formulario delegando el mapeo al `UseCase`.",
+        "d": "`ToViewModel` se ejecuta después de cerrar la sesión Scoped para impedir la carga perezosa, y `ApplyToEntity` sustituye al `UseCase` al descontar stock y validar estados."
+      },
+      "correcta": "a",
+      "explicacion": "En una consulta GET la sesión Scoped sigue abierta toda la petición, permitiendo que `LineaPedidoAssembler.ToViewModel` aplane relaciones (`entity.Articulo?.Nombre`) mediante carga perezosa; en sentido inverso, `ApplyToEntity` vuelca solo datos validados sin copiar nunca `Id` ni rutas de ficheros desde el cliente. En cambio, un `UseCase` (en Application) orquesta reglas de negocio y la transacción completa.",
+      "motivos": {
+        "b": "Invierte las responsabilidades: el control transaccional (`CommitAsync`/`RollbackAsync`) y la orquestación corresponden al `UseCase`, mientras que el assembler convierte entre entidad y `ViewModel`.",
+        "c": "Las consultas GET no requieren transacción explícita, y `ApplyToEntity` prohíbe expresamente copiar `Id` o rutas de ficheros procedentes del cliente.",
+        "d": "Cerrar la sesión antes de ejecutar `ToViewModel` provocaría fallos de carga perezosa al leer relaciones, y el assembler nunca ejecuta reglas de negocio como descontar stock."
+      },
+      "referencia": {
+        "archivo": "ASP_NET_Core_MVC_TiendaAnimales_v2 (2).pptx",
+        "paginas": "diaps. 30-31, 34"
+      },
+      "barajar": true
+    },
+    {
+      "id": "t4-030",
+      "enunciado": "En el formulario `Create.cshtml` de `Articulo`, un desarrollador incluye `<input asp-for=\"ImagenUpload\" type=\"file\" accept=\".png,.jpg\" />`, pero olvida el atributo `enctype=\"multipart/form-data\"` en la etiqueta `<form>`. ¿Qué ocurre al enviar una imagen y qué alcance tiene el atributo `accept`?",
+      "etiqueta": "Subida de archivos y multipart/form-data",
+      "objetivo": "Diagnosticar el efecto de omitir enctype=\"multipart/form-data\" en formularios con archivos y el alcance de la validación cliente frente al servidor.",
+      "nivel": "Aplicación",
+      "opciones": {
+        "a": "ASP.NET Core añade automáticamente `multipart/form-data` al detectar `IFormFile`, y `accept` impide cualquier envío manipulado sin necesitar `IWebFileStorage.ValidateAsync`.",
+        "b": "`ImagenUpload` llega `null` al controlador porque el navegador no envía el fichero, y `accept` solo filtra el selector local sin sustituir la validación del servidor.",
+        "c": "El fichero se envía codificado dentro de la URL del `POST`, y el atributo `accept` garantiza de forma segura que solo entren bytes válidos de PNG o JPEG.",
+        "d": "El navegador envía únicamente la ruta local del archivo en `Imagen`, y el atributo `accept` reemplaza la comprobación de tamaño máximo fijada en `appsettings.Haria.json`."
+      },
+      "correcta": "b",
+      "explicacion": "Sin `enctype=\"multipart/form-data\"` en el formulario, el navegador no transmite el contenido del archivo y la propiedad `IFormFile? ImagenUpload` llega `null` al controlador. Además, `accept` únicamente filtra el cuadro de selección del navegador; el servidor vuelve a comprobar tamaño, extensión, `Content-Type` y bytes iniciales mediante `IWebFileStorage.ValidateAsync`.",
+      "motivos": {
+        "a": "El atributo `enctype=\"multipart/form-data\"` debe declararse explícitamente en el `<form>` HTML, y la validación en el servidor (`ValidateAsync`) sigue siendo imprescindible.",
+        "c": "Un formulario `POST` sin `multipart/form-data` no codifica el binario en la URL, y `accept` nunca garantiza en servidor que los bytes iniciales correspondan a PNG o JPEG.",
+        "d": "La propiedad `Imagen` lleva `[BindNever]` (el formulario no puede fijarla) y `accept` no controla el tamaño máximo (`MaxBytes`) ni valida el archivo en servidor."
+      },
+      "referencia": {
+        "archivo": "ASP_NET_Core_MVC_TiendaAnimales_v2 (2).pptx",
+        "paginas": "diaps. 46-47, 51"
+      },
+      "barajar": true
     }
   ]
 }
