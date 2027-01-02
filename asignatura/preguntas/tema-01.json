@@ -5,7 +5,7 @@
   "preguntas": [
     {
       "id": "t1-001",
-      "enunciado": "En el ámbito de la interacción persona-ordenador (HCI), ¿por qué se afirma que diseñar una interfaz de usuario va más allá de crear una pantalla o GUI?",
+      "enunciado": "¿Por qué diseñar la interacción entre una persona y un ordenador implica más que dibujar la pantalla?",
       "etiqueta": "Fundamentos de HCI",
       "objetivo": "Comprender el alcance de una interfaz de usuario como sistema de acción completo en HCI más allá de la pantalla gráfica.",
       "nivel": "Comprensión",
@@ -30,18 +30,18 @@
     },
     {
       "id": "t1-002",
-      "enunciado": "Tras pulsar «Confirmar pago» en una aplicación, la pantalla queda congelada sin ningún indicador visual y el usuario pulsa tres veces por miedo a que no haya funcionado, provocando frustración. Según el diagnóstico UX, ¿qué dimensión explica principalmente la confusión inicial al no saber qué ocurre en ese instante?",
+      "enunciado": "Al pulsar «Confirmar pago» no aparece ningún aviso. El usuario vuelve a pulsar porque no sabe si se está procesando el pago. ¿Qué dimensión de la interacción falla en ese momento?",
       "etiqueta": "Diagnóstico UX",
       "objetivo": "Distinguir las dimensiones del diagnóstico UX (señal, estado, acción y recuperación) ante fallos que generan frustración.",
       "nivel": "Análisis",
       "opciones": {
-        "a": "La dimensión de estado, al no comunicar a la persona qué está sucediendo realmente en el sistema en ese momento.",
-        "b": "La dimensión de acción, al no indicar mediante etiquetas visibles qué campo del formulario debía rellenar antes.",
-        "c": "La dimensión de recuperación, al no ofrecer un mecanismo claro para deshacer una acción ya completada por error.",
-        "d": "La dimensión de señal, al haber mostrado un aviso previo que hizo suponer al usuario que los datos eran válidos."
+        "a": "Estado",
+        "b": "Acción",
+        "c": "Recuperación",
+        "d": "Señal"
       },
       "correcta": "a",
-      "explicacion": "En el diagnóstico UX frente a síntomas de frustración o computer rage, la dimensión de estado responde a la pregunta «¿Qué está pasando realmente ahora?». Al quedar la pantalla congelada sin retroalimentación, se eleva innecesariamente la carga del usuario.",
+      "explicacion": "La persona ya sabe qué hacer y ha pulsado el botón. Lo que le falta es saber si se ha recibido la petición. Un aviso como «Procesando el pago» le permitiría esperar sin repetir la acción.",
       "motivos": {
         "b": "La acción responde a qué espera el sistema que haga la persona a continuación, no a la falta de visibilidad del estado tras haber confirmado el pago.",
         "c": "La recuperación evalúa cómo deshacer un error ya ocurrido, no la incertidumbre inmediata sobre si el sistema está procesando o detenido.",
@@ -55,18 +55,18 @@
     },
     {
       "id": "t1-003",
-      "enunciado": "En el análisis del accidente de la central nuclear de Three Mile Island, una etiqueta de precaución tapaba un indicador crítico mientras otra señal sugería un estado seguro inexistente. ¿Qué principio de diseño UX ilustra directamente este caso?",
+      "enunciado": "En un panel de control, una etiqueta tapa un indicador crítico y otra señal hace pensar que todo está bien. ¿Qué lección de diseño ilustra el caso?",
       "etiqueta": "Seguridad y contextos críticos",
-      "objetivo": "Analizar el impacto de los fallos de interfaz en contextos críticos a partir del caso Three Mile Island.",
+      "objetivo": "Reconocer cómo un indicador engañoso puede provocar errores en una interfaz crítica.",
       "nivel": "Análisis",
       "opciones": {
-        "a": "La densidad de alertas luminosas en paneles industriales debe reducirse eliminando avisos físicos de mantenimiento.",
-        "b": "La seguridad operativa depende de automatizar por completo las válvulas para suprimir la supervisión del operador.",
-        "c": "La claridad de estados y la prevención de errores son fundamentos de ingeniería esenciales, no meros detalles visuales.",
-        "d": "La formación intensiva de los operadores compensa de forma fiable las inconsistencias de lectura en controles críticos."
+        "a": "Conviene reducir las alertas quitando los avisos de mantenimiento.",
+        "b": "La automatización debe sustituir la supervisión del panel.",
+        "c": "Los indicadores deben mostrar el estado real y prevenir errores.",
+        "d": "La formación del personal basta para compensar señales confusas."
       },
       "correcta": "c",
-      "explicacion": "El caso Three Mile Island demuestra que la información oculta y las señales equívocas producen sobrecarga cognitiva y riesgo catastrófico; por ello, el principio UX establece que la claridad de estados y la prevención de errores son fundamentos de ingeniería y no detalles estéticos.",
+      "explicacion": "Si la interfaz oculta una alerta o muestra un estado engañoso, la persona puede tomar una decisión peligrosa aunque el sistema registre el fallo. Por eso es esencial mostrar el estado real y prevenir errores.",
       "motivos": {
         "a": "El problema no era la existencia de avisos de mantenimiento en sí, sino que la etiqueta física oscurecía un indicador crítico y otro mostraba un estado falso.",
         "b": "El caso no concluye que deba suprimirse la supervisión humana, sino que la interfaz debe reflejar el estado real con claridad y prevenir errores.",
@@ -80,18 +80,18 @@
     },
     {
       "id": "t1-004",
-      "enunciado": "En una prueba de usuario sobre un portal administrativo, el 98 % de los participantes logra tramitar una solicitud sin errores, pero necesita 18 minutos y recorrer siete pantallas redundantes, calificándolo como agotador. Según la norma ISO 9241, ¿qué diagnóstico describe mejor esta interfaz?",
+      "enunciado": "El 98 % de los usuarios completa un trámite sin errores, pero tarda 18 minutos por culpa de siete pantallas redundantes y termina agotado. ¿Qué diagnóstico de usabilidad encaja?",
       "etiqueta": "Usabilidad (ISO 9241)",
       "objetivo": "Aplicar las tres dimensiones de usabilidad de la norma ISO 9241 (eficacia, eficiencia y satisfacción) a un escenario práctico.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Presenta alta satisfacción, pero deficiencias graves en eficacia y en prevención de errores durante el proceso.",
-        "b": "Presenta alta eficacia, pero deficiencias graves en eficiencia y en satisfacción dentro de ese contexto de uso.",
-        "c": "Presenta usabilidad óptima, ya que completar el objetivo con precisión garantiza la validez del diseño global.",
-        "d": "Presenta alta eficiencia, pero deficiencias graves en eficacia y en accesibilidad dentro de ese contexto de uso."
+        "a": "Baja eficacia, alta eficiencia y alta satisfacción.",
+        "b": "Alta eficacia, baja eficiencia y poca satisfacción.",
+        "c": "Alta eficacia, alta eficiencia y alta satisfacción.",
+        "d": "Baja eficacia, alta eficiencia y poca satisfacción."
       },
       "correcta": "b",
-      "explicacion": "En ISO 9241, la eficacia mide si se alcanza el objetivo con precisión y completitud (98 % sin errores), la eficiencia evalúa los recursos invertidos en tiempo y esfuerzo (18 minutos y siete pantallas redundantes) y la satisfacción refleja comodidad y aceptabilidad (percibido como agotador).",
+      "explicacion": "La eficacia mide si se consigue el objetivo. La eficiencia tiene en cuenta el esfuerzo y el tiempo. Aquí casi todos terminan, pero tardan más de lo necesario y valoran mal la experiencia.",
       "motivos": {
         "a": "Que los usuarios califiquen el trámite de agotador muestra baja satisfacción, y el 98 % sin fallos desmiente una baja eficacia.",
         "c": "La usabilidad óptima requiere la intersección de eficacia, eficiencia y satisfacción en el contexto de uso específico; la eficacia aislada no basta.",
@@ -105,15 +105,15 @@
     },
     {
       "id": "t1-005",
-      "enunciado": "Durante el rediseño de un sistema hospitalario, la dirección jurídica exige auditoría de consentimientos con capacidad para detener el lanzamiento, aunque no utilizará la aplicación a diario ni financia el presupuesto. ¿A qué grupo corresponde este perfil y cuál es su enfoque principal?",
+      "enunciado": "El departamento jurídico de un hospital puede bloquear el lanzamiento de una aplicación por incumplir requisitos. No la compra ni la usa a diario. ¿Qué papel tiene en el proyecto?",
       "etiqueta": "Actores del proyecto",
       "objetivo": "Diferenciar el papel y el enfoque prioritario de clientes, stakeholders y usuarios finales en un proyecto de interfaz.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Usuarios supuestos, centrados en definir requisitos visuales iniciales antes de consultar al equipo médico.",
-        "b": "Clientes, centrados en el retorno de inversión (ROI) y en el cumplimiento estricto de los plazos fijados.",
-        "c": "Usuarios finales, centrados en la eficacia operativa diaria, la eficiencia y la ausencia de fricción real.",
-        "d": "Stakeholders, centrados en la viabilidad técnica, legal o de negocio y con poder de influencia o bloqueo."
+        "a": "Usuarios supuestos",
+        "b": "Clientes compradores",
+        "c": "Usuarios finales",
+        "d": "Parte interesada (stakeholder)"
       },
       "correcta": "d",
       "explicacion": "Los stakeholders son actores con interés, influencia o poder de bloqueo sobre el proyecto cuyo enfoque recae en la viabilidad técnica, legal o de negocio, revelando requisitos que el sistema debe conciliar junto con los de clientes y usuarios finales.",
@@ -130,7 +130,7 @@
     },
     {
       "id": "t1-006",
-      "enunciado": "En el proceso iterativo de Human-Centered Design (ISO 13407 / 9241-210), ¿qué papel cumple la fase de prototipado dentro de la secuencia de actividades?",
+      "enunciado": "¿Para qué se construye un prototipo antes de programar la versión final en un proceso de diseño centrado en las personas?",
       "etiqueta": "Diseño Centrado en el Humano",
       "objetivo": "Identificar la naturaleza iterativa y las cuatro fases del ciclo Human-Centered Design (ISO 13407 / 9241-210).",
       "nivel": "Comprensión",
@@ -155,15 +155,15 @@
     },
     {
       "id": "t1-007",
-      "enunciado": "Un equipo multidisciplinar revisa el botón «Enviar consulta» de una aplicación móvil. Si un especialista analiza cómo gestiona el sistema la latencia de red cuando una persona pulsa el botón dos veces seguidas, ¿desde qué disciplina está abordando ese problema?",
+      "enunciado": "Una persona pulsa dos veces «Enviar» porque la red tarda en responder. ¿Qué disciplina de HCI estudia cómo debe procesar el software esas dos peticiones?",
       "etiqueta": "Enfoque multidisciplinar",
       "objetivo": "Relacionar cada disciplina implicada en el diseño de interfaces (psicología, ergonomía, ingeniería y diseño) con sus decisiones técnicas concretas.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Desde la psicología (percepción y memoria), encargada de que se reconozca el botón y se entiendan sus efectos.",
-        "b": "Desde la ingeniería (hardware/software), encargada del comportamiento técnico frente a eventos repetidos y red.",
-        "c": "Desde la ergonomía (capacidades físicas), encargada de dimensionar el tamaño del objetivo táctil para el dedo.",
-        "d": "Desde el diseño (jerarquía visual), encargado de destacar mediante color y ubicación la acción principal clave."
+        "a": "Psicología",
+        "b": "Ingeniería de software",
+        "c": "Ergonomía física",
+        "d": "Diseño visual"
       },
       "correcta": "b",
       "explicacion": "En el enfoque multidisciplinar de la UI, la ingeniería (hardware/software) aborda cuestiones técnicas como gestionar la latencia de red y las dobles pulsaciones sobre un control de envío.",
@@ -180,15 +180,15 @@
     },
     {
       "id": "t1-008",
-      "enunciado": "Antes de convocar sesiones con usuarios, un equipo pide a dos especialistas en UX que inspeccionen los prototipos tempranos a partir de criterios consolidados de usabilidad para anticipar posibles fallos. ¿Qué enfoque de evaluación están aplicando?",
+      "enunciado": "Antes de probar un prototipo con usuarios, dos especialistas lo revisan con reglas de usabilidad para anticipar dificultades. ¿Qué enfoque están aplicando?",
       "etiqueta": "Evaluación de interfaces",
       "objetivo": "Seleccionar el momento y el método de evaluación adecuados (observar, entrevistar o predecir) según el objetivo del proyecto.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Predecir, revisando la propuesta mediante principios, modelos teóricos y heurísticas de expertos.",
-        "b": "Evaluar al final, verificando una vez construido el producto si cumple los objetivos previstos.",
-        "c": "Entrevistar, recogiendo percepciones, necesidades ocultas y problemas desde la voz del usuario.",
-        "d": "Observar, comprobando directamente qué hace realmente cada persona cuando interactúa con la UI."
+        "a": "Predicción mediante heurísticas.",
+        "b": "Evaluación final del producto terminado.",
+        "c": "Entrevistas para recoger necesidades.",
+        "d": "Observación de usuarios durante la tarea."
       },
       "correcta": "a",
       "explicacion": "Entre los tres modos de evaluar (observar, entrevistar y predecir), predecir consiste en revisar el diseño sin necesidad de esperar a pruebas con usuarios finales, aplicando principios, modelos teóricos y heurísticas de expertos.",
@@ -205,15 +205,15 @@
     },
     {
       "id": "t1-009",
-      "enunciado": "Una herramienta fiscal para presentar una declaración anual la emplean profesionales que dominan la normativa, pero acceden al programa una vez al año. ¿A qué perfil de usuario corresponde este patrón y qué prioridad de diseño requiere?",
+      "enunciado": "Una asesora domina la normativa fiscal, pero solo utiliza la aplicación una vez al año. Según su frecuencia de uso, ¿qué perfil tiene y qué necesita?",
       "etiqueta": "Perfiles de usuario",
       "objetivo": "Diferenciar las necesidades de diseño de usuarios novatos, casuales y avanzados (power users).",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Supuestos, que se modelan mediante intuiciones del equipo técnico sin apoyarse en datos empíricos previos.",
-        "b": "Avanzados, que priorizan atajos de teclado complejos y aceleradores por encima de la claridad guiada inicial.",
-        "c": "Casuales, que necesitan una interfaz muy intuitiva que evite tener que recordar cómo funciona el sistema.",
-        "d": "Novatos, que carecen de conocimiento del dominio y precisan explicaciones básicas de los conceptos fiscales."
+        "a": "Usuaria supuesta. Diseñar a partir de las intuiciones del equipo.",
+        "b": "Usuaria avanzada. Dar prioridad a los atajos complejos.",
+        "c": "Usuaria casual. Hacer que pueda reconocer los pasos sin memorizarlos.",
+        "d": "Usuaria novata en fiscalidad. Explicar desde cero los conceptos fiscales."
       },
       "correcta": "c",
       "explicacion": "Los usuarios casuales realizan un uso esporádico del sistema (aunque puedan conocer el dominio), por lo que requieren interfaces muy intuitivas que no exijan recordar cómo funciona la aplicación entre una sesión y otra.",
@@ -230,15 +230,15 @@
     },
     {
       "id": "t1-010",
-      "enunciado": "Un equipo de producto quiere averiguar dónde hacen clic realmente los usuarios y en qué punto abandonan un flujo web, sin depender de lo que estos declaren en entrevistas posteriores. Según la evolución del UX Research, ¿qué técnicas de la práctica moderna responden mejor a este objetivo?",
+      "enunciado": "Queremos ver dónde pulsa la gente en una web y en qué paso abandona una compra. ¿Qué técnicas permiten analizar el comportamiento real de las visitas sin preguntar después a cada persona?",
       "etiqueta": "Investigación UX moderna",
       "objetivo": "Contrastar las técnicas tradicionales de UX Research con la práctica digital moderna orientada a capturar comportamientos.",
       "nivel": "Análisis",
       "opciones": {
-        "a": "Las encuestas en papel y los cuestionarios de respuesta abierta distribuidos al finalizar el mes.",
-        "b": "La observación indirecta presencial mediante cámaras de vídeo instaladas en una sala tradicional.",
-        "c": "La recopilación de opiniones en reuniones internas con clientes para priorizar hipótesis propias.",
-        "d": "La analítica digital mediante mapas de calor (heatmaps) y grabaciones de sesión (session replay)."
+        "a": "Encuestas y cuestionarios abiertos.",
+        "b": "Grabaciones de una sesión presencial de laboratorio.",
+        "c": "Reuniones de opinión con el equipo de producto.",
+        "d": "Mapas de calor y grabaciones de sesiones web."
       },
       "correcta": "d",
       "explicacion": "En la práctica UX moderna, la observación se digitaliza mediante analítica digital como mapas de calor (heatmaps) y grabaciones de sesión (session replay), permitiendo capturar comportamientos reales en lugar de depender únicamente de opiniones declaradas.",
@@ -255,22 +255,22 @@
     },
     {
       "id": "t1-011",
-      "enunciado": "En una auditoría de diseño inclusivo basada en WCAG 2.2, se detecta que una web móvil incluye animaciones intensas sin respetar los ajustes del sistema operativo y botones táctiles de 24×24 px difíciles de pulsar en movimiento. ¿Qué medidas corrigen exactamente estas dos carencias?",
-      "etiqueta": "Diseño inclusivo y WCAG 2.2",
-      "objetivo": "Aplicar medidas concretas de diseño inclusivo y WCAG 2.2 para accesibilidad visual, motora y neurodivergencia.",
+      "enunciado": "En una web móvil, las animaciones molestan a quienes han solicitado menos movimiento y los botones son difíciles de pulsar al caminar. ¿Qué cambios resuelven ambos problemas?",
+      "etiqueta": "Accesibilidad táctil y movimiento",
+      "objetivo": "Elegir mejoras de accesibilidad para la interacción táctil y el movimiento en pantalla.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Soportar prefers-reduced-motion para neurodivergencia y ampliar los touch targets a un mínimo de 44×44 px.",
-        "b": "Sustituir los controles táctiles por atajos de teclado avanzados y reducir las imágenes a escala de grises.",
-        "c": "Limitar la accesibilidad a discapacidades permanentes y ofrecer una versión paralela simplificada de texto.",
-        "d": "Añadir etiquetas ARIA para lectores de pantalla y garantizar una relación de contraste mínimo de 4.5:1."
+        "a": "Respetar prefers-reduced-motion y ampliar el área táctil de los botones.",
+        "b": "Añadir atajos de teclado y reducir la cantidad de colores de las imágenes.",
+        "c": "Crear una versión de texto aparte y mantener intacta la interfaz móvil.",
+        "d": "Añadir etiquetas para lectores de pantalla y aumentar el contraste del texto."
       },
       "correcta": "a",
-      "explicacion": "Según los criterios de diseño inclusivo y WCAG 2.2 presentados, la neurodivergencia requiere reducir ruido visual y respetar la preferencia del sistema prefers-reduced-motion, mientras que la accesibilidad motora exige optimizar áreas táctiles con touch targets mínimos de 44×44 px.",
+      "explicacion": "La preferencia de movimiento reducido permite limitar animaciones innecesarias. Un área táctil mayor, por ejemplo de 44 × 44 píxeles CSS, también facilita pulsar en movimiento.",
       "motivos": {
-        "b": "En una web móvil, eliminar controles táctiles por atajos de teclado no resuelve la interacción en movimiento, y la escala de grises no aborda animaciones ni precisión motora.",
-        "c": "El diseño inclusivo contempla tanto discapacidades permanentes como temporales (por ejemplo, movilidad o cansancio) buscando diseño universal en lugar de versiones segregadas.",
-        "d": "Las etiquetas ARIA y el contraste mínimo de 4.5:1 atienden la accesibilidad visual, pero no corrigen ni las animaciones intrusivas ni el tamaño táctil insuficiente."
+        "b": "Los atajos y la escala de grises no amplían la zona de pulsación ni reducen el movimiento.",
+        "c": "La versión principal conservaría las mismas barreras.",
+        "d": "El contraste y las etiquetas pueden ser útiles, pero no resuelven las dos dificultades descritas."
       },
       "referencia": {
         "archivo": "Sesion 1.2.Human_Centered_UX_Requirements_(2).pdf",
@@ -280,7 +280,7 @@
     },
     {
       "id": "t1-012",
-      "enunciado": "Un formulario de registro indica los campos erróneos cambiando el color de su borde a rojo, sin añadir texto ni iconos. ¿Qué perfil se ve directamente afectado por esa deficiencia cromática y qué exige la regla de oro UX?",
+      "enunciado": "Un formulario señala los errores solo con un borde rojo. ¿A quién puede dificultar la tarea y qué cambio permite identificar el error sin distinguir el color?",
       "etiqueta": "Daltonismo y color en UI",
       "objetivo": "Evaluar el impacto del daltonismo en interfaces y aplicar la regla de oro UX sobre el uso del color.",
       "nivel": "Evaluación",
@@ -305,7 +305,7 @@
     },
     {
       "id": "t1-013",
-      "enunciado": "Al especificar la retirada de efectivo en divisa extranjera con la plantilla de caso de uso centrada en el usuario, un alumno escribe en «Propósito del usuario»: «El sistema consulta la tabla de divisas tras pulsar el botón B2». ¿Por qué es incorrecta esta redacción y cómo debe reformularse?",
+      "enunciado": "En «Propósito del usuario» alguien escribe «El sistema consulta la tabla de divisas al pulsar B2». La persona quiere retirar dinero en otra moneda. ¿Qué problema tiene la frase y cómo se corrige?",
       "etiqueta": "Casos de uso centrados en el usuario",
       "objetivo": "Reformular casos de uso desde el punto de vista del usuario (propósito del usuario y responsabilidad del sistema) evitando el anti-patrón centrado en el sistema.",
       "nivel": "Evaluación",
@@ -330,7 +330,7 @@
     },
     {
       "id": "t1-014",
-      "enunciado": "Durante un ensayo cognitivo estructurado sobre un prototipo en papel, el equipo verifica que el usuario localiza el control y entiende su finalidad, pero responde «NO» a si logra interpretar la respuesta del sistema para saber si ha progresado. ¿Qué conclusión debe extraerse?",
+      "enunciado": "En un ensayo cognitivo, la persona encuentra el botón correcto y entiende para qué sirve. Tras pulsarlo, no sabe si ha avanzado. ¿Qué debería hacer el equipo?",
       "etiqueta": "Ensayo cognitivo",
       "objetivo": "Aplicar las cuatro preguntas críticas del ensayo cognitivo estructurado para diagnosticar problemas de usabilidad en un prototipo.",
       "nivel": "Análisis",
@@ -341,7 +341,7 @@
         "d": "El fallo corresponde a falta de formación del usuario y se resuelve añadiendo instrucciones en un manual."
       },
       "correcta": "a",
-      "explicacion": "En el ensayo cognitivo estructurado se evalúa cada acción del prototipo (incluso en papel) mediante cuatro preguntas críticas; cualquier respuesta «NO» revela un problema crítico de usabilidad que debe corregirse iterando el diseño.",
+      "explicacion": "La persona ha encontrado y entendido el control. La dificultad aparece después de usarlo. Conviene hacer visible el resultado de la acción y repetir el recorrido para comprobar la mejora.",
       "motivos": {
         "b": "El ciclo del ensayo cognitivo contempla explícitamente comenzar sobre papel y prototipos tempranos antes de pasar a código en producción.",
         "c": "No existe una regla de mayoría de tres sobre cuatro: basta una sola respuesta negativa en cualquiera de las cuatro cuestiones para señalar un defecto crítico.",
@@ -355,15 +355,15 @@
     },
     {
       "id": "t1-015",
-      "enunciado": "Tras lanzar el rediseño de una plataforma educativa, el equipo quiere contrastar empíricamente la nueva versión frente a la anterior mediante un instrumento estandarizado de 10 ítems que resuma la calidad de uso en una puntuación única sobre 100. ¿Qué métrica UX corresponde?",
+      "enunciado": "Tras rediseñar una web, queremos medir la usabilidad percibida con diez afirmaciones y obtener una puntuación sobre 100. ¿Qué instrumento elegimos?",
       "etiqueta": "Métricas de éxito en UX",
       "objetivo": "Seleccionar la métrica empírica de UX adecuada (TSR, Time on Task o SUS) según lo que se desea cuantificar.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Time on Task, que cuantifica con exactitud el tiempo y el esfuerzo invertidos en lograr un objetivo.",
-        "b": "Empathy Map, que sintetiza perfiles y necesidades empíricas antes de diseñar y prototipar la solución.",
-        "c": "SUS (System Usability Scale), que ofrece un índice cuantitativo y comparable de la usabilidad global.",
-        "d": "TSR (Task Success Rate), que mide el porcentaje de personas que completan una tarea sin ayuda externa."
+        "a": "Time on Task",
+        "b": "Mapa de empatía",
+        "c": "SUS (System Usability Scale)",
+        "d": "TSR (Task Success Rate)"
       },
       "correcta": "c",
       "explicacion": "La escala SUS (System Usability Scale) es un cuestionario estandarizado de 10 ítems que produce una puntuación cuantitativa sobre 100 para comparar de forma objetiva la usabilidad global entre versiones o sistemas.",
@@ -380,7 +380,7 @@
     },
     {
       "id": "t1-016",
-      "enunciado": "En los fundamentos del diseño de interfaces de usuario, ¿qué significa exactamente que una interfaz sea «transparente»?",
+      "enunciado": "¿Qué significa que una interfaz sea «transparente» para quien la utiliza?",
       "etiqueta": "Transparencia de la interfaz",
       "objetivo": "Comprender el criterio de transparencia como propiedad clave de un buen diseño de interfaz de usuario.",
       "nivel": "Comprensión",
@@ -405,7 +405,7 @@
     },
     {
       "id": "t1-017",
-      "enunciado": "Un sistema obliga a pulsar un botón etiquetado «Inicio» para acceder a la opción de apagado, lo que lleva a muchos usuarios a cortar la corriente directamente. ¿Qué lección de diseño ilustra este caso cotidiano?",
+      "enunciado": "Para apagar el equipo hay que abrir el menú «Inicio». Muchos usuarios no encuentran la opción y cortan la corriente. ¿Qué lección de diseño se desprende de este caso?",
       "etiqueta": "Impacto de pequeños fallos de UI",
       "objetivo": "Analizar cómo un defecto de diseño aparentemente menor y repetido se convierte en un gran problema de usabilidad.",
       "nivel": "Análisis",
@@ -430,15 +430,15 @@
     },
     {
       "id": "t1-018",
-      "enunciado": "En una encuesta de requerimientos, se solicita al usuario calificar la utilidad de una función situando su respuesta sobre un segmento graduado entre «Poco útil» y «Muy útil». ¿Qué tipo de formato se emplea y qué ventaja tiene frente a una pregunta abierta?",
+      "enunciado": "Una encuesta pide marcar un punto entre «Poco útil» y «Muy útil». ¿Qué formato se está usando y qué facilita?",
       "etiqueta": "Encuestas y escalas",
       "objetivo": "Distinguir preguntas abiertas, preguntas cerradas y diferencial semántico en el diseño de encuestas de requerimientos.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Diferencial semántico; facilita cuantificar actitudes sin el alto coste de evaluación de las respuestas libres.",
-        "b": "Observación directa; recoge la reacción inmediata del usuario en tiempo real sin pérdida alguna de información.",
-        "c": "Pregunta cerrada categórica; limita la elección a etiquetas fijas como «Sí», «No» o «No sé» sin gradación.",
-        "d": "Entrevista semiestructurada; profundiza en el porqué de cada valoración mediante preguntas abiertas secuenciales."
+        "a": "Diferencial semántico, para comparar valoraciones graduadas.",
+        "b": "Observación directa, para registrar conductas durante la tarea.",
+        "c": "Pregunta categórica, para elegir una opción sin graduación.",
+        "d": "Entrevista semiestructurada, para explorar los motivos de la respuesta."
       },
       "correcta": "a",
       "explicacion": "En el diseño de encuestas de requerimientos, evaluar un atributo entre dos polos opuestos («Poco útil» y «Muy útil») constituye un diferencial semántico, mucho más fácil de analizar que las preguntas abiertas, que resultan costosas de evaluar.",
@@ -455,7 +455,7 @@
     },
     {
       "id": "t1-019",
-      "enunciado": "Al caracterizar las tareas de un centro de coordinación de emergencias antes de diseñar su interfaz, ¿cuál de los siguientes conjuntos reúne factores propios de la caracterización de tareas relevantes para el diseño?",
+      "enunciado": "Antes de diseñar una aplicación para coordinar emergencias, ¿qué datos conviene recoger sobre las tareas que se realizan?",
       "etiqueta": "Caracterización de tareas",
       "objetivo": "Evaluar qué factores de caracterización de tareas condicionan las decisiones de diseño de una interfaz.",
       "nivel": "Análisis",
@@ -480,7 +480,7 @@
     },
     {
       "id": "t1-020",
-      "enunciado": "Durante una visita de campo para rediseñar un software de gestión existente, el analista observa post-its pegados en los monitores, manuales escritos por los propios empleados y rodeos habituales para esquivar pantallas confusas. ¿Cómo debe interpretar estos hallazgos en el análisis de tareas?",
+      "enunciado": "En una oficina hay notas pegadas a los monitores y manuales improvisados para evitar pantallas confusas. ¿Qué indican estas pistas al analizar las tareas?",
       "etiqueta": "Análisis de tareas en rediseños",
       "objetivo": "Interpretar los rodeos (workarounds), las peticiones de ayuda y los artefactos del entorno de trabajo como pistas clave para rediseñar una interfaz.",
       "nivel": "Evaluación",
@@ -505,15 +505,15 @@
     },
     {
       "id": "t1-021",
-      "enunciado": "Antes de programar el sistema, un equipo quiere validar sobre un prototipo en papel si un usuario sabrá completar una tarea paso a paso, comprobando si sabe qué hacer antes y después, si conecta cada etiqueta con su intención y si entiende la respuesta del sistema. ¿Qué técnica corresponde aplicar?",
+      "enunciado": "Con un prototipo en papel, el equipo recorre una tarea paso a paso. En cada paso se pregunta si el usuario sabrá qué hacer y si entenderá el resultado. ¿Qué técnica utiliza?",
       "etiqueta": "Ensayo cognitivo",
       "objetivo": "Seleccionar el ensayo cognitivo como técnica para validar el ajuste entre el modelo mental del usuario y la interfaz en prototipos tempranos.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "El ensayo cognitivo, que revisa cada acción del prototipo para detectar desajustes entre el usuario y el diseñador.",
-        "b": "Las encuestas de diferencial semántico, que cuantifican opiniones generales entre dos polos opuestos tras el uso.",
-        "c": "El registro de sesiones en producción, que graba la interacción real de visitantes anónimos mediante analítica.",
-        "d": "Los mapas de calor digitales, que registran las zonas de mayor densidad de clics sobre una web en producción."
+        "a": "Ensayo cognitivo",
+        "b": "Diferencial semántico",
+        "c": "Registro de sesiones en producción",
+        "d": "Mapa de calor"
       },
       "correcta": "a",
       "explicacion": "El ensayo cognitivo evalúa paso a paso las acciones necesarias para completar un objetivo sobre un prototipo (incluso en papel), comprobando si el usuario sabe qué hacer antes y después, si conecta la descripción de la acción con lo que busca y si interpreta la respuesta del sistema; cada «no» señala un problema a corregir en la UI.",
@@ -530,15 +530,15 @@
     },
     {
       "id": "t1-022",
-      "enunciado": "Al evaluar empíricamente el nuevo flujo de matrícula universitaria, el equipo necesita cuantificar por separado qué porcentaje de estudiantes completa la inscripción sin asistencia externa y cuánto tiempo invierten en lograrlo. ¿Qué par de métricas de éxito en UX cubre exactamente ambas medidas?",
+      "enunciado": "En una prueba de matrícula queremos medir qué porcentaje de alumnos termina sin ayuda y cuánto tarda. ¿Qué métricas corresponden, en ese orden?",
       "etiqueta": "Métricas de éxito en UX",
       "objetivo": "Aplicar TSR (Task Success Rate) y Time on Task para cuantificar eficacia y eficiencia temporal en pruebas UX.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "User Personas para el porcentaje de éxito en tareas y SUS (System Usability Scale) para el tiempo invertido.",
-        "b": "SUS (System Usability Scale) para el porcentaje de éxito en tareas y Empathy Map para el tiempo invertido.",
-        "c": "TSR (Task Success Rate) para el porcentaje de completitud sin ayuda y Time on Task para el tiempo invertido.",
-        "d": "Time on Task para el porcentaje de completitud sin ayuda y TSR (Task Success Rate) para el esfuerzo temporal."
+        "a": "User Personas y SUS.",
+        "b": "SUS y mapa de empatía.",
+        "c": "Task Success Rate y Time on Task.",
+        "d": "Time on Task y Task Success Rate."
       },
       "correcta": "c",
       "explicacion": "Dentro de las métricas de éxito en UX, TSR (Task Success Rate) mide el porcentaje de personas que completan una tarea crítica sin ayuda externa, mientras que Time on Task cuantifica el tiempo y esfuerzo empleados hasta alcanzar el objetivo.",
@@ -555,15 +555,15 @@
     },
     {
       "id": "t1-023",
-      "enunciado": "Al reescribir un caso de uso clásico de «Acción del usuario / Respuesta del sistema» en formato centrado en el usuario con «Propósito del usuario / Responsabilidad del sistema», ¿qué ventaja principal obtiene el diseñador de la interfaz?",
+      "enunciado": "Al describir una tarea, ¿qué se gana al escribir «qué quiere conseguir la persona» y «qué debe hacer el sistema» en lugar de fijar cada clic y cada pantalla?",
       "etiqueta": "Casos de uso centrados en el usuario",
       "objetivo": "Analizar por qué los casos de uso desde el punto de vista del usuario amplían la libertad de diseño y revelan la jerarquía de tareas.",
       "nivel": "Análisis",
       "opciones": {
-        "a": "Fija desde el principio cada pulsación de tecla y pantalla exacta para que el diseñador no deba decidir el flujo visual.",
-        "b": "Aporta mayor libertad de diseño al describir la tarea sin atarla a controles concretos y muestra el árbol objetivo-tareas-acciones.",
-        "c": "Sustituye el estudio de usuarios por la estructura de tablas maestras de la base de datos utilizada por el programador.",
-        "d": "Elimina la necesidad de especificar qué responsabilidades asume el sistema, limitándose a enumerar deseos del cliente."
+        "a": "Se puede fijar cada pantalla y cada pulsación desde el principio.",
+        "b": "Se pueden probar varias interfaces para lograr la misma meta.",
+        "c": "Se puede sustituir el análisis de tareas por el de las tablas de datos.",
+        "d": "Se puede omitir qué debe hacer el sistema para responder al usuario."
       },
       "correcta": "b",
       "explicacion": "Reescribir los casos de uso desde el punto de vista del usuario (Propósito del usuario y Responsabilidad del sistema) evita la visión cercana a la base de datos y a clics específicos del caso clásico, haciendo visible el árbol objetivo-tareas-acciones y dando libertad al diseñador para proponer mejores interfaces.",

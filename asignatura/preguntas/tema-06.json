@@ -5,18 +5,18 @@
   "preguntas": [
     {
       "id": "t6-001",
-      "enunciado": "En el diseño orientado a objetos, una clase `Factura` asume tanto obligaciones de «Conocer» como de «Hacer», y sus responsabilidades deben traducirse después a operaciones. ¿Qué afirmación describe correctamente la naturaleza de las responsabilidades en este enfoque?",
+      "enunciado": "Una factura debe conocer sus líneas y calcular el total. ¿Cómo se traducen estas responsabilidades en métodos?",
       "etiqueta": "Responsabilidades en diseño OO",
       "objetivo": "Distinguir entre responsabilidad y método, así como entre las dimensiones de Conocer y Hacer",
       "nivel": "Comprensión",
       "opciones": {
-        "a": "Cada responsabilidad identificada en el modelo de dominio debe traducirse en un único método público dentro de su clase asignada.",
-        "b": "Una responsabilidad es una obligación conceptual cuya granularidad puede requerir desde un método hasta varias clases colaboradoras.",
-        "c": "Las responsabilidades de tipo «Conocer» se limitan a devolver atributos almacenados, excluyendo cualquier valor calculado o derivado.",
-        "d": "Coordinar actividades en otros objetos e iniciar la creación de líneas de detalle corresponden a responsabilidades de tipo «Conocer»."
+        "a": "Cada responsabilidad debe corresponder a un único método público.",
+        "b": "Una responsabilidad puede requerir varios métodos o clases.",
+        "c": "Conocer datos excluye calcular valores derivados de ellos.",
+        "d": "Coordinar el trabajo de otros objetos es una forma de «conocer»."
       },
       "correcta": "b",
-      "explicacion": "Una responsabilidad es un contrato u obligación conceptual que define el rol de un objeto y no equivale uno a uno a un método: según su granularidad puede implementarse con un solo método (como crear una venta) o involucrar varias clases y docenas de métodos (como dar acceso a una base de datos relacional).",
+      "explicacion": "Una responsabilidad expresa una obligación. Una operación sencilla puede bastar para cumplirla, pero una tarea compleja puede exigir que colaboren varias clases.",
       "motivos": {
         "a": "Confunde responsabilidad con método; una responsabilidad de grano grueso suele requerir múltiples métodos y la colaboración de varias clases.",
         "c": "Las responsabilidades de «Conocer» incluyen expresamente conocer datos encapsulados, objetos relacionados y valores que se pueden derivar o calcular, como el total de una factura.",
@@ -30,15 +30,15 @@
     },
     {
       "id": "t6-002",
-      "enunciado": "En el diseño de sistemas orientados a objetos, los patrones GRASP y los principios SOLID se integran formando un puente arquitectónico. ¿Qué enunciado refleja fielmente la relación entre ambos conjuntos?",
+      "enunciado": "¿Cómo se complementan GRASP y SOLID al diseñar clases?",
       "etiqueta": "Puente arquitectónico GRASP y SOLID",
       "objetivo": "Relacionar el carácter heurístico de GRASP con las reglas concretas de SOLID",
       "nivel": "Comprensión",
       "opciones": {
-        "a": "GRASP establece reglas sintácticas de implementación en código, mientras que SOLID define heurísticas para la fase de requisitos.",
-        "b": "GRASP se reserva para arquitecturas distribuidas modernas, mientras que SOLID sustituye a sus patrones en el diseño de clases.",
-        "c": "GRASP vincula la Alta Cohesión directamente con la Inversión de Dependencias y la Indirección con la Responsabilidad Única.",
-        "d": "GRASP aporta heurísticas generales para asignar responsabilidades, mientras que SOLID fija reglas concretas alineadas con ellas."
+        "a": "GRASP fija la sintaxis del código y SOLID define los requisitos.",
+        "b": "GRASP se limita a sistemas distribuidos y SOLID lo sustituye en los demás.",
+        "c": "GRASP relaciona Alta Cohesión con DIP e Indirección con SRP.",
+        "d": "GRASP orienta el reparto de responsabilidades y SOLID aporta principios compatibles."
       },
       "correcta": "d",
       "explicacion": "En el puente arquitectónico entre ambos marcos, GRASP proporciona heurísticas fundamentales de asignación de responsabilidades aplicadas desde el inicio del diseño, mientras que SOLID aporta reglas concretas (como SRP, OCP, LSP, ISP y DIP) que se corresponden con esas heurísticas para facilitar el cambio continuo.",
@@ -54,23 +54,23 @@
       "barajar": true
     },
     {
-      "id": "t6-003",
-      "enunciado": "En una plataforma de alquiler audiovisual, un `Alquiler` contiene varias instancias de `LineaAlquiler`; cada línea conoce los días contratados y referencia a un `Equipo`, que almacena su tarifa diaria. Al aplicar el patrón GRASP Experto en información para calcular el importe total, ¿cómo debe distribuirse la responsabilidad?",
-      "etiqueta": "GRASP: Experto en información",
-      "objetivo": "Asignar responsabilidades de cálculo distribuidas a las clases que poseen la información necesaria",
+      "id": "t6-021",
+      "enunciado": "Cada línea de venta conoce el precio y la cantidad, así que calcula su subtotal. La venta conoce todas las líneas y suma los subtotales. ¿Qué patrón GRASP guía este reparto?",
+      "etiqueta": "Experto en información",
+      "objetivo": "Identificar Experto en información a partir de un caso práctico.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "`Alquiler` suma los subtotales, `LineaAlquiler` calcula cada subtotal y `Equipo` proporciona su propia tarifa diaria.",
-        "b": "`Alquiler` consulta directamente la tarifa de cada `Equipo` y multiplica por los días para centralizar todo el cálculo.",
-        "c": "`Equipo` acumula el importe total del `Alquiler` porque almacena el dato económico primario del que depende la factura.",
-        "d": "`LineaAlquiler` solicita el listado completo de líneas a `Alquiler` y calcula el total global tras recuperar las tarifas."
+        "a": "Experto en información",
+        "b": "Fabricación pura",
+        "c": "Controlador",
+        "d": "Polimorfismo"
       },
       "correcta": "a",
-      "explicacion": "Según el patrón Experto en información, cada responsabilidad se asigna a la clase que posee los datos necesarios: `Equipo` guarda la tarifa diaria, `LineaAlquiler` conoce los días y su `Equipo` para obtener el subtotal, y `Alquiler` contiene todas las líneas para sumar dichos subtotales, preservando encapsulamiento y distribución del comportamiento.",
+      "explicacion": "La responsabilidad se asigna a quien ya tiene los datos necesarios. Para sumar los subtotales, la venta no necesita conocer el precio y la cantidad de cada producto.",
       "motivos": {
-        "b": "Centralizar todo el cálculo en `Alquiler` rompe el encapsulamiento de `LineaAlquiler` y desperdicia que esta ya posee los datos necesarios para su subtotal.",
-        "c": "`Equipo` desconoce qué líneas componen un `Alquiler` concreto y cuántos días se ha contratado cada una, por lo que no es el experto para el total.",
-        "d": "Cada `LineaAlquiler` solo conoce su propio detalle; obligarla a consultar el resto de líneas acopla innecesariamente la clase y desplaza una responsabilidad que corresponde a `Alquiler`."
+        "b": "El cálculo se reparte entre objetos del negocio que ya existen. No se crea una clase técnica para hacerlo.",
+        "c": "La cuestión es quién dispone de los datos para el cálculo, no quién recibe un evento de la interfaz.",
+        "d": "No hay varias versiones de una operación que dependan del tipo de objeto."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -79,23 +79,23 @@
       "barajar": true
     },
     {
-      "id": "t6-004",
-      "enunciado": "Un equipo debe decidir qué clase `B` asumirá la responsabilidad de crear instancias de una clase `A` siguiendo el patrón GRASP Creador. ¿En cuál de los siguientes escenarios se cumple la intención principal del patrón para asignar esa creación a `B`?",
-      "etiqueta": "GRASP: Creador",
-      "objetivo": "Identificar los criterios válidos y la intención del patrón Creador para asignar instanciaciones",
-      "nivel": "Análisis",
+      "id": "t6-022",
+      "enunciado": "Un álbum guarda sus fotos y recibe los datos necesarios para crear cada una. Se decide que el propio álbum cree las fotos nuevas. ¿Qué patrón GRASP se está aplicando?",
+      "etiqueta": "Creador",
+      "objetivo": "Identificar Creador a partir de un caso práctico.",
+      "nivel": "Aplicación",
       "opciones": {
-        "a": "`B` carece de relación previa con `A`, pero concentrar allí las instanciaciones evita que otras clases dependan de constructores.",
-        "b": "`B` es la clase con menos atributos del paquete y su operación de creación exige lógica compleja con múltiples configuraciones.",
-        "c": "`B` registra instancias de `A` y dispone de los datos de inicialización necesarios, por lo que ya requiere conectarse con `A`.",
-        "d": "`B` pertenece a la capa de presentación y recibe del usuario los eventos de teclado antes de delegarlos al modelo de dominio."
+        "a": "Fabricación pura",
+        "b": "Indirección",
+        "c": "Creador",
+        "d": "Controlador"
       },
       "correcta": "c",
-      "explicacion": "La intención básica del patrón Creador es encontrar una clase que ya necesite conectarse al objeto creado, como ocurre cuando `B` contiene, agrega, registra, utiliza estrechamente a `A` o posee sus datos de inicialización, manteniendo así un bajo acoplamiento.",
+      "explicacion": "El álbum contiene las fotos, las registra y dispone de los datos para construirlas. Son razones para asignarle su creación.",
       "motivos": {
-        "a": "Asignar la creación a una clase sin relación previa introduce un acoplamiento artificial en lugar de aprovechar una conexión ya existente.",
-        "b": "El número de atributos no es criterio del patrón Creador; además, cuando la lógica de creación es muy compleja se aconseja delegarla en una factoría externa.",
-        "d": "Recibir eventos de interfaz es propio de la capa de presentación y no justifica instanciar objetos del dominio desde ella, lo que acoplaría capas."
+        "a": "El álbum ya representa un concepto del dominio. No se ha inventado una clase técnica.",
+        "b": "El álbum crea las fotos directamente, sin introducir un intermediario.",
+        "d": "Recibir eventos de la interfaz y decidir quién crea una foto son responsabilidades distintas."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -105,18 +105,18 @@
     },
     {
       "id": "t6-005",
-      "enunciado": "Al aplicar el patrón GRASP Creador con una lectura DDD en un modelo donde `Pedido` es el Aggregate Root y `LineaPedido` es un Aggregate Member, ¿qué diseño protege adecuadamente las invariantes del agregado al crear nuevas líneas?",
+      "enunciado": "Pedido es la raíz del agregado y controla qué líneas admite. ¿Cómo se evita que otra clase añada una línea sin validar sus reglas?",
       "etiqueta": "GRASP: Creador y agregados DDD",
       "objetivo": "Aplicar el patrón Creador en agregados DDD protegiendo la instanciación de entidades internas",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Delegar la creación en métodos o factorías de `Pedido` y restringir la visibilidad del constructor de `LineaPedido`.",
-        "b": "Mantener público el constructor de `LineaPedido` para que cualquier controlador externo la instancie y la inserte.",
-        "c": "Permitir que `LineaPedido` instancie y modifique su `Pedido` padre para garantizar que existan líneas válidas.",
-        "d": "Crear todas las `LineaPedido` desde la interfaz gráfica y omitir validaciones en `Pedido` para reducir acoplamiento."
+        "a": "Delegar la creación en métodos o factorías de Pedido y restringir la visibilidad del constructor de LineaPedido.",
+        "b": "Mantener público el constructor de LineaPedido para que cualquier controlador externo la instancie y la inserte.",
+        "c": "Permitir que LineaPedido instancie y modifique su Pedido padre para garantizar que existan líneas válidas.",
+        "d": "Crear todas las LineaPedido desde la interfaz gráfica y omitir validaciones en Pedido para reducir acoplamiento."
       },
       "correcta": "a",
-      "explicacion": "En la lectura DDD del patrón Creador, el Aggregate Root (`Pedido`) actúa como creador natural de sus Aggregate Members (`LineaPedido`) mediante operaciones propias o factorías que validan las invariantes, restringiendo el constructor interno (`private` o `internal`) para evitar instanciaciones libres desde el exterior.",
+      "explicacion": "En la lectura DDD del patrón Creador, el Aggregate Root (Pedido) actúa como creador natural de sus Aggregate Members (LineaPedido) mediante operaciones propias o factorías que validan las invariantes, restringiendo el constructor interno (private o internal) para evitar instanciaciones libres desde el exterior.",
       "motivos": {
         "b": "Permitir la instanciación libre de un Aggregate Member desde fuera del agregado facilita saltar las reglas de consistencia del Aggregate Root.",
         "c": "Invierte la relación de composición del agregado: la entidad interna no debe crear ni gobernar el ciclo de vida de la raíz que la contiene.",
@@ -130,22 +130,22 @@
     },
     {
       "id": "t6-006",
-      "enunciado": "Según la jerarquía de intensidad del acoplamiento entre una clase `A` y una clase `B` estudiada en el patrón GRASP Bajo Acoplamiento, ¿qué relación introduce el MAYOR grado de acoplamiento entre ambas?",
+      "enunciado": "¿Cuál de estas relaciones crea el acoplamiento más fuerte entre A y B según la escala de GRASP?",
       "etiqueta": "GRASP: Escala de acoplamiento",
       "objetivo": "Ordenar y distinguir los distintos niveles de acoplamiento estructural y de comportamiento entre clases",
       "nivel": "Análisis",
       "opciones": {
-        "a": "La clase `A` mantiene un atributo privado del tipo `B` mediante una asociación navegable.",
-        "b": "Un objeto de la clase `A` invoca directamente una operación pública definida en la clase `B`.",
-        "c": "Una operación de la clase `A` recibe un parámetro de tipo `B` y devuelve otro objeto de tipo `B`.",
-        "d": "La clase `A` hereda de forma directa o indirecta de la clase `B` como subclase suya."
+        "a": "A guarda una referencia a B en un atributo.",
+        "b": "A llama a un método público de B.",
+        "c": "A recibe y devuelve objetos de tipo B.",
+        "d": "A hereda de B directa o indirectamente."
       },
       "correcta": "d",
-      "explicacion": "En la escala de mayor a menor acoplamiento entre dos clases, la relación de herencia (`A` como subclase directa o indirecta de `B`) ocupa el nivel más fuerte, por encima de mantener un atributo de tipo `B`, invocar una operación suya o usar `B` como parámetro o valor de retorno.",
+      "explicacion": "En la escala de mayor a menor acoplamiento entre dos clases, la relación de herencia (A como subclase directa o indirecta de B) ocupa el nivel más fuerte, por encima de mantener un atributo de tipo B, invocar una operación suya o usar B como parámetro o valor de retorno.",
       "motivos": {
-        "a": "Tener un atributo de tipo `B` (asociación, agregación o composición navegable) ocupa el segundo nivel de intensidad, por debajo de la herencia.",
-        "b": "Invocar una operación de `B` genera un acoplamiento intermedio, menor que la herencia y que mantener un atributo navegable de tipo `B`.",
-        "c": "Recibir o devolver un tipo `B` en la firma de una operación se sitúa en los niveles más bajos de la escala de acoplamiento."
+        "a": "Tener un atributo de tipo B (asociación, agregación o composición navegable) ocupa el segundo nivel de intensidad, por debajo de la herencia.",
+        "b": "Invocar una operación de B genera un acoplamiento intermedio, menor que la herencia y que mantener un atributo navegable de tipo B.",
+        "c": "Recibir o devolver un tipo B en la firma de una operación se sitúa en los niveles más bajos de la escala de acoplamiento."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -154,23 +154,23 @@
       "barajar": true
     },
     {
-      "id": "t6-007",
-      "enunciado": "En un punto de venta se comparan dos diseños para registrar un cobro: en el Diseño 1, `Registro` instancia `Pago` y lo pasa como parámetro a `Venta`; en el Diseño 2, `Registro` delega en `Venta` la creación y vinculación de `Pago`. Desde el patrón GRASP Bajo Acoplamiento, ¿por qué resulta preferible el Diseño 2?",
-      "etiqueta": "GRASP: Bajo acoplamiento",
-      "objetivo": "Evaluar alternativas de asignación de responsabilidades comparando las dependencias resultantes entre clases",
-      "nivel": "Evaluación",
+      "id": "t6-023",
+      "enunciado": "Antes, la caja creaba un pago y se lo pasaba a la venta. Ahora solo le pide a la venta que cobre. ¿Qué patrón GRASP explica la ventaja de que la caja deje de depender de Pago?",
+      "etiqueta": "Bajo acoplamiento",
+      "objetivo": "Identificar Bajo acoplamiento a partir de un caso práctico.",
+      "nivel": "Aplicación",
       "opciones": {
-        "a": "Porque suprime cualquier acoplamiento entre `Venta` y `Pago`, haciendo que ambas clases operen de manera totalmente independiente.",
-        "b": "Porque evita que `Registro` deba conocer a `Venta`, transfiriendo toda la coordinación de la transacción hacia la clase `Pago`.",
-        "c": "Porque elimina el acoplamiento entre `Registro` y `Pago`, manteniendo únicamente la dependencia inevitable entre `Venta` y `Pago`.",
-        "d": "Porque obliga a pasar instancias de `Pago` como valor de retorno hacia `Registro`, que es la forma de acoplamiento más fuerte."
+        "a": "Alta cohesión",
+        "b": "Experto en información",
+        "c": "Bajo acoplamiento",
+        "d": "Polimorfismo"
       },
       "correcta": "c",
-      "explicacion": "En ambos diseños `Venta` y `Pago` deben quedar acoplados, pero en el Diseño 1 también se acopla `Registro` con `Pago` al crearlo y pasarlo como parámetro; delegar en `Venta` la creación de `Pago` elimina esa dependencia extra y reduce el acoplamiento global.",
+      "explicacion": "La caja ya conocía a la venta. Al delegarle el cobro, los cambios en Pago afectan a menos clases.",
       "motivos": {
-        "a": "El vínculo entre `Venta` y `Pago` sigue existiendo en el Diseño 2 porque `Venta` crea y mantiene la relación con `Pago`.",
-        "b": "`Registro` continúa comunicándose con `Venta` mediante `crearPago()`; lo que se elimina es su conocimiento directo de la clase `Pago`.",
-        "d": "En el Diseño 2 `Pago` no se devuelve a `Registro`, y además devolver un tipo es el grado más débil de acoplamiento, no el más fuerte."
+        "a": "La cohesión se mide por la relación entre las tareas de una clase. Aquí se compara el número de dependencias entre clases.",
+        "b": "El caso destaca la dependencia eliminada, sin especificar quién posee los datos del cobro.",
+        "d": "No se elige entre distintas implementaciones de una misma operación."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -179,23 +179,23 @@
       "barajar": true
     },
     {
-      "id": "t6-008",
-      "enunciado": "Al auditar un gestor multimedia detectas una clase `NucleoApp` con cuarenta métodos que decodifica vídeo, gestiona sesiones, imprime facturas y sincroniza copias en la nube. Según el patrón GRASP Alta Cohesión, ¿qué rasgo caracteriza a las clases que deberían reemplazarla?",
-      "etiqueta": "GRASP: Alta cohesión",
-      "objetivo": "Diagnosticar síntomas de baja cohesión y caracterizar clases altamente cohesivas",
-      "nivel": "Análisis",
+      "id": "t6-024",
+      "enunciado": "Una clase reproduce vídeos, imprime facturas y gestiona contraseñas. El equipo separa esas tareas para que cada clase agrupe funciones relacionadas. ¿Qué criterio GRASP mejora directamente?",
+      "etiqueta": "Alta cohesión",
+      "objetivo": "Identificar Alta cohesión a partir de un caso práctico.",
+      "nivel": "Aplicación",
       "opciones": {
-        "a": "Concentrar toda la funcionalidad de un módulo en una sola clase para evitar mensajes entre distintos objetos en ejecución.",
-        "b": "Agrupar pocas operaciones muy relacionadas entre sí y colaborar con otros objetos cuando una tarea resulta extensa.",
-        "c": "Reducir el número de atributos privados al mínimo aunque los métodos públicos atiendan dominios funcionales heterogéneos.",
-        "d": "Aislar cada operación individual sin colaborar con otras clases, garantizando así cero acoplamiento en todo el sistema."
+        "a": "Bajo acoplamiento",
+        "b": "Alta cohesión",
+        "c": "Creador",
+        "d": "Indirección"
       },
       "correcta": "b",
-      "explicacion": "Una clase con alta cohesión tiene un número relativamente pequeño de operaciones con funcionalidad estrechamente relacionada, no realiza trabajo excesivo por sí sola y colabora con otros objetos para repartir tareas extensas, mejorando claridad, mantenimiento y reutilización.",
+      "explicacion": "Las operaciones de cada clase pasan a tener un propósito común. Una clase pequeña también puede tener poca cohesión si mezcla tareas ajenas entre sí.",
       "motivos": {
-        "a": "Concentrar demasiada funcionalidad en una sola clase reproduce exactamente el problema de baja cohesión (el «hombre orquesta» difícil de mantener y reutilizar).",
-        "c": "Atender dominios funcionales heterogéneos mantiene la baja cohesión con independencia de cuántos atributos privados declare la clase.",
-        "d": "La alta cohesión se apoya en la colaboración entre clases especializadas; eliminar toda colaboración imposibilita estructurar tareas complejas."
+        "a": "Separar tareas no garantiza que haya menos dependencias entre las nuevas clases.",
+        "c": "No se decide quién construye un objeto.",
+        "d": "No se añade un intermediario entre dos componentes."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -204,23 +204,23 @@
       "barajar": true
     },
     {
-      "id": "t6-009",
-      "enunciado": "En una aplicación de escritorio, el formulario `VentanaReserva` instancia entidades del dominio directamente y ejecuta en sus manejadores de botones la creación de líneas y el cálculo de importes. ¿Qué problema genera este diseño y cómo lo resuelve el patrón GRASP Controlador?",
-      "etiqueta": "GRASP: Controlador",
-      "objetivo": "Desacoplar la capa de interfaz de usuario de la lógica de negocio mediante un Controlador",
+      "id": "t6-025",
+      "enunciado": "Al pulsar «Reservar», la pantalla envía la solicitud a un objeto que recibe el evento y coordina a los objetos del dominio. ¿Qué papel GRASP asume ese objeto?",
+      "etiqueta": "Controlador",
+      "objetivo": "Identificar Controlador a partir de un caso práctico.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Impide compilar las entidades del dominio de forma aislada; un Controlador sustituye por completo a las clases de negocio del modelo.",
-        "b": "Duplica los datos de entrada en memoria; un Controlador se ubica dentro de la propia vista gráfica para validar directamente el formulario.",
-        "c": "Ralentiza el redibujado de la pantalla; un Controlador elimina las secuencias de llamadas y obliga a que toda acción sea un reenvío simple.",
-        "d": "Acopla la interfaz al dominio y reduce su cohesión; un Controlador en la capa servidora recibe los eventos y delega o coordina llamadas."
+        "a": "Creador",
+        "b": "Experto en información",
+        "c": "Polimorfismo",
+        "d": "Controlador"
       },
       "correcta": "d",
-      "explicacion": "Invocar la lógica de negocio desde componentes de interfaz aumenta el acoplamiento entre capas y reduce la cohesión de la vista al mezclar presentación y negocio. El patrón Controlador interpone una clase en la capa servidora que recibe la petición de la interfaz y la reenvía o coordina mediante secuencias de llamadas hacia los objetos del dominio.",
+      "explicacion": "Es el primer objeto fuera de la interfaz que recibe la petición del usuario. Coordina el trabajo y delega las reglas en el dominio.",
       "motivos": {
-        "a": "El Controlador no sustituye a las clases de negocio del modelo; su función es recibir eventos de la interfaz y delegar el trabajo en el dominio.",
-        "b": "El Controlador reside en la capa servidora para separar responsabilidades, no incrustado dentro de los componentes de la vista gráfica.",
-        "c": "Además de reenviar peticiones en operaciones simples, el Controlador puede definir coreografías o secuencias de llamadas en operaciones complejas."
+        "a": "Crear una instancia concreta es una tarea distinta de dirigir el proceso de reserva.",
+        "b": "No se ha elegido al objeto por poseer los datos de la reserva.",
+        "c": "No se describen variantes de un método según el tipo de objeto."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -230,15 +230,15 @@
     },
     {
       "id": "t6-010",
-      "enunciado": "Al comienzo de un proyecto se adoptó un único Controlador de Fachada para atender todos los eventos del sistema, pero al crecer la aplicación ha acabado reuniendo decenas de operaciones funcionales muy distintas. Según el patrón GRASP Controlador, ¿qué ajuste de diseño conviene aplicar?",
+      "enunciado": "Un solo controlador atiende pagos, devoluciones, altas y envíos. ¿Cómo se puede recuperar la cohesión sin llevar lógica de negocio a las pantallas?",
       "etiqueta": "GRASP: Controlador de Fachada vs. Casos de uso",
       "objetivo": "Seleccionar entre Controlador de Fachada y Controladores de casos de uso ante la pérdida de cohesión",
       "nivel": "Evaluación",
       "opciones": {
-        "a": "Dividirlo en Controladores de casos de uso, cada uno enfocado a los eventos propios de un caso de uso para recuperar cohesión.",
-        "b": "Mover las operaciones menos frecuentes de vuelta a las pantallas de la interfaz gráfica para aliviar la carga del controlador.",
-        "c": "Fusionar el Controlador de Fachada con las entidades del dominio para que estas atiendan directamente las peticiones del cliente.",
-        "d": "Sustituirlo por un controlador independiente para cada botón de la interfaz, evitando coordinar varios objetos del dominio."
+        "a": "Crear un controlador por caso de uso y agrupar en él sus eventos.",
+        "b": "Repartir las operaciones poco frecuentes entre los formularios.",
+        "c": "Fusionar el controlador con las entidades que reciben los datos.",
+        "d": "Crear un controlador por botón aunque varios inicien la misma tarea."
       },
       "correcta": "a",
       "explicacion": "Cuando un Controlador de Fachada acumula demasiadas operaciones dispares y conduce a un diseño con baja cohesión, el patrón Controlador recomienda sustituirlo por Controladores de casos de uso, cada uno responsable únicamente de los eventos pertenecientes a un caso de uso.",
@@ -254,23 +254,23 @@
       "barajar": true
     },
     {
-      "id": "t6-011",
-      "enunciado": "Un subsistema `Log` emplea un bloque `switch` sobre el tipo de mensaje para escribir avisos, errores e información, y se prevé incorporar nuevos tipos de registro. Al aplicar el patrón GRASP Polimorfismo en este escenario, ¿qué decisión y cautela son adecuadas?",
-      "etiqueta": "GRASP: Polimorfismo",
-      "objetivo": "Sustituir condicionales basados en tipo por operaciones polimórficas evitando la sobreingeniería especulativa",
+      "id": "t6-026",
+      "enunciado": "Un registro usaba un switch para distinguir avisos y errores. Ahora llama a mensaje.escribir() y cada tipo de mensaje decide cómo mostrarse. ¿Qué patrón GRASP sustituye al switch?",
+      "etiqueta": "Polimorfismo",
+      "objetivo": "Identificar Polimorfismo a partir de un caso práctico.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Mantener el `switch` dentro de `Log` y crear una subclase distinta de `Log` cada vez que aparezca un formato adicional.",
-        "b": "Definir `Mensaje` con `escribir()` polimórfico en cada subtipo y evitar crear interfaces por variaciones especulativas.",
-        "c": "Introducir interfaces polimórficas para todas las clases del sistema desde el inicio, incluso sin variaciones previstas.",
-        "d": "Delegar las comprobaciones `if-then` de tipo a una clase auxiliar que consulte la clase concreta antes de escribir."
+        "a": "Controlador",
+        "b": "Polimorfismo",
+        "c": "Creador",
+        "d": "Indirección"
       },
       "correcta": "b",
-      "explicacion": "GRASP Polimorfismo resuelve las alternativas dependientes del tipo definiendo una clase abstracta o interfaz (`Mensaje`) con una operación polimórfica (`escribir()`) implementada por cada subtipo (`MensajeAviso`, `MensajeError`, `MensajeInfo`). Al mismo tiempo, conviene evaluar críticamente su uso para no crear interfaces frente a variaciones especulativas que nunca lleguen a necesitarse.",
+      "explicacion": "La misma llamada ejecuta un comportamiento distinto según el tipo real del mensaje. Se puede añadir otro tipo sin ampliar el switch.",
       "motivos": {
-        "a": "Conservar el `switch` mantiene el corolario incumplido y obliga a modificar código existente al incorporar nuevos tipos de mensaje.",
-        "c": "Crear interfaces y polimorfismo para variaciones futuras desconocidas es precisamente el riesgo de sobreingeniería advertido en el patrón.",
-        "d": "Mover los condicionales por tipo a otra clase no elimina el acoplamiento a las clases concretas ni reemplaza la lógica condicional por polimorfismo."
+        "a": "El cambio afecta a la elección del comportamiento, no a la recepción de un evento de usuario.",
+        "c": "Los mensajes ya existen cuando se llama a escribir().",
+        "d": "El registro llama al propio mensaje. No hay un tercero que traduzca la petición."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -279,23 +279,23 @@
       "barajar": true
     },
     {
-      "id": "t6-012",
-      "enunciado": "Es necesario guardar instancias de la clase de dominio `Venta` en una base de datos relacional. Aunque `Venta` posee los datos internos que deben almacenarse, el patrón GRASP Fabricación pura desaconseja asignarle directamente esa persistencia. ¿Cuál es la razón principal?",
-      "etiqueta": "GRASP: Fabricación pura",
-      "objetivo": "Justificar la creación de clases artificiales cuando aplicar Experto degrada cohesión, acoplamiento y reuso",
+      "id": "t6-027",
+      "enunciado": "Para que Venta no tenga que ejecutar consultas SQL, se inventa una clase GuardadoDeVentas. No representa nada que el negocio venda o gestione. ¿Qué patrón GRASP justifica crear esa clase técnica?",
+      "etiqueta": "Fabricación pura",
+      "objetivo": "Identificar Fabricación pura a partir de un caso práctico.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Una clase de dominio carece de acceso a sus atributos privados cuando debe coordinar una transacción.",
-        "b": "Fabricación pura exige extraer toda la lógica de negocio hacia clases técnicas ajenas al dominio real.",
-        "c": "Incluir acceso a base de datos reduce su cohesión, la acopla a la persistencia y perjudica el reuso.",
-        "d": "Las operaciones de guardado relacional deben residir en el controlador de interfaz para aislar el modelo."
+        "a": "Experto en información",
+        "b": "Creador",
+        "c": "Fabricación pura",
+        "d": "Polimorfismo"
       },
       "correcta": "c",
-      "explicacion": "Asignar la persistencia relacional a `Venta` introduciría múltiples operaciones ajenas al concepto de negocio (baja cohesión), la acoplaría a la interfaz o framework de base de datos (alto acoplamiento) e impediría reutilizar una tarea general de almacenamiento, por lo que Fabricación pura propone crear una clase como `PersistentStorage`.",
+      "explicacion": "Se crea una clase sin equivalente en el negocio para reunir las operaciones de persistencia. Venta puede centrarse en las reglas de venta.",
       "motivos": {
-        "a": "Una clase de dominio sí tiene acceso a sus propios atributos; el problema no es la visibilidad de datos sino la mezcla de responsabilidades inconexas.",
-        "b": "Fabricación pura mantiene la lógica propia del dominio en las clases conceptuales y solo crea clases artificiales cuando asignar una responsabilidad viola Alta Cohesión o Bajo Acoplamiento.",
-        "d": "Colocar operaciones de base de datos en la capa de interfaz degradaría gravemente la cohesión de la presentación y acoplaría la vista a la persistencia."
+        "a": "Aplicarlo solo porque Venta tiene los datos podría llevar a poner el SQL en la propia venta.",
+        "b": "La pregunta trata de extraer una responsabilidad técnica, no de construir ventas.",
+        "d": "No se describen varios tipos de venta con comportamientos distintos."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -305,7 +305,7 @@
     },
     {
       "id": "t6-013",
-      "enunciado": "En el contexto del patrón GRASP Fabricación pura, las clases de un sistema pueden diseñarse mediante descomposición representacional o descomposición conductual. ¿Qué diferencia esencial existe entre ambos criterios?",
+      "enunciado": "Al diseñar clases, ¿qué diferencia hay entre la descomposición representacional y la conductual?",
       "etiqueta": "Descomposición representacional vs. conductual",
       "objetivo": "Diferenciar los objetos derivados del dominio real de los objetos conductuales propios de Fabricación pura",
       "nivel": "Comprensión",
@@ -316,7 +316,7 @@
         "d": "La representacional modela conceptos del dominio real y la conductual agrupa comportamientos o servicios artificiales."
       },
       "correcta": "d",
-      "explicacion": "La descomposición representacional produce objetos que corresponden a conceptos existentes en el mundo real (como `Venta`), mientras que la descomposición conductual agrupa comportamientos o algoritmos en clases sin correlato en el dominio (como `PersistentStorage`), siendo el origen más habitual de la Fabricación pura.",
+      "explicacion": "La descomposición representacional produce objetos que corresponden a conceptos existentes en el mundo real (como Venta), mientras que la descomposición conductual agrupa comportamientos o algoritmos en clases sin correlato en el dominio (como PersistentStorage), siendo el origen más habitual de la Fabricación pura.",
       "motivos": {
         "a": "Invierte el sentido de ambos términos: las entidades centrales del dominio provienen de la descomposición representacional, no de la conductual.",
         "b": "Ninguno de los dos criterios distingue entre vistas gráficas y actores externos, sino entre conceptos del mundo real y agrupaciones de comportamiento.",
@@ -330,22 +330,22 @@
     },
     {
       "id": "t6-014",
-      "enunciado": "En un sistema comercial, la clase `Venta` necesita obtener cálculos fiscales de un servicio externo `MasterImpuestos` expuesto por REST/HTML, por lo que se intercala la clase `AdaptadorMasterImpuestos` entre ambos. ¿Qué patrón GRASP fundamenta esta decisión y qué patrones de diseño lo especializan?",
-      "etiqueta": "GRASP: Indirección",
-      "objetivo": "Aplicar el patrón Indirección mediante objetos mediadores y reconocer sus especializaciones habituales",
+      "enunciado": "Una tienda necesita consultar un servicio fiscal externo. Para evitar que Venta lo llame directamente, un tercer objeto recibe la consulta y la reenvía al servicio. ¿Qué patrón GRASP describe ese papel?",
+      "etiqueta": "Indirección",
+      "objetivo": "Reconocer el papel de un intermediario entre dos componentes.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Indirección, al intercalar un mediador para desacoplar componentes; lo especializan patrones como Adapter, Facade u Observer.",
-        "b": "Experto en información, al trasladar las reglas fiscales a un adaptador; lo especializan patrones como Singleton o Builder.",
-        "c": "Creador, al encapsular la instanciación remota del servicio fiscal; lo especializan patrones como Prototype o Abstract Factory.",
-        "d": "Controlador de Fachada, al capturar eventos de la interfaz gráfica; lo especializan patrones como Composite o Decorator."
+        "a": "Indirección",
+        "b": "Creador",
+        "c": "Controlador",
+        "d": "Experto en información"
       },
       "correcta": "a",
-      "explicacion": "El patrón GRASP Indirección evita el acoplamiento directo asignando la responsabilidad a un objeto intermedio que media entre componentes o servicios externos, como `AdaptadorMasterImpuestos`. Patrones clásicos como Adapter, Facade, Observer, State y Bridge son especializaciones de Indirección.",
+      "explicacion": "El objeto intermedio rompe la dependencia directa entre Venta y el proveedor fiscal. Un Adapter es una forma de aplicar esta idea cuando hay que traducir interfaces.",
       "motivos": {
-        "b": "El adaptador no posee las reglas fiscales ni actúa como Experto en información, sino como intermediario técnico frente a un sistema externo.",
-        "c": "La finalidad del adaptador no es decidir qué clase instancia objetos por contención o agregación, sino mediar en la comunicación para reducir acoplamiento.",
-        "d": "Aquí no se gestionan eventos procedentes de la interfaz de usuario, sino la comunicación entre una entidad de negocio y un servicio externo."
+        "b": "No se está asignando la construcción de ventas o impuestos.",
+        "c": "La consulta se produce entre componentes internos, no en la entrada de un evento de usuario.",
+        "d": "El intermediario no calcula el impuesto con datos propios. Reenvía la petición."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -354,23 +354,23 @@
       "barajar": true
     },
     {
-      "id": "t6-015",
-      "enunciado": "Un sistema multimedia integra distintos proveedores de pago y formatos de subtítulos cuyas especificaciones cambian con frecuencia. Dentro de los patrones GRASP avanzados, ¿cuál es el propósito central de aplicar Protección de Variaciones en un escenario así?",
-      "etiqueta": "GRASP: Protección de Variaciones",
-      "objetivo": "Comprender el objetivo de Protección de Variaciones frente a puntos inestables del sistema",
-      "nivel": "Comprensión",
+      "id": "t6-028",
+      "enunciado": "Los proveedores de pago cambian su API con frecuencia. La tienda define un contrato estable para que esos cambios no se propaguen al resto del sistema. ¿Qué patrón GRASP se centra en aislar ese punto de cambio?",
+      "etiqueta": "Protección de variaciones",
+      "objetivo": "Identificar Protección de variaciones a partir de un caso práctico.",
+      "nivel": "Aplicación",
       "opciones": {
-        "a": "Eliminar las dependencias externas reimplementando internamente cada servicio sujeto a modificaciones.",
-        "b": "Asignar cada comportamiento variable directamente a la clase que almacena los datos básicos del dominio.",
-        "c": "Encapsular los puntos de variación identificados para aislar al resto del sistema del impacto de sus cambios.",
-        "d": "Congelar el código de las subclases concretas impidiendo añadir nuevas implementaciones durante el ciclo de vida."
+        "a": "Alta cohesión",
+        "b": "Experto en información",
+        "c": "Protección de variaciones",
+        "d": "Creador"
       },
       "correcta": "c",
-      "explicacion": "El patrón GRASP avanzado Protección de Variaciones consiste en identificar y encapsular los puntos de variación o inestabilidad previsibles para aislar al resto del sistema de los cambios en dichas implementaciones, favoreciendo la flexibilidad y la evolución segura del software.",
+      "explicacion": "El equipo identifica qué parte puede cambiar y establece una frontera estable. Si un proveedor modifica su API, solo hay que ajustar la integración correspondiente.",
       "motivos": {
-        "a": "Proteger frente a variaciones no implica reimplementar servicios externos internamente, sino aislar la dependencia tras una frontera estable.",
-        "b": "Colocar comportamientos variables directamente en las clases básicas del dominio propagaría cualquier cambio de proveedor hacia el núcleo del negocio.",
-        "d": "El patrón busca precisamente facilitar la incorporación de nuevas implementaciones sin afectar al resto del sistema, no bloquear futuras extensiones."
+        "a": "Describe la relación entre las tareas de una clase, no cómo aislar una fuente de cambios.",
+        "b": "El criterio es la estabilidad del contrato, no quién posee los datos del pago.",
+        "d": "No se está eligiendo qué clase debe construir un pago."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -379,23 +379,23 @@
       "barajar": true
     },
     {
-      "id": "t6-016",
-      "enunciado": "Una clase `ServicioInforme` contiene los métodos `crear()` (construye el documento), `almacenar()` (persiste en base de datos) y `enviarEmail()` (envía por SMTP). Al evaluarla según el Principio de Responsabilidad Única (SRP), ¿cuál es el diagnóstico y la refactorización adecuada?",
-      "etiqueta": "SOLID: Responsabilidad Única (SRP)",
-      "objetivo": "Identificar múltiples motivos de cambio en una clase y separarlos conforme a SRP",
-      "nivel": "Análisis",
+      "id": "t6-029",
+      "enunciado": "La misma clase genera informes, los guarda y los envía por correo. Un cambio de formato, de base de datos o de proveedor de correo obliga a editarla. ¿Qué principio SOLID recomienda separar esas tareas?",
+      "etiqueta": "Responsabilidad única",
+      "objetivo": "Identificar Responsabilidad única a partir de un caso práctico.",
+      "nivel": "Aplicación",
       "opciones": {
-        "a": "Cumple SRP porque todos los métodos operan sobre la misma entidad informe, bastando con hacer privados los detalles de SMTP.",
-        "b": "Reúne tres fuentes de cambio distintas y debe dividirse en clases separadas para generación, persistencia y envío por correo.",
-        "c": "Viola SRP porque una clase admite un solo método público, por lo que cada operación auxiliar requiere una subclase aparte.",
-        "d": "Debe conservar la generación y el guardado juntos en el repositorio, separando el correo por ser un protocolo externo de red."
+        "a": "Segregación de interfaces",
+        "b": "Responsabilidad única",
+        "c": "Sustitución de Liskov",
+        "d": "Inversión de dependencias"
       },
       "correcta": "b",
-      "explicacion": "Según SRP, una clase debe tener un solo motivo de cambio porque cada responsabilidad constituye una fuente de cambio independiente. Construir el informe, almacenarlo en base de datos y enviarlo por SMTP son tres responsabilidades distintas que deben separarse en `InformeService`, `InformeRepository` y `MailerInforme`.",
+      "explicacion": "Hay tres motivos independientes para modificar la clase. Separar generación, almacenamiento y envío permite que cada parte cambie por su propia razón.",
       "motivos": {
-        "a": "Operar sobre el mismo concepto no implica tener un único motivo de cambio: alterar el esquema de base de datos o el servidor SMTP obligaría a modificar la misma clase.",
-        "c": "SRP no limita una clase a tener un único método público, sino a responder ante una sola razón de cambio con operaciones cohesionadas.",
-        "d": "La generación del contenido del informe y su persistencia en base de datos también responden a motivos de cambio distintos y no deben mezclarse en el repositorio."
+        "a": "El problema descrito son las responsabilidades de la clase. No se menciona a clientes obligados a usar una interfaz excesiva.",
+        "c": "No se ha sustituido un objeto por un subtipo con otro comportamiento.",
+        "d": "Usar abstracciones para el correo y la base de datos aún dejaría tres motivos de cambio en la clase."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -404,23 +404,23 @@
       "barajar": true
     },
     {
-      "id": "t6-017",
-      "enunciado": "La clase `CalculadoraPrecio` aplica descuentos mediante sentencias `if` que comprueban si el pedido es `BLACK_FRIDAY` o `ESTUDIANTE`, de modo que cada nueva promoción obliga a editar su código. ¿Cómo debe refactorizarse para cumplir el Principio Abierto/Cerrado (OCP)?",
-      "etiqueta": "SOLID: Abierto/Cerrado (OCP)",
-      "objetivo": "Aplicar el principio OCP para extender comportamientos mediante nuevas clases sin modificar código estable",
+      "id": "t6-030",
+      "enunciado": "Cada promoción nueva obliga a modificar la calculadora de precios. El equipo quiere añadir descuentos sin tocar el código de cálculo que ya funciona. ¿Qué principio SOLID expresa ese objetivo?",
+      "etiqueta": "Abierto/cerrado",
+      "objetivo": "Identificar Abierto/cerrado a partir de un caso práctico.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Declarar `CalculadoraPrecio` como clase final sin herencia para cerrar por completo cualquier ampliación de sus promociones.",
-        "b": "Trasladar los condicionales `if` a un método estático de `Pedido` para que la calculadora quede vacía de lógica condicional.",
-        "c": "Modificar el método `calc()` añadiendo un parámetro booleano por cada campaña activa para evitar crear nuevas clases.",
-        "d": "Definir una interfaz `Descuento` con subclases por campaña para que `CalculadoraPrecio` extienda su cálculo sin modificarse."
+        "a": "Responsabilidad única",
+        "b": "Segregación de interfaces",
+        "c": "Sustitución de Liskov",
+        "d": "Abierto/cerrado"
       },
       "correcta": "d",
-      "explicacion": "El principio OCP establece que las entidades software deben estar abiertas a la extensión pero cerradas a la modificación. Introducir una interfaz `Descuento` e implementaciones concretas (`SinDescuento`, `BlackFriday`, `Estudiante`) permite añadir nuevas campañas creando clases adicionales sin tocar el código fuente de `CalculadoraPrecio`.",
+      "explicacion": "Se puede definir una operación común para los descuentos e incorporar una implementación por campaña. La calculadora admite extensiones sin editar su lógica cada vez.",
       "motivos": {
-        "a": "Impedir toda extensión contradice la mitad «abierta a extensión» del principio y obliga igualmente a modificar el código fuente ante cada promoción.",
-        "b": "Desplazar los condicionales `if` a `Pedido` solo traslada el problema de modificación obligatoria a otra clase sin cumplir OCP.",
-        "c": "Añadir parámetros booleanos por cada campaña exige alterar la firma y la implementación de `calc()` con cada nueva promoción."
+        "a": "La calculadora puede tener una sola tarea y aun así requerir cambios en cada campaña.",
+        "b": "No se describe una interfaz que obligue a implementar operaciones innecesarias.",
+        "c": "No hay un subtipo incumpliendo el contrato de otro."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -429,23 +429,23 @@
       "barajar": true
     },
     {
-      "id": "t6-018",
-      "enunciado": "En una biblioteca gráfica, `Cuadrado` hereda de `Rectangulo` y sobrescribe `setW(w)` para modificar también la altura `h` y preservar sus lados iguales. ¿Por qué vulnera este diseño el Principio de Sustitución de Liskov (LSP) y cómo debe corregirse?",
-      "etiqueta": "SOLID: Sustitución de Liskov (LSP)",
-      "objetivo": "Diagnosticar violaciones de contrato e invariantes en jerarquías de herencia según LSP",
-      "nivel": "Análisis",
+      "id": "t6-031",
+      "enunciado": "Todo Reproductor garantiza que se puede pausar el vídeo. ReproductorEnDirecto hereda de él, pero al pulsar «Pausa» lanza un error. ¿Qué principio SOLID incumple esta subclase?",
+      "etiqueta": "Sustitución de Liskov",
+      "objetivo": "Identificar Sustitución de Liskov a partir de un caso práctico.",
+      "nivel": "Aplicación",
       "opciones": {
-        "a": "Porque el subtipo altera las expectativas e invariantes de `Rectangulo`; conviene separarlos bajo una interfaz común `Forma`.",
-        "b": "Porque un cuadrado tiene menos atributos geométricos que un rectángulo; basta con ocultar el método `setH(h)` en la subclase.",
-        "c": "Porque la herencia entre figuras geométricas impide calcular el área; se resuelve haciendo que `Rectangulo` herede de `Cuadrado`.",
-        "d": "Porque LSP exige que el cliente compruebe el tipo real con `instanceof` antes de invocar cualquier operación heredada."
+        "a": "Sustitución de Liskov",
+        "b": "Responsabilidad única",
+        "c": "Abierto/cerrado",
+        "d": "Inversión de dependencias"
       },
       "correcta": "a",
-      "explicacion": "LSP atiende a contratos de comportamiento y no solo a estructura: un cliente de `Rectangulo` espera poder cambiar el ancho sin alterar la altura. Como `Cuadrado` restringe ese comportamiento y rompe el invariante del tipo base, la solución consiste en usar tipos separados o composición, por ejemplo implementando ambos la interfaz `Forma`.",
+      "explicacion": "Un programa que usa un Reproductor debe poder pausar el vídeo también cuando recibe una subclase. Aquí esa promesa se rompe. Una solución es compartir la operación de reproducir y reservar la de pausar para los reproductores que la admitan.",
       "motivos": {
-        "b": "Ocultar un método del tipo base sigue rompiendo el contrato esperado por cualquier cliente que trabaje con referencias de tipo `Rectangulo`.",
-        "c": "Invertir la herencia tampoco garantiza que un `Rectangulo` respete el invariante de lados iguales exigido por un `Cuadrado`.",
-        "d": "Comprobar tipos concretos en el cliente viola tanto el polimorfismo como el objetivo de LSP, que busca sustituibilidad transparente."
+        "b": "El fallo aparece al cambiar un reproductor por otro, aunque ambos se dediquen solo a reproducir vídeo.",
+        "c": "Es posible añadir la subclase sin modificar la clase base y aun así romper lo que esta garantiza.",
+        "d": "Usar una abstracción tampoco resuelve el fallo si sigue prometiendo que todos los vídeos se pueden pausar."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -454,23 +454,23 @@
       "barajar": true
     },
     {
-      "id": "t6-019",
-      "enunciado": "Un sistema de periféricos define la interfaz `Impresora` con los métodos `imprimir()`, `escanear()` y `fax()`, obligando a una impresora sencilla a implementar funciones que no posee. Según el Principio de Segregación de Interfaces (ISP), ¿qué aporta refactorizar este contrato?",
-      "etiqueta": "SOLID: Segregación de Interfaces (ISP)",
-      "objetivo": "Aplicar ISP dividiendo interfaces gruesas en interfaces de rol enfocadas",
+      "id": "t6-032",
+      "enunciado": "Una impresora sencilla tiene que implementar escanear() y enviarFax() porque todos los dispositivos comparten una única interfaz. ¿Qué principio SOLID recomienda dividir esa interfaz por funciones?",
+      "etiqueta": "Segregación de interfaces",
+      "objetivo": "Identificar Segregación de interfaces a partir de un caso práctico.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Convertir la interfaz en clase base con métodos vacíos impide que los clientes dependan de funciones ajenas.",
-        "b": "Mantener una interfaz gruesa con parámetros opcionales simplifica las pruebas y reduce la proliferación de tipos.",
-        "c": "Dividirla en interfaces de rol enfocadas evita métodos sin uso, mejora la testabilidad y desacopla su evolución.",
-        "d": "Lanzar excepciones en los métodos no soportados cumple ISP porque documenta explícitamente la limitación técnica."
+        "a": "Abierto/cerrado",
+        "b": "Responsabilidad única",
+        "c": "Segregación de interfaces",
+        "d": "Inversión de dependencias"
       },
       "correcta": "c",
-      "explicacion": "ISP propone dividir interfaces gruesas en interfaces pequeñas orientadas a rol (como `Imprimir` y `Escanear`) para no forzar a los clientes a depender de métodos que no utilizan, mejorando así la testabilidad y permitiendo la evolución independiente de cada capacidad.",
+      "explicacion": "Una impresora debería poder ofrecer solo impresión. Un equipo multifunción puede implementar además las interfaces de escaneo y fax.",
       "motivos": {
-        "a": "Una clase base con métodos vacíos sigue exponiendo en el contrato operaciones que el cliente no necesita ni utiliza.",
-        "b": "Conservar una interfaz gruesa mantiene el acoplamiento a capacidades irrelevantes y complica las pruebas unitarias de clientes sencillos.",
-        "d": "Lanzar excepciones en métodos heredados no evita depender de ellos y además puede provocar fallos inesperados en tiempo de ejecución."
+        "a": "El problema consiste en exigir operaciones ajenas al dispositivo, no en extender una función existente.",
+        "b": "La pregunta se refiere al contrato que se impone a los dispositivos, no a los motivos de cambio internos de una clase.",
+        "d": "Ya hay una abstracción. Lo que falla es que reúne funciones que algunos dispositivos no necesitan."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",
@@ -479,23 +479,23 @@
       "barajar": true
     },
     {
-      "id": "t6-020",
-      "enunciado": "La clase de alto nivel `ControladorEmail` crea internamente `new SmtpClient()` para enviar correos de bienvenida, lo que dificulta cambiar de proveedor y usar mocks en pruebas unitarias. ¿Cómo corrige este problema el Principio de Inversión de Dependencias (DIP)?",
-      "etiqueta": "SOLID: Inversión de Dependencias (DIP)",
-      "objetivo": "Aplicar DIP e inyección de dependencias para desacoplar políticas de alto nivel de implementaciones concretas",
+      "id": "t6-033",
+      "enunciado": "El servicio de bienvenida crea un cliente SMTP concreto. Se decide que tanto el servicio como el proveedor de correo dependan de una interfaz de envío común. ¿Qué principio SOLID guía el cambio?",
+      "etiqueta": "Inversión de dependencias",
+      "objetivo": "Identificar Inversión de dependencias a partir de un caso práctico.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Invirtiendo la dependencia para que `SmtpClient` instancie directamente a `ControladorEmail` y controle el flujo de bienvenida.",
-        "b": "Haciendo que `ControladorEmail` y `SmtpMailer` dependan de una abstracción `Mailer` suministrada mediante inyección o fábrica.",
-        "c": "Heredando `ControladorEmail` de `SmtpClient` para reutilizar el envío sin necesidad de declarar interfaces ni adaptadores.",
-        "d": "Reemplazando la interfaz `Mailer` por una variable global estática de `SmtpClient` que permita ahorrar inyecciones por constructor."
+        "a": "Sustitución de Liskov",
+        "b": "Inversión de dependencias",
+        "c": "Responsabilidad única",
+        "d": "Segregación de interfaces"
       },
       "correcta": "b",
-      "explicacion": "DIP establece que tanto los módulos de alto nivel (`ControladorEmail`) como los de bajo nivel (`SmtpMailer`) deben depender de abstracciones (`Mailer`). Invirtiendo la creación mediante inyección de dependencias o fábricas se reducen efectos colaterales y se facilita sustituir la implementación o emplear mocks en pruebas.",
+      "explicacion": "La regla de negocio deja de depender de una biblioteca de correo. El proveedor implementa el contrato que necesita el servicio y se puede sustituir en pruebas.",
       "motivos": {
-        "a": "DIP no invierte el control hacia el módulo de bajo nivel para que este dependa de la política de alto nivel, sino que hace depender ambos de una abstracción común.",
-        "c": "Heredar de `SmtpClient` introduce el nivel más alto de acoplamiento hacia un detalle concreto e impide sustituir fácilmente el servicio de correo.",
-        "d": "Usar una referencia global estática mantiene el acoplamiento directo con el detalle concreto `SmtpClient` y complica el aislamiento en pruebas."
+        "a": "No hay indicios de que un subtipo rompa una garantía heredada.",
+        "c": "La finalidad del cambio es eliminar una dependencia concreta, aunque el servicio siga teniendo la misma tarea.",
+        "d": "No se está dividiendo una interfaz grande en otras más pequeñas."
       },
       "referencia": {
         "archivo": "Tema 5 Diseño basado en patrones_2026.pdf",

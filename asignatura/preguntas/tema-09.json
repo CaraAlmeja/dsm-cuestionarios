@@ -5,7 +5,7 @@
   "preguntas": [
     {
       "id": "t9-001",
-      "enunciado": "Un equipo diseña una aplicación cuya lógica de negocio se organiza mediante el patrón Table Module y necesita elegir un patrón de acceso a datos junto con una estructura de retorno en memoria orientada a datos. Según el catálogo PEAA presentado en el tema, ¿qué combinación encaja mejor?",
+      "enunciado": "La lógica de negocio usa Table Module y trabaja con conjuntos de filas en memoria. ¿Qué patrón de acceso y tipo de resultado encajan mejor?",
       "etiqueta": "Patrones de capa de datos",
       "objetivo": "Seleccionar el patrón de acceso a datos adecuado en función de la organización de la lógica de negocio",
       "nivel": "Aplicación",
@@ -29,48 +29,48 @@
       "barajar": true
     },
     {
-      "id": "t9-002",
-      "enunciado": "¿Cuál es la diferencia estructural fundamental entre los patrones Table Data Gateway y Row Data Gateway al interactuar con una tabla relacional?",
-      "etiqueta": "Table Data Gateway vs Row Data Gateway",
-      "objetivo": "Distinguir la granularidad de instanciación y las responsabilidades de Table Data Gateway y Row Data Gateway",
-      "nivel": "Comprensión",
+      "id": "t9-021",
+      "enunciado": "Cada fila de Clientes se representa con un objeto que sabe leer y actualizar esa fila. Las reglas de negocio se ejecutan en otra capa. ¿Qué patrón de acceso a datos se utiliza?",
+      "etiqueta": "Row Data Gateway",
+      "objetivo": "Identificar Row Data Gateway a partir de un caso práctico.",
+      "nivel": "Aplicación",
       "opciones": {
-        "a": "Table Data Gateway emplea una instancia para toda la tabla, mientras Row Data Gateway crea una instancia por fila devuelta",
-        "b": "Table Data Gateway incorpora reglas de negocio en cada registro, mientras Row Data Gateway delega el mapeo en un ORM externo",
-        "c": "Table Data Gateway exige una clase Finder externa para búsquedas, mientras Row Data Gateway emplea métodos estáticos",
-        "d": "Table Data Gateway trabaja con consultas parametrizadas de tabla, mientras Row Data Gateway gestiona jerarquías de herencia"
+        "a": "Row Data Gateway",
+        "b": "Table Data Gateway",
+        "c": "Active Record",
+        "d": "Data Mapper"
       },
       "correcta": "a",
-      "explicacion": "En Table Data Gateway un único objeto actúa como puerta de entrada manejando todas las filas de la tabla; en Row Data Gateway se crea una instancia por cada registro recuperado, con una propiedad por columna, permitiendo acceso orientado a objetos a nivel de fila.",
+      "explicacion": "Cada objeto actúa como puerta de acceso a un solo registro. La ausencia de reglas de negocio en ese objeto permite distinguirlo de Active Record.",
       "motivos": {
-        "b": "Ninguno de los dos gateways incorpora lógica de negocio por registro (eso define a Active Record) ni exige un ORM externo.",
-        "c": "Tanto la clase Finder externa como el método estático Find son las dos estrategias de búsqueda propias de Row Data Gateway.",
-        "d": "La diferencia entre ambos patrones radica en la granularidad tabla frente a registro individual, no en el uso de consultas parametrizadas ni en jerarquías de herencia."
+        "b": "Una instancia se encargaría de la tabla completa.",
+        "c": "El objeto también incluiría reglas de negocio, además de gestionar su fila.",
+        "d": "El mapeo se haría desde una capa independiente de los objetos que representan los datos."
       },
       "referencia": {
         "archivo": "Tema_6_Acceso_Datos_2026 (1).pdf",
-        "paginas": "págs. 6, 9 y 11"
+        "paginas": "págs. 4, 6 y 9–12"
       },
       "barajar": true
     },
     {
-      "id": "t9-003",
-      "enunciado": "Una plataforma multimedia prevé crecer con reglas de negocio complejas, múltiples asociaciones entre entidades y refactorizaciones frecuentes del modelo. ¿Por qué el tema recomienda descartar Active Record y optar por Data Mapper en este escenario?",
-      "etiqueta": "Active Record vs Data Mapper",
-      "objetivo": "Evaluar las ventajas y limitaciones de Active Record frente a Data Mapper en dominios complejos",
-      "nivel": "Evaluación",
+      "id": "t9-022",
+      "enunciado": "Pedido no conoce SQL ni la estructura de las tablas. Una capa externa traduce los pedidos a registros y reconstruye los objetos al leerlos. ¿Qué patrón realiza la traducción?",
+      "etiqueta": "Data Mapper",
+      "objetivo": "Identificar Data Mapper a partir de un caso práctico.",
+      "nivel": "Aplicación",
       "opciones": {
-        "a": "Porque Active Record impide encapsular operaciones CRUD dentro de las clases que representan filas de tabla",
-        "b": "Porque Active Record prohíbe definir métodos de cálculo o validación en los objetos que modelan el negocio",
-        "c": "Porque Data Mapper reduce la curva de aprendizaje al sustituir los frameworks ORM por consultas SQL manuales",
-        "d": "Porque Active Record acopla negocio y persistencia, dificultando refactorizar al crecer el sistema"
+        "a": "Active Record",
+        "b": "Row Data Gateway",
+        "c": "Table Data Gateway",
+        "d": "Data Mapper"
       },
       "correcta": "d",
-      "explicacion": "Active Record es útil para prototipado rápido y modelos sencillos cercanos a la base de datos (1 tabla = 1 clase), pero genera un alto acoplamiento entre lógica de negocio y persistencia que dificulta severamente la refactorización; Data Mapper mantiene independientes los objetos de dominio y el esquema relacional.",
+      "explicacion": "El mapeo funciona en los dos sentidos y queda fuera de Pedido. La clase de negocio se puede modificar sin añadirle métodos para guardar o consultar datos.",
       "motivos": {
-        "a": "Precisamente una característica central de Active Record es encapsular el acceso CRUD junto a los datos de la fila.",
-        "b": "Active Record combina en la misma clase tanto el comportamiento de negocio (cálculos, validaciones) como la persistencia.",
-        "c": "Al contrario, el tema advierte de no implementar Data Mapper desde cero y señala que los frameworks ORM tienen una curva de aprendizaje importante."
+        "a": "El propio pedido se encargaría de su persistencia.",
+        "b": "Representa una fila con un objeto de acceso. El problema aquí es traducir un modelo independiente de las tablas.",
+        "c": "Centraliza el acceso a una tabla, sin resolver por sí mismo el mapeo de un pedido a varias tablas."
       },
       "referencia": {
         "archivo": "Tema_6_Acceso_Datos_2026 (1).pdf",
@@ -79,23 +79,23 @@
       "barajar": true
     },
     {
-      "id": "t9-004",
-      "enunciado": "En un dominio de comercio electrónico, un Pedido mantiene una relación de composición con sus objetos LineaPedido. Al diseñar los repositorios aplicando el patrón Aggregate sobre el modelo de dominio, ¿cómo debe organizarse el acceso a estas entidades?",
-      "etiqueta": "Patrón Repository y Aggregate",
-      "objetivo": "Aplicar el patrón Aggregate para definir los límites de responsabilidad de los repositorios",
-      "nivel": "Análisis",
+      "id": "t9-023",
+      "enunciado": "Los servicios buscan y guardan pedidos a través de una interfaz que parece una colección. Esta oculta las consultas al ORM y gestiona cada pedido con sus líneas. ¿Qué patrón ofrece esa colección al dominio?",
+      "etiqueta": "Repository",
+      "objetivo": "Identificar Repository a partir de un caso práctico.",
+      "nivel": "Aplicación",
       "opciones": {
-        "a": "Crear un repositorio separado para Pedido y otro independiente para LineaPedido con transacciones aisladas",
-        "b": "Agrupar la gestión de Pedido y sus LineaPedido bajo un único PedidoRepository centrado en la raíz del agregado",
-        "c": "Delegar el acceso de LineaPedido en un Table Data Gateway evitando que pase por el mediador Repository",
-        "d": "Fusionar Pedido, Cliente y Producto en un repositorio global único que centralice todas las tablas del sistema"
+        "a": "Active Record",
+        "b": "Repository",
+        "c": "Unit of Work",
+        "d": "Data Mapper"
       },
       "correcta": "b",
-      "explicacion": "Al aplicar el patrón Aggregate (Evans, DDD) junto con Repository, las entidades compuestas subordinadas como LineaPedido se gestionan junto con su raíz Pedido a través de un único PedidoRepository, preservando la coherencia del agregado.",
+      "explicacion": "El repositorio concentra las consultas y permite trabajar con objetos del dominio. Al tratar el pedido como raíz del agregado, sus líneas se gestionan por la misma vía.",
       "motivos": {
-        "a": "Definir un repositorio independiente para una entidad hija de composición rompe la frontera del agregado y su consistencia.",
-        "c": "Mezclar un gateway directo para LineaPedido eludiría la mediación del repositorio sobre el modelo de dominio.",
-        "d": "Cliente y Producto son agregados independientes con su propio ciclo de vida y disponen de sus respectivos repositorios."
+        "a": "En Active Record el pedido tendría métodos para persistirse él mismo.",
+        "c": "Agrupa cambios para confirmarlos juntos. No define la colección mediante la que se buscan pedidos.",
+        "d": "Traduce objetos a registros. El repositorio está por encima de esa traducción y ofrece consultas del dominio."
       },
       "referencia": {
         "archivo": "Tema_6_Acceso_Datos_2026 (1).pdf",
@@ -104,23 +104,23 @@
       "barajar": true
     },
     {
-      "id": "t9-005",
-      "enunciado": "Durante una misma petición web en una aplicación con EF Core, un Application Service actualiza un Cliente mediante ClienteRepository y registra un Pedido mediante PedidoRepository. ¿Cómo garantiza el ciclo de vida del repositorio con Unit of Work que ambas operaciones se confirmen conjuntamente?",
-      "etiqueta": "Unit of Work y ciclo de vida",
-      "objetivo": "Aplicar el patrón Unit of Work con alcance Scoped para coordinar múltiples repositorios en una operación",
+      "id": "t9-024",
+      "enunciado": "Dos repositorios comparten un DbContext. Uno actualiza un cliente y otro crea un pedido. Una sola llamada a SaveChangesAsync() guarda ambos cambios. ¿Qué patrón representa aquí DbContext?",
+      "etiqueta": "Unit of Work",
+      "objetivo": "Identificar Unit of Work a partir de un caso práctico.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Inyectando una instancia Scoped de DbContext por petición y confirmando desde Application Service con SaveChangesAsync",
-        "b": "Creando una instancia nueva de DbContext dentro de cada repositorio para aislar sus operaciones y confirmarlas por separado",
-        "c": "Registrando DbContext como Singleton global para que todas las peticiones concurrentes compartan el Change Tracker",
-        "d": "Ejecutando SaveChangesAsync automáticamente al final de cada operación de lectura o escritura dentro del repositorio"
+        "a": "Unit of Work",
+        "b": "Repository",
+        "c": "Table Data Gateway",
+        "d": "Active Record"
       },
       "correcta": "a",
-      "explicacion": "En el ciclo de vida del repositorio con EF Core, el contenedor DI inyecta una única instancia Scoped de DbContext (Unit of Work) por petición; así, múltiples repositorios comparten el seguimiento de cambios y el Application Service realiza una confirmación única con SaveChangesAsync().",
+      "explicacion": "El contexto registra los cambios de ambos repositorios y permite confirmarlos juntos. Si cada repositorio guardara por separado, uno podría quedar confirmado sin el otro.",
       "motivos": {
-        "b": "Instanciar un DbContext distinto en cada repositorio impediría compartir la misma unidad de trabajo y fragmentaría la confirmación.",
-        "c": "Un DbContext Singleton mezclaría estados y cambios entre peticiones concurrentes; su ámbito correcto es Scoped por petición.",
-        "d": "Confirmar tras cada método individual impediría agrupar varias modificaciones de negocio en una única unidad de trabajo atómica."
+        "b": "Ofrece acceso a una colección de objetos. La pregunta destaca la coordinación de cambios entre dos repositorios.",
+        "c": "Se ocupa de las operaciones de una tabla, no de confirmar cambios de varios repositorios.",
+        "d": "El cliente y el pedido no se guardan a sí mismos. El contexto agrupa los cambios."
       },
       "referencia": {
         "archivo": "Tema_6_Acceso_Datos_2026 (1).pdf",
@@ -130,7 +130,7 @@
     },
     {
       "id": "t9-006",
-      "enunciado": "En una arquitectura limpia como la expuesta en el tema, una aplicación necesita enviar correos electrónicos y acceder a repositorios de entidades sin acoplarse al proveedor SMTP ni al ORM concreto. ¿Cómo deben ubicarse y conectarse sus componentes?",
+      "enunciado": "Una aplicación necesita enviar correos y consultar pedidos sin depender de un proveedor SMTP ni de un ORM concreto. En Clean Architecture, ¿dónde van las interfaces y sus implementaciones?",
       "etiqueta": "Clean Architecture e inversión de dependencias",
       "objetivo": "Aplicar la inversión de dependencias entre Application e Infrastructure para repositorios y servicios externos",
       "nivel": "Aplicación",
@@ -155,15 +155,15 @@
     },
     {
       "id": "t9-007",
-      "enunciado": "Un equipo de desarrollo en .NET necesita implementar un módulo de consultas simples de muy alto rendimiento, aceptando escribir el SQL manualmente, pero quiere evitar el mapeo fila a fila de bajo nivel propio de ADO.NET. Según la comparativa del tema, ¿qué tecnología encaja mejor?",
+      "enunciado": "Para un informe en .NET queremos escribir el SQL a mano y convertir el resultado en objetos sin recorrer las filas una por una. ¿Qué micro-ORM encaja?",
       "etiqueta": "Tecnologías de persistencia en .NET",
       "objetivo": "Evaluar y seleccionar entre EF Core, NHibernate, Dapper y ADO.NET según requisitos técnicos",
       "nivel": "Evaluación",
       "opciones": {
-        "a": "ADO.NET puro, porque implementa el patrón Data Mapper con generación automática de consultas SQL",
-        "b": "Dapper, porque es un micro-ORM eficiente que mapea resultados directos a partir de SQL manual",
-        "c": "NHibernate, porque elimina la necesidad de escribir consultas y renuncia al patrón Data Mapper",
-        "d": "Entity Framework Core, porque exige redactar todo el SQL manualmente sin traducción desde LINQ"
+        "a": "ADO.NET",
+        "b": "Dapper",
+        "c": "NHibernate",
+        "d": "Entity Framework Core"
       },
       "correcta": "b",
       "explicacion": "En la comparativa de tecnologías de persistencia en .NET, Dapper se describe como un micro-ORM muy eficiente con mapeo directo de resultados que requiere escribir SQL y resulta ideal para consultas simples y de alto rendimiento.",
@@ -180,7 +180,7 @@
     },
     {
       "id": "t9-008",
-      "enunciado": "En EF Core se instancia un objeto Pedido nuevo, se agregan dos objetos LineaPedido nuevos a su colección de navegación y se ejecuta únicamente Db.Pedidos.Add(pedido) seguido de await Db.SaveChangesAsync(). ¿Qué sucede con las líneas de pedido?",
+      "enunciado": "En EF Core, un pedido nuevo contiene dos líneas nuevas. Si solo se llama a Pedidos.Add(pedido) y después a SaveChangesAsync(), ¿qué ocurre con las líneas?",
       "etiqueta": "Persistencia de agregados y Change Tracker",
       "objetivo": "Comprender cómo rastrea y persiste EF Core la raíz de un agregado y sus entidades hijas nuevas",
       "nivel": "Comprensión",
@@ -205,22 +205,22 @@
     },
     {
       "id": "t9-009",
-      "enunciado": "Un repositorio recupera un Cliente mediante FindAsync(id), modifica su propiedad Nombre y llama a SaveChangesAsync(). ¿Por qué NO es necesario invocar Db.Clientes.Update(cliente) en este caso, y cuándo sí sería procedente hacerlo?",
+      "enunciado": "Un repositorio obtiene un cliente con FindAsync(id), cambia su nombre y llama a SaveChangesAsync() en el mismo contexto. ¿Por qué puede guardar el cambio sin llamar a Update()?",
       "etiqueta": "Change Tracker, FindAsync y Update",
-      "objetivo": "Analizar el seguimiento de estados de EF Core al modificar entidades rastreadas frente a desconectadas",
+      "objetivo": "Explicar el seguimiento de cambios de una entidad obtenida con FindAsync.",
       "nivel": "Análisis",
       "opciones": {
-        "a": "Porque FindAsync ejecuta el UPDATE al modificar propiedades; Update se reserva para insertar entidades sin clave",
-        "b": "Porque SaveChangesAsync omite las entidades rastreadas; Update se aplica cuando está habilitado Lazy Loading",
-        "c": "Porque FindAsync devuelve copias sin seguimiento; Update se emplea para marcar borrados físicos en cascada",
-        "d": "Porque FindAsync devuelve la entidad rastreada; Update se requiere si llega Detached o sin tracking"
+        "a": "FindAsync envía un UPDATE al asignar el nombre.",
+        "b": "El guardado omite los objetos que ya sigue el contexto.",
+        "c": "FindAsync trabaja con una copia sin seguimiento.",
+        "d": "El contexto ya sigue al cliente y detecta el cambio."
       },
       "correcta": "d",
-      "explicacion": "FindAsync busca primero en la caché local del Change Tracker (o en BD) y devuelve una entidad rastreada; basta modificar sus propiedades y llamar a SaveChangesAsync(). Invocar Update() resulta útil cuando la entidad llega desconectada (Detached) con clave existente o se cargó sin tracking.",
+      "explicacion": "FindAsync devuelve una entidad que el contexto sigue. Al guardar, EF Core detecta que el nombre cambió. Si llega una entidad desconectada, una posibilidad es asociarla al contexto y marcar qué campos se han modificado.",
       "motivos": {
-        "a": "FindAsync es una operación de lectura que nunca ejecuta UPDATE; además, los registros nuevos con clave por defecto se añaden con Add, no con Update.",
-        "b": "SaveChangesAsync persiste precisamente los cambios detectados en entidades rastreadas, y Update no guarda relación con Lazy Loading.",
-        "c": "FindAsync sí rastrea las entidades recuperadas en el Change Tracker, y el borrado se marca mediante Remove, no mediante Update."
+        "a": "La asignación cambia la propiedad en memoria. La escritura llega al guardar.",
+        "b": "SaveChangesAsync sí tiene en cuenta las modificaciones de las entidades que sigue.",
+        "c": "El objeto recuperado por FindAsync queda asociado al contexto."
       },
       "referencia": {
         "archivo": "Tema_6_Acceso_Datos_2026 (1).pdf",
@@ -229,48 +229,48 @@
       "barajar": true
     },
     {
-      "id": "t9-010",
-      "enunciado": "Un repositorio define un método privado que devuelve IQueryable<Pedido> para reutilizar el filtro de pedidos activos entre varias consultas internas. ¿Por qué el tema establece como regla de oro NO exponer IQueryable fuera del repositorio?",
-      "etiqueta": "Aislamiento del repositorio e IQueryable",
-      "objetivo": "Analizar los riesgos arquitectónicos de exponer IQueryable hacia la capa de aplicación",
-      "nivel": "Análisis",
+      "id": "t9-025",
+      "enunciado": "Cada objeto Cliente representa una fila, calcula su descuento y tiene métodos para guardarse y borrarse en la base de datos. ¿Qué patrón combina así datos, reglas y persistencia?",
+      "etiqueta": "Active Record",
+      "objetivo": "Identificar Active Record a partir de un caso práctico.",
+      "nivel": "Aplicación",
       "opciones": {
-        "a": "Porque IQueryable es una promesa ligada al ORM que filtraría detalles de persistencia hacia Application",
-        "b": "Porque IQueryable materializa de inmediato toda la tabla en memoria antes de poder encadenar operadores adicionales",
-        "c": "Porque IQueryable impide combinar funciones de agregación como CountAsync o paginación dentro del propio repositorio",
-        "d": "Porque IQueryable desactiva la traducción a SQL y obliga a evaluar todas las expresiones lambda en el cliente"
+        "a": "Active Record",
+        "b": "Row Data Gateway",
+        "c": "Data Mapper",
+        "d": "Table Data Gateway"
       },
       "correcta": "a",
-      "explicacion": "IQueryable representa una promesa de consulta que permite componer SQL antes de ejecutarlo dentro del repositorio, pero exponerlo fuera acopla la capa de aplicación al ORM y rompe el aislamiento estricto del repositorio, que debe retornar entidades puras o DTOs.",
+      "explicacion": "El mismo objeto reúne el estado de una fila, las reglas de negocio y el acceso a sus datos. Es sencillo al principio, pero dificulta separar el dominio del almacenamiento cuando crece el sistema.",
       "motivos": {
-        "b": "Precisamente IQueryable no contiene los datos materializados; la ejecución ocurre al invocar operadores como ToListAsync o CountAsync.",
-        "c": "Dentro del repositorio, IQueryable sí permite componer CountAsync, paginación y otros filtros antes de ejecutar la consulta.",
-        "d": "IQueryable traduce las expresiones a SQL en el servidor; lo que evaluaría en memoria del cliente sería una colección ya materializada."
+        "b": "También representa una fila, pero las reglas de negocio como el descuento quedarían fuera.",
+        "c": "Un componente externo guardaría el cliente sin que este supiera cómo persistirse.",
+        "d": "Una sola instancia gestionaría todas las filas de Clientes."
       },
       "referencia": {
         "archivo": "Tema_6_Acceso_Datos_2026 (1).pdf",
-        "paginas": "págs. 33 y 42"
+        "paginas": "págs. 4 y 12–16"
       },
       "barajar": true
     },
     {
       "id": "t9-011",
-      "enunciado": "Al configurar con Fluent API de EF Core dos relaciones uno a muchos —una composición entre Camion y Rueda, y una asociación independiente entre Categoria y Cliente—, ¿dónde se ubica la clave externa y qué estrategia de borrado debe elegirse en cada caso?",
+      "enunciado": "Cada rueda pertenece a un camión y se elimina con él. Una categoría con clientes no se puede borrar. En estas relaciones 1:N, ¿dónde se coloca la clave externa y qué reglas de borrado corresponden?",
       "etiqueta": "Mapeo 1:N y reglas de borrado",
       "objetivo": "Aplicar las reglas de diseño de clave ajena y DeleteBehavior en relaciones uno a muchos con Fluent API",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "La clave externa va en el lado uno; se aplica Restrict en la composición y Cascade en la asociación independiente",
-        "b": "La clave externa va en el lado muchos; se aplica Cascade en la composición y Restrict en la asociación independiente",
-        "c": "La clave externa va en una tabla intermedia; se aplica Cascade en ambas relaciones para mantener la integridad",
-        "d": "La clave externa va en el lado muchos; se aplica Restrict en ambas relaciones porque EF Core prohíbe Cascade"
+        "a": "Clave en Camión y Categoría. Restrict para las ruedas y Cascade para los clientes.",
+        "b": "Clave en Rueda y Cliente. Cascade para las ruedas y Restrict para los clientes.",
+        "c": "Clave en una tabla intermedia por relación. Cascade para ruedas y clientes.",
+        "d": "Clave en Rueda y Cliente. Restrict para las ruedas y para los clientes."
       },
       "correcta": "b",
-      "explicacion": "En una relación 1:N la clave externa (Foreign Key) reside siempre en la entidad del lado muchos. El borrado en cascada (DeleteBehavior.Cascade) está justificado en composiciones donde las hijas no tienen sentido sin su entidad principal, mientras que en asociaciones independientes se prioriza DeleteBehavior.Restrict.",
+      "explicacion": "Cada rueda guarda el identificador de su camión y cada cliente el de su categoría. Cascade elimina las ruedas al borrar el camión. Restrict impide eliminar una categoría que todavía tiene clientes.",
       "motivos": {
         "a": "Ubica la clave ajena en el extremo equivocado e invierte las estrategias de borrado entre composición y asociación independiente.",
         "c": "Las tablas intermedias corresponden a relaciones muchos a muchos (N:M), y aplicar Cascade en asociaciones independientes pone en riesgo entidades con ciclo de vida propio.",
-        "d": "EF Core soporta perfectamente DeleteBehavior.Cascade y resulta adecuado para relaciones de composición."
+        "d": "Restrict impediría borrar el camión mientras tuviera ruedas, en vez de borrarlas con él."
       },
       "referencia": {
         "archivo": "Tema_6_Acceso_Datos_2026 (1).pdf",
@@ -280,7 +280,7 @@
     },
     {
       "id": "t9-012",
-      "enunciado": "En un modelo universitario con relación muchos a muchos entre Profesor y Alumno, inicialmente EF Core genera la tabla intermedia de forma automática. Más adelante se necesita registrar FechaAlta y Calificacion para cada vínculo. ¿Cómo debe refactorizarse el mapeo en Fluent API?",
+      "enunciado": "Un profesor tiene muchos alumnos y cada alumno varios profesores. Ahora hay que guardar la fecha de alta y la nota de cada pareja. ¿Cómo se representa el vínculo en EF Core?",
       "etiqueta": "Mapeo N:M con entidad intermedia",
       "objetivo": "Aplicar el patrón de entidad intermedia explícita en relaciones muchos a muchos con atributos propios",
       "nivel": "Aplicación",
@@ -305,18 +305,18 @@
     },
     {
       "id": "t9-013",
-      "enunciado": "Un arquitecto configura en EF Core la estrategia de mapeo de herencia Table per Type (TPT) mediante UseTptMappingStrategy() para la jerarquía Cliente y ClienteExterno. ¿Qué compromiso de diseño asume respecto a la estructura relacional y al rendimiento?",
+      "enunciado": "ClienteExterno hereda de Cliente. Al mapear la jerarquía con Table per Type (TPT), ¿cómo se guardan y consultan los datos de un cliente externo?",
       "etiqueta": "Mapeo de herencia (TPT)",
       "objetivo": "Analizar las ventajas de normalización y el impacto en rendimiento de la estrategia Table per Type",
       "nivel": "Análisis",
       "opciones": {
-        "a": "Concentra toda la jerarquía en una única tabla con columna discriminadora, evitando operaciones JOIN pero generando nulos",
-        "b": "Duplica todas las columnas de la clase base en cada tabla concreta, eliminando claves ajenas entre padre e hija",
-        "c": "Impide ejecutar consultas polimórficas sobre la clase base Cliente al mantener las tablas desconectadas",
-        "d": "Asigna una tabla propia a cada clase sin columnas nulas, pero exige operaciones JOIN al consultar subclases"
+        "a": "Se usa una tabla con un discriminador para toda la jerarquía.",
+        "b": "Cada tabla concreta repite los campos heredados de Cliente.",
+        "c": "Las tablas quedan aisladas y no admiten consultas polimórficas.",
+        "d": "Se usa una tabla por tipo y se combinan con un JOIN."
       },
       "correcta": "d",
-      "explicacion": "En Table per Type (TPT) cada clase de la jerarquía tiene su propia tabla, lo que prioriza la normalización y evita columnas nulas, pero obliga a ejecutar operaciones JOIN en SQL al consultar subclases, penalizando el rendimiento.",
+      "explicacion": "Los campos comunes se guardan en Cliente y los específicos en ClienteExterno. Consultar el objeto completo requiere unir ambas tablas. Así se evitan las columnas de otros subtipos en la tabla común.",
       "motivos": {
         "a": "Esa descripción corresponde a Table per Hierarchy (TPH), donde una sola tabla almacena toda la jerarquía con discriminador y valores nulos.",
         "b": "Duplicar las columnas heredadas en cada tabla de clase concreta corresponde a Table per Concrete Type (TPC), no a TPT.",
@@ -330,15 +330,15 @@
     },
     {
       "id": "t9-014",
-      "enunciado": "Un caso de uso recupera una entidad Cliente y decide en tiempo de ejecución, según una regla de negocio condicional, si necesita cargar o no su colección de Pedidos manteniendo un DbContext activo. ¿Qué estrategia de EF Core es más adecuada para este patrón?",
+      "enunciado": "El programa consulta un cliente y después decide, según una regla, si debe pedir expresamente sus pedidos al mismo DbContext. ¿Qué estrategia de carga está usando?",
       "etiqueta": "Estrategias de carga en EF Core",
       "objetivo": "Seleccionar entre Eager, Explicit y Lazy Loading según el patrón de acceso a datos relacionados",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "Explicit Loading, cargando manualmente la propiedad de navegación cuando se cumple la condición",
-        "b": "Eager Loading con Include, recuperando la colección completa de pedidos en la consulta inicial",
-        "c": "Lazy Loading, delegando la carga automática al momento en que el código acceda a la propiedad",
-        "d": "Consulta con AsNoTracking, que precarga las colecciones relacionadas sin seguimiento del contexto"
+        "a": "Explicit Loading",
+        "b": "Eager Loading",
+        "c": "Lazy Loading",
+        "d": "AsNoTracking"
       },
       "correcta": "a",
       "explicacion": "Explicit Loading permite cargar manualmente propiedades de navegación concretas bajo demanda con un DbContext activo, siendo la estrategia ideal para lógicas condicionales sin traer datos innecesarios desde el inicio ni asumir los riesgos de rendimiento de Lazy Loading.",
@@ -355,7 +355,7 @@
     },
     {
       "id": "t9-015",
-      "enunciado": "Al desplegar una nueva versión de un sistema en producción que ya almacena datos reales de clientes, un desarrollador propone invocar db.Database.EnsureCreatedAsync() para actualizar las tablas según los cambios del modelo. ¿Por qué esta decisión es inadecuada y cuál es la alternativa correcta en EF Core?",
+      "enunciado": "Una base de datos en producción ya contiene pedidos. ¿Por qué conviene usar migraciones en lugar de EnsureCreatedAsync() para añadir una columna?",
       "etiqueta": "Creación y evolución del esquema de BD",
       "objetivo": "Evaluar el uso de EnsureCreatedAsync frente a Migraciones de EF Core según el entorno de despliegue",
       "nivel": "Evaluación",
@@ -380,7 +380,7 @@
     },
     {
       "id": "t9-016",
-      "enunciado": "Para mostrar un listado de solo lectura con el DNI y el Nombre de clientes que tienen cierto pedido, un equipo duda entre recuperar entidades Cliente completas (de 15 columnas) o aplicar el operador LINQ Select proyectando a un DTO. ¿Qué conjunto de ventajas justifica el uso de Select?",
+      "enunciado": "Una pantalla de solo lectura necesita el DNI y el nombre de cada cliente. ¿Qué ventaja tiene seleccionar esos dos campos en un DTO en vez de recuperar las 15 columnas de la entidad?",
       "etiqueta": "Proyecciones LINQ con Select",
       "objetivo": "Analizar el impacto del operador Select en rendimiento, eficiencia de memoria y seguridad",
       "nivel": "Análisis",
@@ -405,15 +405,15 @@
     },
     {
       "id": "t9-017",
-      "enunciado": "En un modelo donde Administrador y UsuarioWeb heredan de la entidad base Usuario, se requiere consultar exclusivamente los registros de tipo Administrador desde context.Set<Usuario>() sin referenciar manualmente la columna discriminadora. ¿Qué operador LINQ cumple esta función?",
+      "enunciado": "Administrador y UsuarioWeb heredan de Usuario. ¿Qué operador LINQ permite obtener solo los administradores de context.Set<Usuario>() sin consultar el discriminador a mano?",
       "etiqueta": "Consultas polimórficas y OfType",
       "objetivo": "Identificar el operador LINQ estándar para filtrar subtipos en jerarquías de herencia mapeadas",
       "nivel": "Comprensión",
       "opciones": {
-        "a": "SelectMany<Administrador>(), que aplana las jerarquías de herencia en una sola lista",
-        "b": "GroupBy<Administrador>(), que agrupa las filas según la clase concreta de la jerarquía",
-        "c": "Include<Administrador>(), que incorpora las subclases mediante carga temprana en la consulta",
-        "d": "OfType<Administrador>(), que actúa como filtro polimórfico devolviendo una colección tipada"
+        "a": "SelectMany",
+        "b": "GroupBy",
+        "c": "Include",
+        "d": "OfType"
       },
       "correcta": "d",
       "explicacion": "El operador estándar OfType<T>() actúa como filtro polimórfico en LINQ (compatible con EF Core y NHibernate), limitando los resultados exclusivamente al subtipo indicado dentro de una jerarquía de herencia sin consultar manualmente la columna discriminadora.",
@@ -430,7 +430,7 @@
     },
     {
       "id": "t9-018",
-      "enunciado": "Una consulta LINQ busca pedidos válidos cuyas líneas tengan todas una cantidad positiva mediante context.Pedidos.Where(p => p.Lineas.All(l => l.Cantidad > 0)). Al ejecutarla, aparecen también pedidos sin ninguna línea. ¿Cuál es la causa y cómo debe corregirse?",
+      "enunciado": "El filtro p.Lineas.All(l => l.Cantidad > 0) también devuelve pedidos sin líneas. ¿Por qué ocurre y cómo se exige que haya líneas y que todas tengan cantidad positiva?",
       "etiqueta": "Operadores LINQ: Any y All",
       "objetivo": "Analizar el comportamiento de All() sobre colecciones vacías y corregir el predicado con Any()",
       "nivel": "Análisis",
@@ -455,7 +455,7 @@
     },
     {
       "id": "t9-019",
-      "enunciado": "La tabla Pedidos dispone de un índice sobre la columna FechaEnvio y se desea consultar todos los pedidos enviados durante el año 2026 con LINQ en EF Core. ¿Qué formulación recomienda el tema para aprovechar dicho índice?",
+      "enunciado": "FechaEnvio tiene un índice e incluye hora. Si inicio es el 1 de enero de 2026 y fin el 1 de enero de 2027, ambos a medianoche, ¿qué filtro favorece usar el índice para buscar los envíos de 2026?",
       "etiqueta": "Tratamiento de fechas e índices en LINQ",
       "objetivo": "Aplicar rangos de fechas en consultas LINQ para favorecer Index Seek frente a Index Scan",
       "nivel": "Aplicación",
@@ -480,7 +480,7 @@
     },
     {
       "id": "t9-020",
-      "enunciado": "Un informe de ventas agrupa LineasPedido por ProductoId sumando l.Cantidad y necesita devolver únicamente los productos que superan las 100 unidades vendidas (equivalente a HAVING en SQL). ¿Dónde debe ubicarse el filtro correspondiente en la consulta LINQ?",
+      "enunciado": "Un informe agrupa las ventas por producto y suma las cantidades. ¿Dónde se debe filtrar para mostrar solo los productos que superan las 100 unidades en total?",
       "etiqueta": "Agrupaciones LINQ y HAVING",
       "objetivo": "Aplicar correctamente Where antes y después de GroupBy/Select para distinguir filtrado de filas y HAVING",
       "nivel": "Aplicación",

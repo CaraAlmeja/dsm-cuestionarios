@@ -5,7 +5,7 @@
   "preguntas": [
     {
       "id": "t3-001",
-      "enunciado": "Un equipo define requisitos evaluables de usabilidad para una aplicación móvil de pedidos siguiendo la norma ISO 9241-11. ¿Cuál de las siguientes formulaciones integra correctamente valor objetivo, instrumento de medida y condición de medición?",
+      "enunciado": "Un equipo quiere comprobar la usabilidad de una aplicación de pedidos. ¿Qué requisito especifica una meta medible, cómo comprobarla y en qué condiciones?",
       "etiqueta": "Requisitos evaluables e ISO 9241-11",
       "objetivo": "Formular requisitos de usabilidad medibles especificando valor objetivo, instrumento y contexto de uso.",
       "nivel": "Aplicación",
@@ -30,22 +30,22 @@
     },
     {
       "id": "t3-002",
-      "enunciado": "Una tienda online supera todas las comprobaciones de rendimiento en laboratorio, pero en el percentil 75 de visitas reales obtiene LCP de 2,1 s, INP de 320 ms y CLS de 0,29. Según Core Web Vitals, ¿qué diagnóstico corresponde aplicar?",
+      "enunciado": "En el percentil 75 de las visitas reales, una tienda obtiene LCP de 2,1 s, INP de 320 ms y CLS de 0,29. ¿Qué métricas de Core Web Vitals quedan fuera del rango bueno?",
       "etiqueta": "Core Web Vitals y campo",
-      "objetivo": "Interpretar los umbrales de LCP, INP y CLS distinguiendo datos de laboratorio y visitas reales.",
+      "objetivo": "Interpretar el percentil 75 de LCP, INP y CLS en visitas reales.",
       "nivel": "Análisis",
       "opciones": {
-        "a": "El rendimiento global es satisfactorio porque las pruebas de laboratorio controlan el ruido y prevalecen sobre el campo.",
-        "b": "La carga principal cumple el umbral bueno, pero fallan la respuesta a interacciones (INP) y la estabilidad visual (CLS).",
-        "c": "La estabilidad visual entra en el rango aceptable, mientras que el fallo crítico reside en la carga inicial (LCP) e INP.",
-        "d": "Conviene centrarse en reducir la latencia de respuesta (INP), dado que un valor CLS por debajo de 0,50 resulta adecuado."
+        "a": "Solo LCP.",
+        "b": "INP y CLS.",
+        "c": "LCP e INP.",
+        "d": "Solo INP."
       },
       "correcta": "b",
-      "explicacion": "En Core Web Vitals prevalecen los datos de campo en el percentil 75 («el laboratorio diagnostica; el campo decide»). Un LCP de 2,1 s cumple el umbral bueno (≤ 2,5 s), pero un INP de 320 ms supera los 200 ms (respuesta lenta a interacciones) y un CLS de 0,29 supera el límite de 0,25 (desplazamientos visuales deficientes).",
+      "explicacion": "La carga principal tarda 2,1 s y cumple el límite de 2,5 s. La respuesta a las interacciones supera 200 ms y los desplazamientos visuales superan 0,1. Esas dos métricas quedan fuera del rango bueno.",
       "motivos": {
-        "a": "Invierte la regla de evaluación: el laboratorio sirve para diagnosticar, pero las métricas Core Web Vitals se evalúan sobre el percentil 75 de visitas reales.",
-        "c": "Confunde los umbrales: LCP ≤ 2,5 s es bueno (2,1 s cumple), mientras que CLS ≤ 0,1 es bueno y 0,29 entra en rango deficiente (> 0,25).",
-        "d": "Aplica un umbral erróneo para CLS: el límite bueno es ≤ 0,1 y por encima de 0,25 ya se clasifica como deficiente, no a partir de 0,50."
+        "a": "La carga sí está en el rango bueno y las otras dos métricas lo superan.",
+        "c": "El LCP cumple el objetivo. La estabilidad visual también necesita mejoras.",
+        "d": "El CLS de 0,29 también está por encima de 0,1."
       },
       "referencia": {
         "archivo": "Evaluación de UX y UI - 39sld.pdf",
@@ -55,7 +55,7 @@
     },
     {
       "id": "t3-003",
-      "enunciado": "En una auditoría de producto, varios usuarios declaran en entrevistas que el buscador es claro, pero las grabaciones muestran abandonos reiterados al aplicar filtros. ¿Por qué se recomienda triangular estas fuentes antes de rediseñar?",
+      "enunciado": "Los usuarios dicen que buscar es fácil, pero las grabaciones muestran que abandonan al aplicar filtros. ¿Por qué conviene combinar las entrevistas con la observación?",
       "etiqueta": "Triangulación de métodos",
       "objetivo": "Justificar la triangulación entre actitudes declaradas, conducta observada e inspección del sistema.",
       "nivel": "Análisis",
@@ -80,7 +80,7 @@
     },
     {
       "id": "t3-004",
-      "enunciado": "Al planificar una evaluación heurística sobre un prototipo funcional antes de pasar a pruebas con usuarios, ¿qué práctica metodológica maximiza la cobertura de hallazgos sin distorsionar el proceso?",
+      "enunciado": "Un equipo prepara una evaluación heurística. ¿Cómo deberían organizarse los expertos para encontrar problemas sin influirse entre sí?",
       "etiqueta": "Evaluación heurística",
       "objetivo": "Aplicar el procedimiento adecuado de evaluación heurística con varios evaluadores independientes.",
       "nivel": "Comprensión",
@@ -105,7 +105,7 @@
     },
     {
       "id": "t3-005",
-      "enunciado": "Un defecto del carrito aparece a menudo, retrasa seriamente la compra y se repite en varias pantallas, pero corregirlo exige rehacer parte de la arquitectura del servidor. ¿Cómo debe clasificarse y priorizarse en el informe?",
+      "enunciado": "Un fallo del carrito aparece a menudo, retrasa mucho la compra y se repite en varias pantallas. Corregirlo exige rehacer parte del servidor. ¿Cómo se valora su gravedad y se planifica el arreglo?",
       "etiqueta": "Severidad y priorización",
       "objetivo": "Combinar los factores de severidad con el coste de corrección para decidir acciones de rediseño.",
       "nivel": "Aplicación",
@@ -130,18 +130,18 @@
     },
     {
       "id": "t3-006",
-      "enunciado": "En un recorrido cognitivo de primer uso, una persona quiere cancelar su suscripción y percibe en pantalla el botón «Gestionar plan», pero no lo pulsa porque supone que solo sirve para ampliar la tarifa. ¿Cuál de las cuatro puertas falla?",
+      "enunciado": "Una usuaria quiere cancelar su suscripción. Ve «Gestionar plan», pero cree que solo sirve para ampliar la tarifa. En un recorrido cognitivo, ¿qué paso falla?",
       "etiqueta": "Recorrido cognitivo",
       "objetivo": "Identificar la causa concreta de un fallo de aprendizaje mediante las cuatro preguntas del recorrido cognitivo.",
       "nivel": "Aplicación",
       "opciones": {
-        "a": "La primera puerta: la persona no intenta conseguir el efecto correcto en ese punto de la tarea.",
-        "b": "La segunda puerta: la persona no advierte que la acción correcta está visible y disponible.",
-        "c": "La cuarta puerta: tras ejecutar la acción, la persona no percibe progreso hacia su objetivo.",
-        "d": "La tercera puerta: la persona no asocia la acción disponible con el efecto que está buscando."
+        "a": "Formarse el objetivo correcto.",
+        "b": "Encontrar la acción en pantalla.",
+        "c": "Reconocer el progreso tras actuar.",
+        "d": "Relacionar la acción con su objetivo."
       },
       "correcta": "d",
-      "explicacion": "En el recorrido cognitivo, el usuario tiene clara su intención (puerta 1) y percibe el botón «Gestionar plan» (puerta 2), pero falla en la tercera puerta porque la etiqueta no le permite asociar ese control con el efecto deseado de cancelar la suscripción.",
+      "explicacion": "Quiere cancelar y ha visto el botón. El problema es que su etiqueta no le permite deducir que ahí puede cancelar. Es la tercera comprobación del recorrido, antes de pulsar.",
       "motivos": {
         "a": "La primera puerta se supera porque la persona sabe qué efecto busca conseguir en ese paso: cancelar su suscripción.",
         "b": "La segunda puerta también se cumple porque el enunciado indica que la persona advierte el botón visible en pantalla.",
@@ -155,7 +155,7 @@
     },
     {
       "id": "t3-007",
-      "enunciado": "Un asistente con IA evoluciona de redactar sugerencias de viaje en un chat a reservar vuelos y efectuar cargos bancarios en nombre del usuario. Además de las diez heurísticas de Nielsen y los seis criterios generativos, ¿qué dos criterios específicos deben añadirse a la inspección?",
+      "enunciado": "Un asistente pasa de sugerir viajes a reservar vuelos y cobrar al usuario. ¿Qué dos controles adicionales conviene evaluar ahora que puede actuar en su nombre?",
       "etiqueta": "Evaluación de sistemas con IA",
       "objetivo": "Diferenciar los criterios adicionales exigibles cuando un sistema de IA actúa en nombre de la persona.",
       "nivel": "Análisis",
@@ -180,22 +180,22 @@
     },
     {
       "id": "t3-008",
-      "enunciado": "En un estudio de usabilidad de una intranet corporativa, una empleada acepta realizar las tareas pero rechaza ser grabada en vídeo; además, el equipo propone subir audios a un transcriptor externo e inferir frustración mediante biometría facial. ¿Qué decisión es conforme al RGPD y al Reglamento (UE) 2024/1689?",
-      "etiqueta": "Ética, RGPD y consentimiento",
-      "objetivo": "Aplicar las exigencias legales y éticas de consentimiento, cesión de datos y biometría en estudios con usuarios.",
+      "enunciado": "Una empleada acepta probar la intranet y permite tomar notas, pero no grabaciones. Se propone analizar su expresión facial y enviar audio a un transcriptor externo. ¿Qué decisión respeta lo acordado?",
+      "etiqueta": "Consentimiento en pruebas con usuarios",
+      "objetivo": "Respetar los límites que una persona ha aceptado en una prueba de usabilidad.",
       "nivel": "Evaluación",
       "opciones": {
-        "a": "Excluir a la empleada por no dejarse grabar, usar biometría facial sin vídeo y subir el audio al transcriptor.",
-        "b": "Hacer la sesión con notas, declarar cualquier cesión a terceros y descartar la inferencia biométrica de emociones.",
-        "c": "Sustituir el consentimiento escrito por uno verbal, anonimizar el informe y limitar la biometría a personal interno.",
-        "d": "Grabar el audio sin declarar el transcriptor externo, considerando que una transcripción textual no es dato personal."
+        "a": "Excluirla de la prueba y conservar el audio para transcribirlo fuera.",
+        "b": "Tomar notas, descartar el análisis facial e informar de cualquier uso de terceros.",
+        "c": "Grabar la sesión y borrar los nombres antes de compartir el informe.",
+        "d": "Grabar solo el audio y enviarlo fuera sin identificar a la participante."
       },
       "correcta": "b",
-      "explicacion": "La grabación no puede ser requisito para participar: si alguien la rechaza, la sesión se realiza con notas. Asimismo, subir grabaciones o transcripciones a servicios externos es una cesión de datos personales que debe declararse, y el Reglamento (UE) 2024/1689 prohíbe inferir emociones mediante biometría en contextos laborales o educativos.",
+      "explicacion": "La autorización para participar no incluye el permiso para grabar. Las notas permiten observar la tarea dentro de lo acordado. Aquí no se debe grabar ni enviar audio, y se descarta inferir emociones a partir del rostro.",
       "motivos": {
-        "a": "Vulnera tres exigencias: excluye indebidamente a quien rechaza ser grabado, aplica biometría emocional prohibida en el trabajo y oculta una cesión de datos a terceros.",
-        "c": "El consentimiento informado debe firmarse por escrito antes de empezar y la prohibición de inferir emociones por biometría rige precisamente en entornos laborales y educativos.",
-        "d": "Subir audios o transcripciones a una herramienta externa constituye una cesión de datos personales que exige declaración previa y base legal."
+        "a": "Se puede realizar la sesión con notas. Además, la empleada no ha autorizado el audio.",
+        "c": "Quitar nombres al informe no autoriza la grabación original.",
+        "d": "Una grabación de voz sigue siendo una grabación aunque se omita el nombre."
       },
       "referencia": {
         "archivo": "Evaluación de UX y UI - 39sld.pdf",
@@ -205,7 +205,7 @@
     },
     {
       "id": "t3-009",
-      "enunciado": "Una plataforma universitaria tiene dos perfiles diferenciados (docentes y alumnado). Se busca primero descubrir problemas cualitativos de uso en una ronda inicial y, más adelante, comparar estadísticamente tiempos de tarea entre dos diseños. ¿Qué tamaño muestral responde a ambos objetivos?",
+      "enunciado": "Hay dos perfiles, docentes y estudiantes. Primero queremos descubrir problemas de uso y después comparar tiempos entre dos diseños. ¿Qué reparto sigue la pauta orientativa de muestreo para estas dos fases?",
       "etiqueta": "Tamaño de muestra",
       "objetivo": "Dimensionar adecuadamente el número de participantes según perfiles y finalidad exploratoria o comparativa.",
       "nivel": "Aplicación",
@@ -216,7 +216,7 @@
         "d": "Treinta personas por perfil en formato moderado para descubrir problemas y diez en total para las métricas comparativas."
       },
       "correcta": "a",
-      "explicacion": "Para descubrir problemas se recomiendan cinco participantes por cada perfil de usuario (con dos perfiles son diez en total), teniendo presente el rango empírico de Faulkner (55 %–100 %). Para medir tiempos o tasas entre grupos con un intervalo de confianza razonable hacen falta al menos 20 personas por grupo comparado.",
+      "explicacion": "La pauta de práctica propone empezar con cinco personas de cada perfil, diez en total. Para comparar tiempos sugiere al menos veinte por grupo. En un estudio real, la precisión deseada y la variabilidad de los tiempos condicionan el tamaño de la muestra.",
       "motivos": {
         "b": "Confunde cinco por perfil con cinco en total (dejando infrarrepresentado cada grupo) y emplea una muestra insuficiente de diez participantes para comparar tiempos cuantitativos.",
         "c": "Quince personas sin rediseño intermedio resultan menos eficaces que tres rondas de cinco con rediseño (3 × 5), y cinco por grupo carece de precisión para mediciones comparativas.",
@@ -230,7 +230,7 @@
     },
     {
       "id": "t3-010",
-      "enunciado": "Durante un test moderado, un participante permanece quince segundos en silencio frente a un formulario y pregunta a quien modera si debe pulsar el botón «Continuar». ¿Qué respuesta preserva la validez de la observación?",
+      "enunciado": "En una prueba moderada, una persona duda y pregunta «¿Pulso Continuar?». ¿Cómo puede responder el moderador sin darle la solución?",
       "etiqueta": "Moderación de sesiones",
       "objetivo": "Aplicar técnicas de moderación neutral que eviten sesgar la conducta del participante.",
       "nivel": "Evaluación",
@@ -255,7 +255,7 @@
     },
     {
       "id": "t3-011",
-      "enunciado": "Al finalizar una prueba de usabilidad, un participante responde a las diez afirmaciones del cuestionario SUS (ítems 1 a 10 en orden) con los valores 5, 2, 5, 3, 4, 2, 4, 3, 4 y 2. ¿Cuál es su puntuación SUS individual?",
+      "enunciado": "Una persona responde, en orden, a los diez ítems del SUS con 5, 2, 5, 3, 4, 2, 4, 3, 4 y 2. ¿Qué puntuación obtiene sobre 100?",
       "etiqueta": "Cálculo del cuestionario SUS",
       "objetivo": "Calcular correctamente la puntuación individual del System Usability Scale aplicando la inversión de ítems pares.",
       "nivel": "Aplicación",
@@ -280,7 +280,7 @@
     },
     {
       "id": "t3-012",
-      "enunciado": "Un equipo va a evaluar con personas usuarias una aplicación de formación en realidad virtual (XR). Además de las métricas básicas de tarea, ¿qué adaptaciones de medidas y protocolo resultan específicas de esta modalidad?",
+      "enunciado": "Al probar una aplicación de realidad virtual con personas, ¿qué medidas y ajustes de la sesión conviene añadir a los tiempos y errores de cada tarea?",
       "etiqueta": "Evaluación en voz y XR",
       "objetivo": "Seleccionar métricas y adaptaciones de protocolo específicas para sistemas inmersivos (XR).",
       "nivel": "Aplicación",
@@ -305,22 +305,22 @@
     },
     {
       "id": "t3-013",
-      "enunciado": "Un equipo lanza una prueba A/B en su proceso de pago, la detiene al tercer día en cuanto la conversión resulta estadísticamente significativa y declara ganadora a la variante B sin revisar devoluciones ni soporte. ¿Qué fallos metodológicos ha cometido?",
+      "enunciado": "Un equipo detiene una prueba A/B al tercer día, justo cuando la conversión mejora de forma significativa. No había previsto revisiones intermedias ni comprueba las devoluciones. ¿Qué problema tiene la decisión?",
       "etiqueta": "Validez en pruebas A/B",
       "objetivo": "Detectar sesgos de parada prematura, estacionalidad y ausencia de métricas guardarraíl en experimentos A/B.",
       "nivel": "Análisis",
       "opciones": {
-        "a": "Aplicar una asignación aleatoria al 50 % y definir una métrica primaria en lugar de optimizar cinco métricas a la vez.",
-        "b": "Realizar el experimento con tráfico real en producción en vez de limitarlo a una prueba moderada con cinco personas.",
-        "c": "Fijar previamente la hipótesis con dirección y la unidad de asignación, impidiendo averiguar por qué gana la variante.",
-        "d": "Parar al salir significativo sin análisis secuencial, exponerse a ciclos semanales o novedad y omitir guardarraíles."
+        "a": "Asignar usuarios al azar y medir una variable principal.",
+        "b": "Usar tráfico real en lugar de una prueba moderada.",
+        "c": "Fijar la hipótesis antes de comenzar la prueba.",
+        "d": "Parar al primer resultado favorable e ignorar otros efectos."
       },
       "correcta": "d",
-      "explicacion": "En pruebas A/B, parar en cuanto aparece significación infla el efecto (el remedio riguroso es el análisis secuencial); ejecutarla solo tres días la expone a ciclos semanales y efecto novedad; y no vigilar devoluciones o soporte implica omitir métricas guardarraíl esenciales.",
+      "explicacion": "Mirar los resultados repetidamente y parar al primer éxito puede producir falsos positivos. Además, tres días pueden ocultar un ciclo semanal y un aumento de ventas puede venir acompañado de más devoluciones.",
       "motivos": {
-        "a": "Repartir tráfico de forma equilibrada y definir una única métrica primaria antes de empezar son buenas prácticas obligatorias, no fallos del diseño experimental.",
-        "b": "Las pruebas A/B son evaluaciones sumativas a escala que operan precisamente sobre tráfico real en producción, no en laboratorio con cinco personas.",
-        "c": "Establecer hipótesis con dirección y unidad de asignación antes de empezar es correcto; además, ninguna prueba A/B explica por sí sola el porqué, solo qué variante gana."
+        "a": "La asignación al azar y definir de antemano qué se quiere medir ayudan a interpretar una prueba.",
+        "b": "Que el tráfico sea real no explica por qué se detiene el experimento antes de tiempo.",
+        "c": "Fijar la hipótesis antes de comenzar ayuda a evitar elegirla en función de los resultados."
       },
       "referencia": {
         "archivo": "Evaluación de UX y UI - 39sld.pdf",
@@ -330,22 +330,22 @@
     },
     {
       "id": "t3-014",
-      "enunciado": "Una plataforma europea de comercio electrónico pasa sin errores una comprobación automática con axe-core y Lighthouse y concluye que cumple el Acta Europea de Accesibilidad (WCAG 2.2 nivel AA). ¿Por qué es inválida esa conclusión?",
+      "enunciado": "Una web supera las pruebas automáticas de axe-core y Lighthouse. ¿Por qué todavía hay que revisar su accesibilidad de forma manual?",
       "etiqueta": "Accesibilidad y capas de auditoría",
       "objetivo": "Evaluar el alcance de las herramientas automáticas frente a la revisión manual y las pruebas con personas con discapacidad.",
       "nivel": "Evaluación",
       "opciones": {
-        "a": "Porque las herramientas automáticas cubren parte de los criterios y no certifican conformidad sin revisión manual ni personas.",
-        "b": "Porque el Acta Europea de Accesibilidad aplica al sector público y exige superar ya el nivel oro de la especificación WCAG 3.0.",
-        "c": "Porque axe-core y Lighthouse miden métricas de rendimiento web y carecen de reglas para revisar contraste o etiquetas ARIA.",
-        "d": "Porque la conformidad legal requiere repetir el análisis automático en tres navegadores distintos para validar el código HTML."
+        "a": "Las herramientas solo detectan parte de las barreras de uso.",
+        "b": "Las comprobaciones de accesibilidad solo funcionan en webs públicas.",
+        "c": "Las dos herramientas miden rendimiento y no examinan accesibilidad.",
+        "d": "Los resultados solo son válidos si se repiten en tres navegadores."
       },
       "correcta": "a",
-      "explicacion": "Las herramientas automáticas cubren entre un tercio y algo más de la mitad de los criterios WCAG y nunca certifican conformidad. La mayor parte de los problemas reales se detecta en la capa manual (teclado, foco, orden de lectura, sentido del texto alternativo) y la capa con personas con discapacidad y tecnologías de apoyo es la única concluyente.",
+      "explicacion": "Una herramienta puede detectar la ausencia de un texto alternativo, pero valorar si describe bien la imagen exige revisar el contexto. También conviene comprobar las tareas con personas usuarias.",
       "motivos": {
-        "b": "Desde el 28 de junio de 2025 el Acta Europea de Accesibilidad obliga también al sector privado (incluido comercio electrónico) y la norma EN 301 549 remite a WCAG 2.2 nivel AA; WCAG 3.0 sigue en borrador.",
-        "c": "Herramientas como axe-core, WAVE o Lighthouse sí detectan fallos automáticos de contraste, etiquetas ausentes, encabezados rotos y roles mal usados, aunque esa capa no baste.",
-        "d": "Repetir comprobaciones automáticas en varios navegadores no sustituye la revisión manual ni la evaluación concluyente con personas usuarias de tecnologías de apoyo."
+        "b": "La necesidad de revisión manual no depende de quién sea el titular de la web.",
+        "c": "Ambas herramientas realizan comprobaciones de accesibilidad, aunque su alcance sea limitado.",
+        "d": "Repetir una prueba automática en varios navegadores no cubre los criterios que requieren interpretación humana."
       },
       "referencia": {
         "archivo": "Evaluación de UX y UI - 39sld.pdf",
@@ -355,18 +355,18 @@
     },
     {
       "id": "t3-015",
-      "enunciado": "Para ahorrar tiempo y presupuesto, un equipo propone sustituir las pruebas con personas usuarias por «usuarios sintéticos» generados con modelos de lenguaje y utilizar además IA para transcribir entrevistas previas. ¿Qué valoración rigurosa corresponde?",
+      "enunciado": "Un equipo plantea usar IA para transcribir entrevistas y sustituir a los participantes de las pruebas por perfiles simulados. ¿Qué uso permite seguir basando el estudio en experiencias reales?",
       "etiqueta": "IA y usuarios sintéticos",
       "objetivo": "Distinguir las tareas donde la IA acelera el análisis de aquellas donde no sustituye la evidencia empírica.",
       "nivel": "Análisis",
       "opciones": {
-        "a": "Es viable sustituir las pruebas reales con suficientes perfiles sintéticos porque reproducen fielmente los casos minoritarios.",
-        "b": "Conviene prescindir de la IA al transcribir o codificar y reservarla para asignar directamente la puntuación de usabilidad.",
-        "c": "Los usuarios sintéticos resultan idóneos para la evaluación sumativa en producción, dejando las personas reales para explorar.",
-        "d": "La IA ayuda a transcribir y codificar bajo revisión, pero los usuarios sintéticos son complacientes y no generan evidencia."
+        "a": "Sustituir a las personas por muchos perfiles simulados para representar a las minorías.",
+        "b": "Pedir a la IA que puntúe directamente la usabilidad de la aplicación sin observar sesiones.",
+        "c": "Medir el éxito final solo con participantes simulados y usar personas para explorar.",
+        "d": "Revisar las transcripciones de la IA y mantener las pruebas con participantes reales."
       },
       "correcta": "d",
-      "explicacion": "La IA acelera el análisis (transcribir, traducir, proponer una primera codificación revisada o redactar guiones piloto), pero no genera evidencia empírica: los usuarios sintéticos predicen mal la conducta real, tienden a ser complacientes, heredan sesgos del modelo y borran los casos minoritarios.",
+      "explicacion": "La IA puede ayudar a preparar un guion o transcribir entrevistas bajo supervisión. Un perfil simulado no aporta observaciones de lo que hace una persona real al intentar completar la tarea.",
       "motivos": {
         "a": "Una de las limitaciones principales de los usuarios sintéticos es que heredan los sesgos del modelo y borran los casos minoritarios en lugar de reproducirlos fielmente.",
         "b": "Invierte el criterio: la IA sí ayuda a transcribir y codificar inicialmente con revisión humana, mientras que un modelo que puntúa usabilidad produce lo plausible sin observar conductas reales.",
@@ -380,7 +380,7 @@
     },
     {
       "id": "t3-016",
-      "enunciado": "Tras recoger tiempos de tarea y recuentos de errores en una prueba cuantitativa de interfaz, el equipo debe sintetizar la distribución de los datos antes de contrastar diferencias entre dos versiones. ¿Qué conjunto de recursos corresponde a la estadística descriptiva?",
+      "enunciado": "El equipo quiere resumir los tiempos y errores observados antes de comparar dos diseños. ¿Qué conjunto de medidas pertenece a la estadística descriptiva?",
       "etiqueta": "Análisis de datos cuantitativos",
       "objetivo": "Distinguir las medidas de estadística descriptiva de otros recursos de análisis y representación cuantitativa.",
       "nivel": "Comprensión",
@@ -405,7 +405,7 @@
     },
     {
       "id": "t3-017",
-      "enunciado": "Al evaluar la eficiencia y el control percibido en una aplicación de escritorio compleja, se observa que los usuarios alcanzan la meta pero dan muchos rodeos, repiten comandos erróneos e ignoran la mitad de las opciones del menú. ¿Qué práctica encaja con el catálogo clásico de métricas cuantitativas?",
+      "enunciado": "Los usuarios completan la tarea, pero dan rodeos, repiten errores e ignoran muchos comandos. ¿Qué conviene registrar para medir esas dificultades?",
       "etiqueta": "Métricas cuantitativas de fricción",
       "objetivo": "Seleccionar indicadores cuantitativos específicos de fricción y fijar previamente sus casos mejor y peor.",
       "nivel": "Aplicación",
@@ -430,7 +430,7 @@
     },
     {
       "id": "t3-018",
-      "enunciado": "Antes de publicar un portal web informativo, el equipo quiere verificar de forma automatizada la corrección sintáctica del código HTML, las hojas de estilo CSS, el canal RSS y la integridad de los hipervínculos. ¿Qué combinación de validadores del compendio clásico cubre ese alcance?",
+      "enunciado": "Queremos detectar errores de sintaxis en HTML, CSS y RSS, además de enlaces rotos. ¿Qué herramientas cubren las cuatro comprobaciones?",
       "etiqueta": "Validación de estándares y enlaces",
       "objetivo": "Seleccionar validadores técnicos adecuados para estándares de marcado, estilos, sindicación y enlaces.",
       "nivel": "Aplicación",
@@ -455,7 +455,7 @@
     },
     {
       "id": "t3-019",
-      "enunciado": "Un panel de monitorización distingue alertas críticas y avisos normales mediante tonos rojos y verdes sobre fondos grises. Para comprobar que el sistema es utilizable por personas con daltonismo, ¿qué enfoque de validación cromática resulta más adecuado?",
+      "enunciado": "Un panel distingue alertas por tonos de rojo y verde sobre gris. ¿Qué pruebas ayudan a comprobar el contraste y a detectar problemas para personas con daltonismo?",
       "etiqueta": "Validación de color y daltonismo",
       "objetivo": "Aplicar herramientas de contraste y simulación de deficiencias cromáticas en la evaluación de interfaces.",
       "nivel": "Aplicación",
@@ -480,7 +480,7 @@
     },
     {
       "id": "t3-020",
-      "enunciado": "Una web institucional presenta párrafos muy densos con erratas frecuentes y desbordamientos visuales en teléfonos pequeños. ¿Qué combinación de comprobaciones del compendio de validadores aborda directamente ambos problemas?",
+      "enunciado": "Una web tiene párrafos difíciles de leer, erratas y texto que se sale de la pantalla en móviles. ¿Qué herramientas permitirían detectar ambos tipos de problemas?",
       "etiqueta": "Validación adaptable y textual",
       "objetivo": "Relacionar los problemas de maquetación adaptable y redacción con sus validadores específicos.",
       "nivel": "Análisis",
